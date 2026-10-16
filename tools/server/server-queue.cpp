@@ -280,6 +280,7 @@ server_task_result_ptr server_response::pop_result(const std::unordered_set<int>
 }
 
 server_task_result_ptr server_response::recv_impl(const std::unordered_set<int> & id_tasks, int timeout, bool timed) {
+    const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(timeout);
     std::unique_lock<std::mutex> lock(mutex_results);
     server_task_result_ptr result;
     auto ready = [&] {
@@ -318,7 +319,6 @@ server_task_result_ptr server_response::recv_impl(const std::unordered_set<int> 
         queue_results[id_task].receivers.push_back(&receiver.condition);
     }
     if (timed) {
-        const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(timeout);
         receiver.condition.wait_until(lock, deadline, ready);
     } else {
         receiver.condition.wait(lock, ready);
