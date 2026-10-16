@@ -489,6 +489,35 @@ def test_n_probs_stream():
                     assert "bytes" in prob and type(prob["bytes"]) == list
 
 
+@pytest.mark.parametrize("n_probs", [0, 10])
+def test_n_probs_stream_matches_non_stream(n_probs: int):
+    server.start()
+    request = {
+        "prompt": "I believe the meaning of life is",
+        "n_probs": n_probs,
+        "temperature": 0.0,
+        "n_predict": 8,
+        "id_slot": 0,
+    }
+    response = server.make_request("POST", "/completion", data=request)
+    assert response.status_code == 200
+
+    content = ""
+    probabilities = []
+    stopped = False
+    for chunk in server.make_stream_request("POST", "/completion", data={**request, "stream": True}):
+        content += chunk["content"]
+        probabilities.extend(chunk.get("completion_probabilities", []))
+        if chunk["stop"]:
+            stopped = True
+            assert "completion_probabilities" not in chunk
+
+    assert stopped
+    assert content == response.body["content"]
+    assert probabilities == response.body.get("completion_probabilities", [])
+    assert len(probabilities) == (8 if n_probs else 0)
+
+
 def test_n_probs_post_sampling():
     global server
     server.start()

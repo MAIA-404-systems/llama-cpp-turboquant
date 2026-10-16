@@ -6,6 +6,9 @@
 #include "../src/llama-memory.h"
 #include "../src/llama-vocab.h"
 
+#include <algorithm>
+#include <chrono>
+#include <cstdio>
 #include <cstdlib>
 #include <initializer_list>
 #include <map>
@@ -280,6 +283,54 @@ static void test_init(testing & t) {
 
         mem.ranges[1] = {0, 5};
         t.assert_true(ba.init(bb.make(), vocab, &mem, bb.n_embd, 4, false));
+    });
+
+    t.test("coupling_state_after_failed_init", [&](testing & t) {
+        const llama_seq_id high_seq = LLAMA_MAX_SEQ - 1;
+        llama_batch_allocr ba(1);
+        mock_memory mem;
+        mem.ranges[3] = {0, 5};
+        mem.ranges[high_seq] = {2, 5};
+
+        batch_builder coupled;
+        coupled.add(6, {3, high_seq}, true);
+        t.assert_true("diverged high sequence is rejected", !ba.init(coupled.make(), vocab, &mem, coupled.n_embd, LLAMA_MAX_SEQ, false));
+
+        batch_builder separate;
+        separate.add(6, {3}, true);
+        separate.add(6, {high_seq}, true);
+        t.assert_true("previous coupling is cleared", ba.init(separate.make(), vocab, &mem, separate.n_embd, LLAMA_MAX_SEQ, false));
+        t.assert_equal(1u, ba.split_equal(2, true).n_tokens);
+        t.assert_equal(1u, ba.split_equal(2, true).n_tokens);
+        t.assert_equal(0u, ba.split_equal(2, true).n_tokens);
+
+        mem.ranges[high_seq] = {0, 5};
+        t.assert_true("coupling is checked again", ba.init(coupled.make(), vocab, &mem, coupled.n_embd, LLAMA_MAX_SEQ, false));
+        t.assert_equal("coupled sequential split is rejected", 0u, ba.split_equal(2, true).n_tokens);
+
+        mem.ranges[high_seq] = {2, 5};
+        t.assert_true("reused coupling still rejects divergence", !ba.init(coupled.make(), vocab, &mem, coupled.n_embd, LLAMA_MAX_SEQ, false));
+    });
+
+    t.test("coupling_state_after_reserve", [&](testing & t) {
+        llama_batch_allocr ba(1);
+        mock_memory mem;
+        mem.ranges[0] = {0, 5};
+        mem.ranges[1] = {0, 5};
+
+        batch_builder coupled;
+        coupled.add(6, {0, 1}, true);
+        t.assert_true(ba.init(coupled.make(), vocab, &mem, coupled.n_embd, LLAMA_MAX_SEQ, false));
+        t.assert_equal(4u, ba.ubatch_reserve(2, 2).n_tokens);
+
+        batch_builder separate;
+        separate.add(6, {0}, true);
+        mem.ranges[1] = {2, 5};
+        t.assert_true("reserve clears coupling across sequence limits", ba.init(separate.make(), vocab, &mem, separate.n_embd, 1, false));
+        t.assert_equal(1u, ba.split_equal(1, true).n_tokens);
+
+        t.assert_true("coupling survives no-memory validation", ba.init(coupled.make(), vocab, nullptr, coupled.n_embd, LLAMA_MAX_SEQ, false));
+        t.assert_true("next uncoupled batch ignores old coupling", ba.init(separate.make(), vocab, &mem, separate.n_embd, LLAMA_MAX_SEQ, false));
     });
 }
 
@@ -650,6 +701,51 @@ static void test_mrope(testing & t) {
     });
 }
 
+static int bench_init(int iterations) {
+    if (iterations <= 0) {
+        std::fprintf(stderr, "benchmark iterations must be positive\n");
+        return 1;
+    }
+
+    llama_vocab vocab;
+    mock_memory mem;
+    mem.ranges[3] = {0, 63};
+    mem.ranges[LLAMA_MAX_SEQ - 1] = {0, 63};
+
+    for (bool coupled : {false, true}) {
+        for (int n_tokens : {1, 8}) {
+            batch_builder bb;
+            for (int i = 0; i < n_tokens; ++i) {
+                bb.add(64 + i, coupled ? std::initializer_list<llama_seq_id>{3, LLAMA_MAX_SEQ - 1} : std::initializer_list<llama_seq_id>{LLAMA_MAX_SEQ - 1}, i == n_tokens - 1);
+            }
+            const auto batch = bb.make();
+            llama_batch_allocr ba(1);
+
+            for (int i = 0; i < 100; ++i) {
+                if (!ba.init(batch, vocab, &mem, bb.n_embd, LLAMA_MAX_SEQ, false)) {
+                    return 1;
+                }
+            }
+
+            std::vector<double> samples;
+            for (int repeat = 0; repeat < 5; ++repeat) {
+                const auto start = std::chrono::steady_clock::now();
+                for (int i = 0; i < iterations; ++i) {
+                    if (!ba.init(batch, vocab, &mem, bb.n_embd, LLAMA_MAX_SEQ, false)) {
+                        return 1;
+                    }
+                }
+                const auto end = std::chrono::steady_clock::now();
+                samples.push_back(std::chrono::duration<double, std::micro>(end - start).count() / iterations);
+            }
+            std::sort(samples.begin(), samples.end());
+            std::printf("batch_init n_tokens=%d coupled=%d n_seq_max=%d iterations=%d median_us=%.3f min_us=%.3f max_us=%.3f\n", n_tokens, coupled, LLAMA_MAX_SEQ, iterations, samples[2], samples.front(), samples.back());
+        }
+    }
+
+    return 0;
+}
+
 int main(int argc, char ** argv) {
     testing t;
 
@@ -659,6 +755,10 @@ int main(int argc, char ** argv) {
     }
     if (!t.verbose) {
         llama_log_set([](ggml_log_level, const char *, void *) {}, nullptr);
+    }
+
+    if (argc > 1 && std::string(argv[1]) == "--bench") {
+        return bench_init(argc > 2 ? std::atoi(argv[2]) : 10000);
     }
 
     if (argc > 1) {

@@ -642,7 +642,9 @@ struct server_slot {
             return;
         }
 
-        generated_token_probs.push_back(token);
+        if (!task->params.stream && task->params.sampling.n_probs > 0) {
+            generated_token_probs.push_back(token);
+        }
     }
 
     int get_n_draft_max() const {
@@ -2478,19 +2480,14 @@ private:
         res->oaicompat_cmpl_id = slot.task->params.oaicompat_cmpl_id;
 
         // populate res.probs_output
-        if (slot.task->params.sampling.n_probs > 0) {
-            if (!slot.task->params.stream && slot.stop == STOP_TYPE_WORD) {
+        if (!slot.task->params.stream && slot.task->params.sampling.n_probs > 0) {
+            if (slot.stop == STOP_TYPE_WORD) {
                 const llama_tokens stop_word_toks = common_tokenize(ctx_tgt, slot.stopping_word, false);
 
-                size_t safe_offset = std::min(slot.generated_token_probs.size(), stop_word_toks.size());
-                res->probs_output = std::vector<completion_token_output>(
-                        slot.generated_token_probs.begin(),
-                        slot.generated_token_probs.end() - safe_offset);
-            } else {
-                res->probs_output = std::vector<completion_token_output>(
-                        slot.generated_token_probs.begin(),
-                        slot.generated_token_probs.end());
+                const size_t safe_offset = std::min(slot.generated_token_probs.size(), stop_word_toks.size());
+                slot.generated_token_probs.resize(slot.generated_token_probs.size() - safe_offset);
             }
+            res->probs_output = std::move(slot.generated_token_probs);
         }
 
         res->generation_params = slot.task->params; // copy the parameters

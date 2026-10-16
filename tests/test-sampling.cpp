@@ -116,6 +116,52 @@ static void test_min_p(const std::vector<float> & probs, const std::vector<float
     tester.check();
 }
 
+static void test_min_p_candidates() {
+    const std::vector<llama_token_data> data = {
+        {17, -4.0f, 0.1f}, {3, 0.0f, 0.2f}, {91, -3.0f, 0.3f}, {8, -0.5f, 0.4f}, {29, -1.0f, 0.5f},
+    };
+    struct test_case {
+        float p;
+        size_t min_keep;
+        std::vector<llama_token> ids;
+        bool sorted;
+    };
+    const std::vector<test_case> cases = {
+        {0.0f,  1, {17, 3, 91, 8, 29}, false},
+        {0.5f,  0, {3, 8},             false},
+        {0.5f,  2, {3, 8},             false},
+        {0.9f,  3, {3, 8, 29},         true},
+        {1.01f, 0, {3},                true},
+        {0.2f,  1, {3, 8, 29},         false},
+        {0.2f,  6, {3, 8, 29, 91, 17}, true},
+    };
+    for (const auto & test : cases) {
+        auto * sampler = llama_sampler_init_min_p(test.p, test.min_keep);
+        for (int repeat = 0; repeat < 3; ++repeat) {
+            auto cur = data;
+            llama_token_data_array cur_p = {cur.data(), cur.size(), -1, false};
+            llama_sampler_apply(sampler, &cur_p);
+            GGML_ASSERT(cur_p.size == test.ids.size());
+            GGML_ASSERT(cur_p.sorted == test.sorted);
+            for (size_t i = 0; i < cur_p.size; ++i) {
+                GGML_ASSERT(cur_p.data[i].id == test.ids[i]);
+                const auto original = std::find_if(data.begin(), data.end(), [&](const llama_token_data & t) {
+                    return t.id == cur_p.data[i].id;
+                });
+                GGML_ASSERT(cur_p.data[i].logit == original->logit);
+                GGML_ASSERT(cur_p.data[i].p == original->p);
+            }
+        }
+        llama_sampler_free(sampler);
+    }
+
+    llama_token_data_array empty = {nullptr, 0, -1, false};
+    auto * sampler = llama_sampler_init_min_p(0.5f, 1);
+    llama_sampler_apply(sampler, &empty);
+    GGML_ASSERT(empty.size == 0 && !empty.sorted);
+    llama_sampler_free(sampler);
+}
+
 static void test_xtc(const std::vector<float> & probs, const std::vector<float> & probs_expected, float p, float t) {
     sampler_tester tester(probs, probs_expected);
 
@@ -305,8 +351,30 @@ static void test_perf() {
     BENCH(llama_sampler_init_xtc    (1.0f, 0.1f, 1, 1),       data, 32);
 }
 
-int main(void) {
+static void bench_min_p() {
+    for (const size_t n_vocab : {32768, 131072}) {
+        for (const float spread : {2.0f, 20.0f}) {
+            std::vector<llama_token_data> data;
+            data.reserve(n_vocab);
+            uint32_t state = 42;
+            for (size_t i = 0; i < n_vocab; ++i) {
+                state = state * 1664525u + 1013904223u;
+                const float logit = -spread * float(state >> 8) / float(1u << 24);
+                data.push_back({llama_token(i), logit, 0.0f});
+            }
+            printf("min-p benchmark: n_vocab=%zu spread=%.0f\n", n_vocab, spread);
+            BENCH(llama_sampler_init_min_p(0.2f, 1), data, 256);
+        }
+    }
+}
+
+int main(int argc, char ** argv) {
     ggml_time_init();
+
+    if (argc == 2 && std::string(argv[1]) == "--bench-min-p") {
+        bench_min_p();
+        return 0;
+    }
 
     test_temp({0.1f, 0.2f, 0.3f, 0.4f}, {0.1f, 0.2f, 0.3f, 0.4f}, 1.0f);
     test_temp({0.1f, 0.2f, 0.3f, 0.4f}, {0.0f, 0.0f, 0.0f, 1.0f}, 0.0f);
@@ -333,6 +401,7 @@ int main(void) {
     test_min_p({0.1f, 0.2f, 0.3f, 0.4f}, {0.4f/0.4f},                                  0.76f);
     test_min_p({0.1f, 0.2f, 0.3f, 0.4f}, {0.4f/0.4f},                                  1.00f);
     test_min_p({0.1f, 0.2f, 0.3f, 0.4f}, {0.4f/0.4f},                                  1.05f);
+    test_min_p_candidates();
 
     printf("XTC should:\n");
     test_xtc({0.4f, 0.3f, 0.2f, 0.1f},   {0.1f},                                0.99f, 0.09f);

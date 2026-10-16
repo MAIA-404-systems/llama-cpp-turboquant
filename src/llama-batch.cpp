@@ -320,9 +320,9 @@ bool llama_batch_allocr::init(
         }
     }
 
-    if (memory) {
-        for (uint32_t s0 = 0; s0 < n_seq_max; ++s0) {
-            for (uint32_t s1 = 0; s1 < n_seq_max; ++s1) {
+    if (memory && has_cpl) {
+        for (const llama_seq_id s0 : seq_id_unq) {
+            for (const llama_seq_id s1 : seq_id_unq) {
                 if (seq_cpl[s0][s1]) {
                     if (memory->seq_pos_min(s0) != memory->seq_pos_min(s1) ||
                         memory->seq_pos_max(s0) != memory->seq_pos_max(s1)) {
@@ -735,8 +735,11 @@ void llama_batch_allocr::clear() {
         cur.clear();
     }
 
-    for (auto & cur : seq_cpl) {
-        std::fill(cur.begin(), cur.end(), false);
+    if (has_cpl) {
+        for (auto & cur : seq_cpl) {
+            std::fill(cur.begin(), cur.end(), false);
+        }
+        has_cpl = false;
     }
 
     seq_set.clear();
