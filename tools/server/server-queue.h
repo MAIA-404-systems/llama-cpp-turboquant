@@ -3,9 +3,11 @@
 #include "server-task.h"
 
 #include <condition_variable>
+#include <cstdint>
 #include <deque>
 #include <mutex>
 #include <vector>
+#include <unordered_map>
 #include <unordered_set>
 
 // struct for managing server tasks
@@ -120,14 +122,23 @@ struct server_response {
 private:
     bool running = true;
 
-    // for keeping track of all tasks waiting for the result
-    std::unordered_set<int> waiting_task_ids;
+    struct queued_result {
+        uint64_t sequence;
+        server_task_result_ptr result;
+    };
+    struct task_results {
+        bool waiting = false;
+        std::deque<queued_result> results;
+        std::vector<std::condition_variable *> receivers;
+    };
 
-    // the main result queue (using ptr for polymorphism)
-    std::vector<server_task_result_ptr> queue_results;
+    std::unordered_map<int, task_results> queue_results;
+    uint64_t next_sequence = 0;
 
     std::mutex mutex_results;
-    std::condition_variable condition_results;
+
+    server_task_result_ptr pop_result(const std::unordered_set<int> & id_tasks);
+    server_task_result_ptr recv_impl(const std::unordered_set<int> & id_tasks, int timeout, bool timed);
 
 public:
     // add the id_task to the list of tasks waiting for response

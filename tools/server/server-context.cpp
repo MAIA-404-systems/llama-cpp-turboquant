@@ -1898,6 +1898,9 @@ private:
             ret = get_slot_by_id(task.id_slot);
             if (ret) {
                 SLT_INF(*ret, "selected slot by id (%d)\n", task.id_slot);
+                if (ret->is_processing()) {
+                    return ret;
+                }
             }
         }
 

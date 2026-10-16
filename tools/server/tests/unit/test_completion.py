@@ -2,6 +2,7 @@ import pytest
 import requests
 import time
 import random
+from concurrent.futures import ThreadPoolExecutor
 
 from openai import OpenAI
 from utils import *
@@ -690,3 +691,63 @@ def test_completion_prompt_cache():
         assert "prompt_n" in timings and timings["prompt_n"] + timings["cache_n"] == n_prompt
         assert "predicted_n" in timings and timings["predicted_n"] == n_predict
         assert "tokens" in res.body and isinstance(res.body["tokens"], list)
+
+
+def test_completion_busy_slot_preserves_prompt_cache():
+    global server
+    server.n_slots = 1
+    server.n_ctx = 2048
+    server.n_predict = 256
+    server.cache_ram = 64
+    server.start()
+
+    cached_request = {
+        "prompt": "Once upon a time, a little cat lived in a garden. " * 4,
+        "id_slot": 0,
+        "n_predict": 8,
+        "temperature": 0.0,
+        "cache_prompt": True,
+        "return_tokens": True,
+    }
+    active_request = {
+        "prompt": "Write a very long story about a brave knight exploring a castle.",
+        "id_slot": 0,
+        "n_predict": 256,
+        "temperature": 0.0,
+        "ignore_eos": True,
+        "cache_prompt": False,
+        "return_tokens": True,
+    }
+
+    cached = server.make_request("POST", "/completion", data=cached_request)
+    assert cached.status_code == 200
+    baseline = server.make_request("POST", "/completion", data=active_request)
+    assert baseline.status_code == 200
+    assert baseline.body["timings"]["predicted_n"] == 256
+
+    warm = server.make_request("POST", "/completion", data=cached_request)
+    assert warm.status_code == 200
+    assert warm.body["timings"]["cache_n"] > 0
+    content = ""
+    tokens = []
+    deferred = None
+    final = None
+    with ThreadPoolExecutor(max_workers=1) as executor:
+        for chunk in server.make_stream_request("POST", "/completion", data={**active_request, "stream": True}):
+            content += chunk["content"]
+            tokens.extend(chunk.get("tokens", []))
+            if chunk["stop"]:
+                final = chunk
+            elif chunk.get("tokens") and deferred is None:
+                # The cached request must wait without replacing the active slot's KV state.
+                deferred = executor.submit(server.make_request, "POST", "/completion", cached_request)
+        assert deferred is not None
+        resumed = deferred.result()
+
+    assert final is not None
+    assert final["timings"]["predicted_n"] == 256
+    assert content == baseline.body["content"]
+    assert tokens == baseline.body["tokens"]
+    assert resumed.status_code == 200
+    assert resumed.body["timings"]["cache_n"] > 0
+    assert resumed.body["tokens"] == cached.body["tokens"]

@@ -226,89 +226,112 @@ void server_queue::cleanup_pending_task(int id_target) {
 //
 
 void server_response::add_waiting_task_id(int id_task) {
-    RES_DBG("add task %d to waiting list. current waiting = %d (before add)\n", id_task, (int) waiting_task_ids.size());
-
     std::unique_lock<std::mutex> lock(mutex_results);
-    waiting_task_ids.insert(id_task);
+    RES_DBG("add task %d to waiting list\n", id_task);
+    queue_results[id_task].waiting = true;
 }
 
 void server_response::add_waiting_task_ids(const std::unordered_set<int> & id_tasks) {
     std::unique_lock<std::mutex> lock(mutex_results);
 
     for (const auto & id_task : id_tasks) {
-        RES_DBG("add task %d to waiting list. current waiting = %d (before add)\n", id_task, (int) waiting_task_ids.size());
-        waiting_task_ids.insert(id_task);
+        RES_DBG("add task %d to waiting list\n", id_task);
+        queue_results[id_task].waiting = true;
     }
 }
 
 void server_response::remove_waiting_task_id(int id_task) {
-    RES_DBG("remove task %d from waiting list. current waiting = %d (before remove)\n", id_task, (int) waiting_task_ids.size());
-
-    std::unique_lock<std::mutex> lock(mutex_results);
-    waiting_task_ids.erase(id_task);
-    // make sure to clean up all pending results
-    queue_results.erase(
-        std::remove_if(queue_results.begin(), queue_results.end(), [id_task](const server_task_result_ptr & res) {
-            return res->id == id_task;
-        }),
-        queue_results.end());
+    remove_waiting_task_ids({id_task});
 }
 
 void server_response::remove_waiting_task_ids(const std::unordered_set<int> & id_tasks) {
     std::unique_lock<std::mutex> lock(mutex_results);
 
     for (const auto & id_task : id_tasks) {
-        RES_DBG("remove task %d from waiting list. current waiting = %d (before remove)\n", id_task, (int) waiting_task_ids.size());
-        waiting_task_ids.erase(id_task);
-    }
-}
-
-server_task_result_ptr server_response::recv(const std::unordered_set<int> & id_tasks) {
-    while (true) {
-        std::unique_lock<std::mutex> lock(mutex_results);
-        condition_results.wait(lock, [&]{
-            if (!running) {
-                RES_DBG("%s : queue result stop\n", "recv");
-                std::terminate(); // we cannot return here since the caller is HTTP code
-            }
-            return !queue_results.empty();
-        });
-
-        for (size_t i = 0; i < queue_results.size(); i++) {
-            if (id_tasks.find(queue_results[i]->id) != id_tasks.end()) {
-                server_task_result_ptr res = std::move(queue_results[i]);
-                queue_results.erase(queue_results.begin() + i);
-                return res;
+        RES_DBG("remove task %d from waiting list\n", id_task);
+        auto it = queue_results.find(id_task);
+        if (it != queue_results.end()) {
+            if (it->second.receivers.empty()) {
+                queue_results.erase(it);
+            } else {
+                it->second.waiting = false;
+                it->second.results.clear();
             }
         }
     }
-
-    // should never reach here
 }
 
-server_task_result_ptr server_response::recv_with_timeout(const std::unordered_set<int> & id_tasks, int timeout) {
-    while (true) {
-        std::unique_lock<std::mutex> lock(mutex_results);
-
-        for (int i = 0; i < (int) queue_results.size(); i++) {
-            if (id_tasks.find(queue_results[i]->id) != id_tasks.end()) {
-                server_task_result_ptr res = std::move(queue_results[i]);
-                queue_results.erase(queue_results.begin() + i);
-                return res;
+server_task_result_ptr server_response::pop_result(const std::unordered_set<int> & id_tasks) {
+    task_results * first = nullptr;
+    for (int id_task : id_tasks) {
+        auto it = queue_results.find(id_task);
+        if (it != queue_results.end() && !it->second.results.empty()) {
+            if (!first || it->second.results.front().sequence < first->results.front().sequence) {
+                first = &it->second;
             }
         }
+    }
+    if (!first) {
+        return nullptr;
+    }
+    auto result = std::move(first->results.front().result);
+    first->results.pop_front();
+    return result;
+}
 
-        std::cv_status cr_res = condition_results.wait_for(lock, std::chrono::seconds(timeout));
+server_task_result_ptr server_response::recv_impl(const std::unordered_set<int> & id_tasks, int timeout, bool timed) {
+    std::unique_lock<std::mutex> lock(mutex_results);
+    server_task_result_ptr result;
+    auto ready = [&] {
         if (!running) {
             RES_DBG("%s : queue result stop\n", __func__);
             std::terminate(); // we cannot return here since the caller is HTTP code
         }
-        if (cr_res == std::cv_status::timeout) {
-            return nullptr;
-        }
+        result = pop_result(id_tasks);
+        return result != nullptr;
+    };
+    if (ready()) {
+        return result;
     }
 
-    // should never reach here
+    struct waiter {
+        std::unordered_map<int, task_results> & queues;
+        const std::unordered_set<int> & ids;
+        std::condition_variable condition;
+
+        ~waiter() {
+            // The caller still holds mutex_results, so send() cannot use a stale pointer.
+            for (int id : ids) {
+                auto it = queues.find(id);
+                if (it != queues.end()) {
+                    auto & receivers = it->second.receivers;
+                    receivers.erase(std::remove(receivers.begin(), receivers.end(), &condition), receivers.end());
+                    if (!it->second.waiting && receivers.empty()) {
+                        queues.erase(it);
+                    }
+                }
+            }
+        }
+    } receiver{queue_results, id_tasks, {}};
+
+    for (int id_task : id_tasks) {
+        queue_results[id_task].receivers.push_back(&receiver.condition);
+    }
+    if (timed) {
+        const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(timeout);
+        receiver.condition.wait_until(lock, deadline, ready);
+    } else {
+        receiver.condition.wait(lock, ready);
+    }
+    return result;
+}
+
+server_task_result_ptr server_response::recv(const std::unordered_set<int> & id_tasks) {
+    return recv_impl(id_tasks, 0, false);
+}
+
+server_task_result_ptr server_response::recv_with_timeout(const std::unordered_set<int> & id_tasks, int timeout) {
+    return recv_impl(id_tasks, timeout, true);
 }
 
 server_task_result_ptr server_response::recv(int id_task) {
@@ -320,28 +343,41 @@ void server_response::send(server_task_result_ptr && result) {
     RES_DBG("sending result for task id = %d\n", result->id);
 
     std::unique_lock<std::mutex> lock(mutex_results);
-    if (waiting_task_ids.find(result->id) != waiting_task_ids.end()) {
+    auto it = queue_results.find(result->id);
+    if (it != queue_results.end() && it->second.waiting) {
         RES_DBG("task id = %d pushed to result queue\n", result->id);
 
-        queue_results.emplace_back(std::move(result));
-        condition_results.notify_all();
+        it->second.results.push_back({next_sequence++, std::move(result)});
+        for (auto * receiver : it->second.receivers) {
+            receiver->notify_one();
+        }
     }
 }
 
 void server_response::broadcast(server_task_result_ptr && result) {
     std::unique_lock<std::mutex> lock(mutex_results);
-    for (const auto & id_task : waiting_task_ids) {
-        RES_DBG("task id = %d pushed to result queue\n", id_task);
+    for (auto & task : queue_results) {
+        if (!task.second.waiting) {
+            continue;
+        }
+        RES_DBG("task id = %d pushed to result queue\n", task.first);
         server_task_result_ptr res_copy(result->clone());
-        res_copy->id = id_task; // override id with target task id
-        queue_results.emplace_back(std::move(res_copy));
+        res_copy->id = task.first; // override id with target task id
+        task.second.results.push_back({next_sequence++, std::move(res_copy)});
+        for (auto * receiver : task.second.receivers) {
+            receiver->notify_one();
+        }
     }
-    condition_results.notify_all();
 }
 
 void server_response::terminate() {
+    std::unique_lock<std::mutex> lock(mutex_results);
     running = false;
-    condition_results.notify_all();
+    for (auto & task : queue_results) {
+        for (auto * receiver : task.second.receivers) {
+            receiver->notify_one();
+        }
+    }
 }
 
 //

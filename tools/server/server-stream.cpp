@@ -3,7 +3,9 @@
 #include "server-http.h"
 #include "server-queue.h"
 
+#include <algorithm>
 #include <chrono>
+#include <cstring>
 #include <memory>
 #include <utility>
 #include <shared_mutex>
@@ -102,6 +104,7 @@ private:
     mutable std::mutex      mu;
     std::condition_variable cv;
     std::vector<char>       buffer;
+    size_t                  head = 0;
     size_t                  prefix_dropped;
     size_t                  cap_bytes;
     bool                    done;
@@ -116,7 +119,7 @@ stream_session::stream_session(std::string conversation_id_, size_t max_bytes_)
     , done(false)
     , cancelled(false)
     , completed_ts(0) {
-    buffer.reserve(64 * 1024);
+    buffer.reserve(std::min(cap_bytes, size_t(64 * 1024)));
 }
 
 bool stream_session::append(const char * data, size_t len) {
@@ -132,16 +135,24 @@ bool stream_session::append(const char * data, size_t len) {
             // single chunk bigger than the cap, keep only the tail that fits
             size_t skip = len - cap_bytes;
             prefix_dropped += buffer.size() + skip;
-            buffer.clear();
-            buffer.insert(buffer.end(), data + skip, data + len);
+            buffer.reserve(cap_bytes);
+            buffer.resize(cap_bytes);
+            std::memcpy(buffer.data(), data + skip, cap_bytes);
+            head = 0;
         } else {
-            size_t needed = buffer.size() + len;
-            if (needed > cap_bytes) {
-                size_t to_drop = needed - cap_bytes;
-                buffer.erase(buffer.begin(), buffer.begin() + to_drop);
-                prefix_dropped += to_drop;
+            const size_t old_size = buffer.size();
+            const size_t new_size = std::min(cap_bytes, old_size + len);
+            if (new_size > buffer.capacity()) {
+                buffer.reserve(std::min(cap_bytes, std::max(new_size, buffer.capacity() * 2)));
             }
-            buffer.insert(buffer.end(), data, data + len);
+            buffer.resize(new_size);
+            const size_t tail = (head + old_size) % cap_bytes;
+            const size_t first = std::min(len, cap_bytes - tail);
+            std::memcpy(buffer.data() + tail, data, first);
+            std::memcpy(buffer.data(), data + first, len - first);
+            const size_t dropped = old_size + len - new_size;
+            head = (head + dropped) % cap_bytes;
+            prefix_dropped += dropped;
         }
     }
     cv.notify_all();
@@ -176,7 +187,12 @@ stream_read_status stream_session::read_from(size_t offset,
             size_t local_off = offset - prefix_dropped;
             size_t n         = buffer.size() - local_off;
             // copy the available chunk under the lock, release before calling the sink
-            std::vector<char> chunk(buffer.begin() + local_off, buffer.begin() + local_off + n);
+            const size_t start = (head + local_off) % buffer.size();
+            const size_t first = std::min(n, buffer.size() - start);
+            std::vector<char> chunk;
+            chunk.reserve(n);
+            chunk.insert(chunk.end(), buffer.begin() + start, buffer.begin() + start + first);
+            chunk.insert(chunk.end(), buffer.begin(), buffer.begin() + n - first);
             offset += n;
             lock.unlock();
             bool keep_going = sink(chunk.data(), chunk.size());
