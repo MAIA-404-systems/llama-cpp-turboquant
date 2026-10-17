@@ -1,0 +1,1665 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-10-17T16:44:48Z",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.14",
+  "logical_cpus": 14,
+  "settings": {
+    "baseline": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-perf-audit\\bin\\Release\\llama-server.exe",
+    "candidate": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-benchmark-new\\bin\\Release\\llama-server.exe",
+    "model": "D:\\Github Site ETU\\ETU-AI\\ai-server\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "output": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-benchmark-new\\qwen-abba.json",
+    "concurrency": [
+      1,
+      4,
+      8
+    ],
+    "repeats": 2,
+    "tokens": 64,
+    "threads": 8,
+    "slots": 4,
+    "context": 8192,
+    "batch": 512,
+    "ubatch": 512,
+    "gpu_layers": 0,
+    "timeout": 300,
+    "prompt": null,
+    "prompt_repeat": 1
+  },
+  "order": [
+    "baseline",
+    "candidate",
+    "candidate",
+    "baseline"
+  ],
+  "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "executables": {
+    "baseline": {
+      "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-perf-audit\\bin\\Release\\llama-server.exe",
+      "sha256": "9c75d1d733d6adf85f94ceea84212db8c12b597e533b8ee8b6e6920da89fc8e8",
+      "version_output": "version: 10744 (32ce2e73c)\r\nbuilt with MSVC 19.43.34810.0 for x64\r\n",
+      "version_exit_code": 0
+    },
+    "candidate": {
+      "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-benchmark-new\\bin\\Release\\llama-server.exe",
+      "sha256": "cba41d4d3f3dcd94b7b8d478519f81dacccc8e9c82519b7b7f4d3b8238bb24ba",
+      "version_output": "version: 10749 (da16785dc)\r\nbuilt with MSVC 19.43.34810.0 for x64\r\n",
+      "version_exit_code": 0
+    }
+  },
+  "notes": [
+    "Each server process warms every concurrency level with one excluded batch; measured requests set cache_prompt=false.",
+    "Throughput includes prompt processing, queueing, generation and HTTP delivery. Process startup is excluded.",
+    "TTFT starts when each synchronized client begins its request and ends at the first streamed token ID.",
+    "Percentiles use linear interpolation over a small sample; inspect raw requests and repeat before generalizing.",
+    "Windows memory is sampled after each batch. Lifetime peak working set includes model loading and warmup; private commit is a point sample.",
+    "Output comparisons use generated token counts and exact text hashes; matching hashes do not measure model quality.",
+    "Streamed token IDs can omit incomplete UTF-8 prefixes. Their count and hash are diagnostic only; throughput uses tokens_predicted."
+  ],
+  "runs": [
+    {
+      "version": "baseline",
+      "run_index": 0,
+      "argv": [
+        "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-perf-audit\\bin\\Release\\llama-server.exe",
+        "-m",
+        "D:\\Github Site ETU\\ETU-AI\\ai-server\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "58054",
+        "-ngl",
+        "0",
+        "-t",
+        "8",
+        "-tb",
+        "8",
+        "-np",
+        "4",
+        "-c",
+        "8192",
+        "-b",
+        "512",
+        "-ub",
+        "512",
+        "-ctk",
+        "f16",
+        "-ctv",
+        "f16",
+        "--offline",
+        "--no-webui"
+      ],
+      "server_log": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-benchmark-new\\qwen-abba.r00-baseline.server.log",
+      "batches": [
+        {
+          "concurrency": 1,
+          "elapsed_seconds": 3.1981070000038017,
+          "total_tokens": 64,
+          "tokens_per_second": 20.011838253042793,
+          "requests": [
+            {
+              "request_index": 0,
+              "prompt_sha256": "49525da6bd72b74870806d1ffbed1acc6c190b3cb641a58091e50a52c77fa0e7",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "74b17f99927075892bf13deb665aa64a2981708217d8ab630eb3536fc1c56f01",
+              "content_sha256": "9a40884225dca6fdd5ee236046469e07a7b87b30db9bea662b4d2486217ee045",
+              "ttft_ms": 392.2901999903843,
+              "latency_ms": 3197.6969999959692,
+              "tokens_evaluated": 23,
+              "tokens_cached": 86,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 23,
+                "prompt_ms": 387.198,
+                "prompt_per_token_ms": 16.834695652173913,
+                "prompt_per_second": 59.40113327031648,
+                "predicted_n": 64,
+                "predicted_ms": 2804.519,
+                "predicted_per_token_ms": 43.820609375,
+                "predicted_per_second": 22.820312502785683
+              }
+            }
+          ],
+          "memory_after_batch": {
+            "working_set_bytes": 1923878912,
+            "private_commit_bytes": 1060012032,
+            "lifetime_peak_working_set_bytes": 1923878912
+          }
+        },
+        {
+          "concurrency": 4,
+          "elapsed_seconds": 9.769157000002451,
+          "total_tokens": 256,
+          "tokens_per_second": 26.20492228755621,
+          "requests": [
+            {
+              "request_index": 0,
+              "prompt_sha256": "49525da6bd72b74870806d1ffbed1acc6c190b3cb641a58091e50a52c77fa0e7",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "9462b17dcb460f196c99f4fda59a556023c60dea415851a1a874bf31b66042ab",
+              "content_sha256": "2182292db51d7d0eb57ae73a65b31ec4d04564b91f6c66c2b699ea273ddb247c",
+              "ttft_ms": 1327.7144000167027,
+              "latency_ms": 9766.858799994225,
+              "tokens_evaluated": 23,
+              "tokens_cached": 86,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 23,
+                "prompt_ms": 1317.429,
+                "prompt_per_token_ms": 57.27952173913044,
+                "prompt_per_second": 17.45824632674702,
+                "predicted_n": 64,
+                "predicted_ms": 8437.77,
+                "predicted_per_token_ms": 131.84015625,
+                "predicted_per_second": 7.58494246702624
+              }
+            },
+            {
+              "request_index": 1,
+              "prompt_sha256": "6cb2d3b3fc1372350a061e9e092db4358c863c6672839d5e5170383551e70bbb",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "2e4284ff4621a3716ba8989c2e199888951a7fcd41ac802c1583c3407d3cb0b9",
+              "content_sha256": "2f67f2acb5834f81fcdbd2a7e1fdabe685e8ed7c6cbe8ef582d3a84d00ae86f4",
+              "ttft_ms": 1330.3729000035673,
+              "latency_ms": 9768.066399992676,
+              "tokens_evaluated": 19,
+              "tokens_cached": 82,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 19,
+                "prompt_ms": 1319.738,
+                "prompt_per_token_ms": 69.4598947368421,
+                "prompt_per_second": 14.396796939998698,
+                "predicted_n": 64,
+                "predicted_ms": 8436.627,
+                "predicted_per_token_ms": 131.822296875,
+                "predicted_per_second": 7.585970080222818
+              }
+            },
+            {
+              "request_index": 2,
+              "prompt_sha256": "fdaa8eb047bb50f5fc274e2ad403b1668c6af249ed7ff85f9e0024e8504c390b",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "69629c8f845c2de4c921b410646aeaf01a1198f1292815123951a3cb100b7f5a",
+              "content_sha256": "2ed21563094a210b7de69248967fd8864f90520db6a0d6af9f29030d8a957c08",
+              "ttft_ms": 1329.0761000243947,
+              "latency_ms": 9767.552600009367,
+              "tokens_evaluated": 19,
+              "tokens_cached": 82,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 19,
+                "prompt_ms": 1318.548,
+                "prompt_per_token_ms": 69.39726315789474,
+                "prompt_per_second": 14.409790163118824,
+                "predicted_n": 64,
+                "predicted_ms": 8437.241,
+                "predicted_per_token_ms": 131.831890625,
+                "predicted_per_second": 7.585418029424548
+              }
+            },
+            {
+              "request_index": 3,
+              "prompt_sha256": "969c0b35728fc98cfc05978b4ca4a6411df00983c1e621a86c0facc1fc266bad",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "569a00d4493066de269caef575322a8d1c8909f75eea2f78acc182be494fb61d",
+              "content_sha256": "663096f2c3638e41e40d82ed7b48478f722f2b0babba053bed816773a9c99dbd",
+              "ttft_ms": 1331.7765000101645,
+              "latency_ms": 9768.833100009942,
+              "tokens_evaluated": 17,
+              "tokens_cached": 80,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 17,
+                "prompt_ms": 1320.88,
+                "prompt_per_token_ms": 77.69882352941177,
+                "prompt_per_second": 12.870207740294349,
+                "predicted_n": 64,
+                "predicted_ms": 8436.044,
+                "predicted_per_token_ms": 131.8131875,
+                "predicted_per_second": 7.5864943331258115
+              }
+            }
+          ],
+          "memory_after_batch": {
+            "working_set_bytes": 1945604096,
+            "private_commit_bytes": 1073098752,
+            "lifetime_peak_working_set_bytes": 1945604096
+          }
+        },
+        {
+          "concurrency": 8,
+          "elapsed_seconds": 16.406238299998222,
+          "total_tokens": 512,
+          "tokens_per_second": 31.207641303128913,
+          "requests": [
+            {
+              "request_index": 0,
+              "prompt_sha256": "49525da6bd72b74870806d1ffbed1acc6c190b3cb641a58091e50a52c77fa0e7",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "74b17f99927075892bf13deb665aa64a2981708217d8ab630eb3536fc1c56f01",
+              "content_sha256": "9a40884225dca6fdd5ee236046469e07a7b87b30db9bea662b4d2486217ee045",
+              "ttft_ms": 1427.0065000164323,
+              "latency_ms": 8467.166200018255,
+              "tokens_evaluated": 23,
+              "tokens_cached": 86,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 23,
+                "prompt_ms": 1415.773,
+                "prompt_per_token_ms": 61.55534782608695,
+                "prompt_per_second": 16.245542187907244,
+                "predicted_n": 64,
+                "predicted_ms": 7038.718,
+                "predicted_per_token_ms": 109.97996875,
+                "predicted_per_second": 9.092564867636408
+              }
+            },
+            {
+              "request_index": 1,
+              "prompt_sha256": "6cb2d3b3fc1372350a061e9e092db4358c863c6672839d5e5170383551e70bbb",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "2e4284ff4621a3716ba8989c2e199888951a7fcd41ac802c1583c3407d3cb0b9",
+              "content_sha256": "2f67f2acb5834f81fcdbd2a7e1fdabe685e8ed7c6cbe8ef582d3a84d00ae86f4",
+              "ttft_ms": 9672.656000009738,
+              "latency_ms": 16405.360200005816,
+              "tokens_evaluated": 19,
+              "tokens_cached": 82,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 19,
+                "prompt_ms": 1198.355,
+                "prompt_per_token_ms": 63.07131578947369,
+                "prompt_per_second": 15.855067989034968,
+                "predicted_n": 64,
+                "predicted_ms": 6730.951,
+                "predicted_per_token_ms": 105.171109375,
+                "predicted_per_second": 9.508314649742658
+              }
+            },
+            {
+              "request_index": 2,
+              "prompt_sha256": "fdaa8eb047bb50f5fc274e2ad403b1668c6af249ed7ff85f9e0024e8504c390b",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "c63f1520dd3700ffcbf7b3cf5d68d75e89f3940e33d65f7a761a4707190879b0",
+              "content_sha256": "4cb8e2eb95f15dbb0f260f337d366b98adb5cb1b5d54f18d95db704880591153",
+              "ttft_ms": 1427.6387999998406,
+              "latency_ms": 8467.012499982957,
+              "tokens_evaluated": 19,
+              "tokens_cached": 82,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 19,
+                "prompt_ms": 1416.965,
+                "prompt_per_token_ms": 74.57710526315789,
+                "prompt_per_second": 13.408940940672496,
+                "predicted_n": 64,
+                "predicted_ms": 7038.129,
+                "predicted_per_token_ms": 109.970765625,
+                "predicted_per_second": 9.09332579723958
+              }
+            },
+            {
+              "request_index": 3,
+              "prompt_sha256": "969c0b35728fc98cfc05978b4ca4a6411df00983c1e621a86c0facc1fc266bad",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "569a00d4493066de269caef575322a8d1c8909f75eea2f78acc182be494fb61d",
+              "content_sha256": "663096f2c3638e41e40d82ed7b48478f722f2b0babba053bed816773a9c99dbd",
+              "ttft_ms": 9673.407599999337,
+              "latency_ms": 16405.05140001187,
+              "tokens_evaluated": 17,
+              "tokens_cached": 80,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 17,
+                "prompt_ms": 1199.7,
+                "prompt_per_token_ms": 70.57058823529412,
+                "prompt_per_second": 14.17020921897141,
+                "predicted_n": 64,
+                "predicted_ms": 6730.196,
+                "predicted_per_token_ms": 105.1593125,
+                "predicted_per_second": 9.509381301822414
+              }
+            },
+            {
+              "request_index": 4,
+              "prompt_sha256": "5b61a907cd4be92e9f86e13774a8b1bb502a9e4d0cd58f7ba785d16e56d7639f",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "e9fbb40625c412022657302ddcd8758220e632d55fd5ef0dd0736e076d706b9f",
+              "content_sha256": "a9aa0128092a6988f5a7d6fee03fdcfc7b3139a949fd3116c2e6b03134ec8e0a",
+              "ttft_ms": 1428.868400020292,
+              "latency_ms": 8467.595800000709,
+              "tokens_evaluated": 19,
+              "tokens_cached": 82,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 19,
+                "prompt_ms": 1418.285,
+                "prompt_per_token_ms": 74.64657894736843,
+                "prompt_per_second": 13.396461219007463,
+                "predicted_n": 64,
+                "predicted_ms": 7037.363,
+                "predicted_per_token_ms": 109.958796875,
+                "predicted_per_second": 9.094315583834456
+              }
+            },
+            {
+              "request_index": 5,
+              "prompt_sha256": "e3ed83fbf2f530230e54430b3e8c1a97986c9276c9fafc511138003cba6682f9",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "b38e34b64e4ad0d867fa43166ce4873696a98cc66c2278609b3aee16e79fd45d",
+              "content_sha256": "60d4909e41a8a00da9501384a909703facb863b96fe257de93a4819dee6a497e",
+              "ttft_ms": 9670.521399995778,
+              "latency_ms": 16403.847999987192,
+              "tokens_evaluated": 18,
+              "tokens_cached": 81,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 18,
+                "prompt_ms": 1196.973,
+                "prompt_per_token_ms": 66.49849999999999,
+                "prompt_per_second": 15.037933186462853,
+                "predicted_n": 64,
+                "predicted_ms": 6731.798,
+                "predicted_per_token_ms": 105.18434375,
+                "predicted_per_second": 9.507118306283106
+              }
+            },
+            {
+              "request_index": 6,
+              "prompt_sha256": "a5126ecb3c7a8923bcef41ee8bc3b33950cd43b05aec0b952656ae1caeeb7f0c",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "7909e80186e6d10e297e00384c70a69f040c14129dfa70649b1b7403e85324d5",
+              "content_sha256": "c2c066440dd8631b018099762422d2df3333a976be764470890326f1c73cb8d8",
+              "ttft_ms": 1429.684200003976,
+              "latency_ms": 8467.244200001005,
+              "tokens_evaluated": 18,
+              "tokens_cached": 81,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 18,
+                "prompt_ms": 1419.561,
+                "prompt_per_token_ms": 78.86449999999999,
+                "prompt_per_second": 12.679976415243868,
+                "predicted_n": 64,
+                "predicted_ms": 7036.624,
+                "predicted_per_token_ms": 109.94725,
+                "predicted_per_second": 9.095270686624723
+              }
+            },
+            {
+              "request_index": 7,
+              "prompt_sha256": "2052c3bc7311e6ec7d694ce4562d423d886ae06ca7f6b3c2da719a1321282346",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "0a925a393f227d8c698e81de3cc5287155536c00bce7104003f11403ddacedbf",
+              "content_sha256": "f8adeeaeb83134daeca9677fff7c88c386c5a25b73554db3173b4ad6268a47fe",
+              "ttft_ms": 9668.853800016223,
+              "latency_ms": 16402.85490002134,
+              "tokens_evaluated": 19,
+              "tokens_cached": 82,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 19,
+                "prompt_ms": 1195.647,
+                "prompt_per_token_ms": 62.928789473684205,
+                "prompt_per_second": 15.890977855504175,
+                "predicted_n": 64,
+                "predicted_ms": 6732.545,
+                "predicted_per_token_ms": 105.196015625,
+                "predicted_per_second": 9.506063457429546
+              }
+            }
+          ],
+          "memory_after_batch": {
+            "working_set_bytes": 1973207040,
+            "private_commit_bytes": 1099399168,
+            "lifetime_peak_working_set_bytes": 1973207040
+          }
+        }
+      ]
+    },
+    {
+      "version": "candidate",
+      "run_index": 1,
+      "argv": [
+        "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-benchmark-new\\bin\\Release\\llama-server.exe",
+        "-m",
+        "D:\\Github Site ETU\\ETU-AI\\ai-server\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "58036",
+        "-ngl",
+        "0",
+        "-t",
+        "8",
+        "-tb",
+        "8",
+        "-np",
+        "4",
+        "-c",
+        "8192",
+        "-b",
+        "512",
+        "-ub",
+        "512",
+        "-ctk",
+        "f16",
+        "-ctv",
+        "f16",
+        "--offline",
+        "--no-webui"
+      ],
+      "server_log": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-benchmark-new\\qwen-abba.r01-candidate.server.log",
+      "batches": [
+        {
+          "concurrency": 1,
+          "elapsed_seconds": 3.2045437000051606,
+          "total_tokens": 64,
+          "tokens_per_second": 19.971642140469775,
+          "requests": [
+            {
+              "request_index": 0,
+              "prompt_sha256": "49525da6bd72b74870806d1ffbed1acc6c190b3cb641a58091e50a52c77fa0e7",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "74b17f99927075892bf13deb665aa64a2981708217d8ab630eb3536fc1c56f01",
+              "content_sha256": "9a40884225dca6fdd5ee236046469e07a7b87b30db9bea662b4d2486217ee045",
+              "ttft_ms": 428.2760999922175,
+              "latency_ms": 3204.197999992175,
+              "tokens_evaluated": 23,
+              "tokens_cached": 86,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 23,
+                "prompt_ms": 422.145,
+                "prompt_per_token_ms": 18.354130434782608,
+                "prompt_per_second": 54.48364898316929,
+                "predicted_n": 64,
+                "predicted_ms": 2774.87,
+                "predicted_per_token_ms": 43.35734375,
+                "predicted_per_second": 23.06414354546339
+              }
+            }
+          ],
+          "memory_after_batch": {
+            "working_set_bytes": 1923350528,
+            "private_commit_bytes": 1059643392,
+            "lifetime_peak_working_set_bytes": 1923350528
+          }
+        },
+        {
+          "concurrency": 4,
+          "elapsed_seconds": 7.735589299991261,
+          "total_tokens": 256,
+          "tokens_per_second": 33.093794159972944,
+          "requests": [
+            {
+              "request_index": 0,
+              "prompt_sha256": "49525da6bd72b74870806d1ffbed1acc6c190b3cb641a58091e50a52c77fa0e7",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "09dc63bfd1fb469881abb5f4dbfb30fce2bef44926c57aa76e6b55603a602c9c",
+              "content_sha256": "81019752e4a2693dd0ed18535a81961773d7d9b9fa7b4a31efb52c2ece2c8506",
+              "ttft_ms": 985.6566000089515,
+              "latency_ms": 7691.479400004027,
+              "tokens_evaluated": 23,
+              "tokens_cached": 86,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 23,
+                "prompt_ms": 978.081,
+                "prompt_per_token_ms": 42.525260869565216,
+                "prompt_per_second": 23.515434815725897,
+                "predicted_n": 64,
+                "predicted_ms": 6704.479,
+                "predicted_per_token_ms": 104.757484375,
+                "predicted_per_second": 9.5458573291079
+              }
+            },
+            {
+              "request_index": 1,
+              "prompt_sha256": "6cb2d3b3fc1372350a061e9e092db4358c863c6672839d5e5170383551e70bbb",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "5e18a2c00dc8b1db8a4016550e55fe874faf4b70128beb538fce19e8704384ed",
+              "content_sha256": "4f3478e3c491c509440c4273b4ec68bebe264fe276499a5799725716330e4f0f",
+              "ttft_ms": 983.7824999995064,
+              "latency_ms": 7690.946599992458,
+              "tokens_evaluated": 19,
+              "tokens_cached": 82,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 19,
+                "prompt_ms": 975.637,
+                "prompt_per_token_ms": 51.34931578947368,
+                "prompt_per_second": 19.474456175811294,
+                "predicted_n": 64,
+                "predicted_ms": 6706.007,
+                "predicted_per_token_ms": 104.781359375,
+                "predicted_per_second": 9.543682253836002
+              }
+            },
+            {
+              "request_index": 2,
+              "prompt_sha256": "fdaa8eb047bb50f5fc274e2ad403b1668c6af249ed7ff85f9e0024e8504c390b",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "c63f1520dd3700ffcbf7b3cf5d68d75e89f3940e33d65f7a761a4707190879b0",
+              "content_sha256": "4cb8e2eb95f15dbb0f260f337d366b98adb5cb1b5d54f18d95db704880591153",
+              "ttft_ms": 984.7645999980159,
+              "latency_ms": 7691.5619999927,
+              "tokens_evaluated": 19,
+              "tokens_cached": 82,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 19,
+                "prompt_ms": 976.884,
+                "prompt_per_token_ms": 51.41494736842105,
+                "prompt_per_second": 19.449596881513056,
+                "predicted_n": 64,
+                "predicted_ms": 6705.235,
+                "predicted_per_token_ms": 104.769296875,
+                "predicted_per_second": 9.544781055399252
+              }
+            },
+            {
+              "request_index": 3,
+              "prompt_sha256": "969c0b35728fc98cfc05978b4ca4a6411df00983c1e621a86c0facc1fc266bad",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "dcf736a58b55ed5965548acd2edf40659ffe61d17dac2a8e4298e72b348ccc9b",
+              "content_sha256": "f0394ad11f142b2cc3e569ccfd94ae730f732c376b899cebd5c50c2c8d6e62da",
+              "ttft_ms": 1350.0337000004947,
+              "latency_ms": 7735.259500012035,
+              "tokens_evaluated": 17,
+              "tokens_cached": 80,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 17,
+                "prompt_ms": 362.984,
+                "prompt_per_token_ms": 21.352,
+                "prompt_per_second": 46.834020232296744,
+                "predicted_n": 64,
+                "predicted_ms": 6384.071,
+                "predicted_per_token_ms": 99.751109375,
+                "predicted_per_second": 10.024951163607046
+              }
+            }
+          ],
+          "memory_after_batch": {
+            "working_set_bytes": 1944829952,
+            "private_commit_bytes": 1072766976,
+            "lifetime_peak_working_set_bytes": 1944829952
+          }
+        },
+        {
+          "concurrency": 8,
+          "elapsed_seconds": 15.20813869999256,
+          "total_tokens": 512,
+          "tokens_per_second": 33.666184278043865,
+          "requests": [
+            {
+              "request_index": 0,
+              "prompt_sha256": "49525da6bd72b74870806d1ffbed1acc6c190b3cb641a58091e50a52c77fa0e7",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "74b17f99927075892bf13deb665aa64a2981708217d8ab630eb3536fc1c56f01",
+              "content_sha256": "9a40884225dca6fdd5ee236046469e07a7b87b30db9bea662b4d2486217ee045",
+              "ttft_ms": 1186.7824999790173,
+              "latency_ms": 7832.060399989132,
+              "tokens_evaluated": 23,
+              "tokens_cached": 86,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 23,
+                "prompt_ms": 1175.333,
+                "prompt_per_token_ms": 51.1014347826087,
+                "prompt_per_second": 19.568922169291596,
+                "predicted_n": 64,
+                "predicted_ms": 6644.046,
+                "predicted_per_token_ms": 103.81321875,
+                "predicted_per_second": 9.632684662327744
+              }
+            },
+            {
+              "request_index": 1,
+              "prompt_sha256": "6cb2d3b3fc1372350a061e9e092db4358c863c6672839d5e5170383551e70bbb",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "2d301b8d7725b2c2346ceef662612c90010138e01f2aa4a28c61c364eeb8ecda",
+              "content_sha256": "665ed20155c7d2de9fdea37e89aa804bb124c6b5405ab324ae2dd82b13031f8b",
+              "ttft_ms": 9026.01400000276,
+              "latency_ms": 15205.887199990684,
+              "tokens_evaluated": 19,
+              "tokens_cached": 82,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 19,
+                "prompt_ms": 1189.797,
+                "prompt_per_token_ms": 62.620894736842104,
+                "prompt_per_second": 15.969110697034871,
+                "predicted_n": 64,
+                "predicted_ms": 6178.76,
+                "predicted_per_token_ms": 96.543125,
+                "predicted_per_second": 10.35806537234008
+              }
+            },
+            {
+              "request_index": 2,
+              "prompt_sha256": "fdaa8eb047bb50f5fc274e2ad403b1668c6af249ed7ff85f9e0024e8504c390b",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "e777fc38682637542af70f64fd947572838a671c1c07870d8616d14cfe489965",
+              "content_sha256": "5dd9caef730b15f58dc16084ab1126ebc287f739254fe6d2d6eec6a72660b1ca",
+              "ttft_ms": 1187.401700008195,
+              "latency_ms": 7832.858900015708,
+              "tokens_evaluated": 19,
+              "tokens_cached": 82,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 19,
+                "prompt_ms": 1176.384,
+                "prompt_per_token_ms": 61.91494736842105,
+                "prompt_per_second": 16.151188727490343,
+                "predicted_n": 64,
+                "predicted_ms": 6643.554,
+                "predicted_per_token_ms": 103.80553125,
+                "predicted_per_second": 9.633398027621963
+              }
+            },
+            {
+              "request_index": 3,
+              "prompt_sha256": "969c0b35728fc98cfc05978b4ca4a6411df00983c1e621a86c0facc1fc266bad",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "569a00d4493066de269caef575322a8d1c8909f75eea2f78acc182be494fb61d",
+              "content_sha256": "663096f2c3638e41e40d82ed7b48478f722f2b0babba053bed816773a9c99dbd",
+              "ttft_ms": 1189.730599988252,
+              "latency_ms": 7833.450100006303,
+              "tokens_evaluated": 17,
+              "tokens_cached": 80,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 17,
+                "prompt_ms": 1178.476,
+                "prompt_per_token_ms": 69.32211764705883,
+                "prompt_per_second": 14.425410445354846,
+                "predicted_n": 64,
+                "predicted_ms": 6642.524,
+                "predicted_per_token_ms": 103.7894375,
+                "predicted_per_second": 9.634891797154214
+              }
+            },
+            {
+              "request_index": 4,
+              "prompt_sha256": "5b61a907cd4be92e9f86e13774a8b1bb502a9e4d0cd58f7ba785d16e56d7639f",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "e9fbb40625c412022657302ddcd8758220e632d55fd5ef0dd0736e076d706b9f",
+              "content_sha256": "a9aa0128092a6988f5a7d6fee03fdcfc7b3139a949fd3116c2e6b03134ec8e0a",
+              "ttft_ms": 9025.33279999625,
+              "latency_ms": 15205.783299985342,
+              "tokens_evaluated": 19,
+              "tokens_cached": 82,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 19,
+                "prompt_ms": 1188.602,
+                "prompt_per_token_ms": 62.55800000000001,
+                "prompt_per_second": 15.985165766168993,
+                "predicted_n": 64,
+                "predicted_ms": 6179.234,
+                "predicted_per_token_ms": 96.55053125,
+                "predicted_per_second": 10.357270820299085
+              }
+            },
+            {
+              "request_index": 5,
+              "prompt_sha256": "e3ed83fbf2f530230e54430b3e8c1a97986c9276c9fafc511138003cba6682f9",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "ea3fafa1c6c1739dd3fde0cbc4784302df327a77e177a0762229981afa482e79",
+              "content_sha256": "79863c8fdb22d27e40d48fb909722ad65c07e500e66b901163733f34606d4362",
+              "ttft_ms": 9023.687099979725,
+              "latency_ms": 15204.359099996509,
+              "tokens_evaluated": 18,
+              "tokens_cached": 81,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 18,
+                "prompt_ms": 1187.334,
+                "prompt_per_token_ms": 65.96300000000001,
+                "prompt_per_second": 15.16001394721283,
+                "predicted_n": 64,
+                "predicted_ms": 6179.729,
+                "predicted_per_token_ms": 96.558265625,
+                "predicted_per_second": 10.356441196693252
+              }
+            },
+            {
+              "request_index": 6,
+              "prompt_sha256": "a5126ecb3c7a8923bcef41ee8bc3b33950cd43b05aec0b952656ae1caeeb7f0c",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "22c389c18f27b84caf7d3806d221dc8515ab74a831b3d3dcd9f56306afce75ee",
+              "content_sha256": "08cab7e076702a634764373d05182b27ea16ae32c9d427d5669e899040e86b3e",
+              "ttft_ms": 1188.0117999971844,
+              "latency_ms": 7832.738800003426,
+              "tokens_evaluated": 18,
+              "tokens_cached": 81,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 18,
+                "prompt_ms": 1177.444,
+                "prompt_per_token_ms": 65.41355555555555,
+                "prompt_per_second": 15.287351245579408,
+                "predicted_n": 64,
+                "predicted_ms": 6643.039,
+                "predicted_per_token_ms": 103.797484375,
+                "predicted_per_second": 9.634144854486028
+              }
+            },
+            {
+              "request_index": 7,
+              "prompt_sha256": "2052c3bc7311e6ec7d694ce4562d423d886ae06ca7f6b3c2da719a1321282346",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "f71e91b9e5cd0b5686ee71d3d691435b04069703362939f875b8db948f483eca",
+              "content_sha256": "d4b9f9d2e7595af4e4a2450d98f16ac9923579f4dc9e86ef935e4a6517d52a27",
+              "ttft_ms": 9028.395100001944,
+              "latency_ms": 15207.835800014436,
+              "tokens_evaluated": 19,
+              "tokens_cached": 82,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 19,
+                "prompt_ms": 1190.977,
+                "prompt_per_token_ms": 62.68300000000001,
+                "prompt_per_second": 15.953288770480034,
+                "predicted_n": 64,
+                "predicted_ms": 6178.264,
+                "predicted_per_token_ms": 96.535375,
+                "predicted_per_second": 10.358896932860103
+              }
+            }
+          ],
+          "memory_after_batch": {
+            "working_set_bytes": 1972822016,
+            "private_commit_bytes": 1099345920,
+            "lifetime_peak_working_set_bytes": 1972822016
+          }
+        }
+      ]
+    },
+    {
+      "version": "candidate",
+      "run_index": 2,
+      "argv": [
+        "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-benchmark-new\\bin\\Release\\llama-server.exe",
+        "-m",
+        "D:\\Github Site ETU\\ETU-AI\\ai-server\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "54598",
+        "-ngl",
+        "0",
+        "-t",
+        "8",
+        "-tb",
+        "8",
+        "-np",
+        "4",
+        "-c",
+        "8192",
+        "-b",
+        "512",
+        "-ub",
+        "512",
+        "-ctk",
+        "f16",
+        "-ctv",
+        "f16",
+        "--offline",
+        "--no-webui"
+      ],
+      "server_log": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-benchmark-new\\qwen-abba.r02-candidate.server.log",
+      "batches": [
+        {
+          "concurrency": 1,
+          "elapsed_seconds": 3.3144172999891452,
+          "total_tokens": 64,
+          "tokens_per_second": 19.309578187456843,
+          "requests": [
+            {
+              "request_index": 0,
+              "prompt_sha256": "49525da6bd72b74870806d1ffbed1acc6c190b3cb641a58091e50a52c77fa0e7",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "74b17f99927075892bf13deb665aa64a2981708217d8ab630eb3536fc1c56f01",
+              "content_sha256": "9a40884225dca6fdd5ee236046469e07a7b87b30db9bea662b4d2486217ee045",
+              "ttft_ms": 422.7773000020534,
+              "latency_ms": 3314.0563999768347,
+              "tokens_evaluated": 23,
+              "tokens_cached": 86,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 23,
+                "prompt_ms": 417.728,
+                "prompt_per_token_ms": 18.16208695652174,
+                "prompt_per_second": 55.05975180021449,
+                "predicted_n": 64,
+                "predicted_ms": 2889.96,
+                "predicted_per_token_ms": 45.155625,
+                "predicted_per_second": 22.145635233705658
+              }
+            }
+          ],
+          "memory_after_batch": {
+            "working_set_bytes": 1923502080,
+            "private_commit_bytes": 1060356096,
+            "lifetime_peak_working_set_bytes": 1923502080
+          }
+        },
+        {
+          "concurrency": 4,
+          "elapsed_seconds": 9.133178199990653,
+          "total_tokens": 256,
+          "tokens_per_second": 28.029673175572334,
+          "requests": [
+            {
+              "request_index": 0,
+              "prompt_sha256": "49525da6bd72b74870806d1ffbed1acc6c190b3cb641a58091e50a52c77fa0e7",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "09dc63bfd1fb469881abb5f4dbfb30fce2bef44926c57aa76e6b55603a602c9c",
+              "content_sha256": "81019752e4a2693dd0ed18535a81961773d7d9b9fa7b4a31efb52c2ece2c8506",
+              "ttft_ms": 1182.3472999967635,
+              "latency_ms": 9132.325200014748,
+              "tokens_evaluated": 23,
+              "tokens_cached": 86,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 23,
+                "prompt_ms": 1172.699,
+                "prompt_per_token_ms": 50.98691304347826,
+                "prompt_per_second": 19.612875938326884,
+                "predicted_n": 64,
+                "predicted_ms": 7948.879,
+                "predicted_per_token_ms": 124.201234375,
+                "predicted_per_second": 8.05144977046449
+              }
+            },
+            {
+              "request_index": 1,
+              "prompt_sha256": "6cb2d3b3fc1372350a061e9e092db4358c863c6672839d5e5170383551e70bbb",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "ca5f28e86a2362c312a37786d9b5354f36c57485e5696a2d3f2b85e85b21d79c",
+              "content_sha256": "2c00782966f769a931ddc0bd32882552bc0bc52aa87c9fbcc7215aab3fc01897",
+              "ttft_ms": 1178.515499981586,
+              "latency_ms": 9130.285799998092,
+              "tokens_evaluated": 19,
+              "tokens_cached": 82,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 19,
+                "prompt_ms": 1168.75,
+                "prompt_per_token_ms": 61.51315789473684,
+                "prompt_per_second": 16.25668449197861,
+                "predicted_n": 64,
+                "predicted_ms": 7950.486,
+                "predicted_per_token_ms": 124.22634375,
+                "predicted_per_second": 8.049822363060573
+              }
+            },
+            {
+              "request_index": 2,
+              "prompt_sha256": "fdaa8eb047bb50f5fc274e2ad403b1668c6af249ed7ff85f9e0024e8504c390b",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "69629c8f845c2de4c921b410646aeaf01a1198f1292815123951a3cb100b7f5a",
+              "content_sha256": "2ed21563094a210b7de69248967fd8864f90520db6a0d6af9f29030d8a957c08",
+              "ttft_ms": 1179.90170000121,
+              "latency_ms": 9131.858900014777,
+              "tokens_evaluated": 19,
+              "tokens_cached": 82,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 19,
+                "prompt_ms": 1170.084,
+                "prompt_per_token_ms": 61.58336842105263,
+                "prompt_per_second": 16.238150423388408,
+                "predicted_n": 64,
+                "predicted_ms": 7949.928,
+                "predicted_per_token_ms": 124.217625,
+                "predicted_per_second": 8.05038737457748
+              }
+            },
+            {
+              "request_index": 3,
+              "prompt_sha256": "969c0b35728fc98cfc05978b4ca4a6411df00983c1e621a86c0facc1fc266bad",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "569a00d4493066de269caef575322a8d1c8909f75eea2f78acc182be494fb61d",
+              "content_sha256": "663096f2c3638e41e40d82ed7b48478f722f2b0babba053bed816773a9c99dbd",
+              "ttft_ms": 1181.4052000117954,
+              "latency_ms": 9131.865100003779,
+              "tokens_evaluated": 17,
+              "tokens_cached": 80,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 17,
+                "prompt_ms": 1171.359,
+                "prompt_per_token_ms": 68.9034705882353,
+                "prompt_per_second": 14.513057055949544,
+                "predicted_n": 64,
+                "predicted_ms": 7949.364,
+                "predicted_per_token_ms": 124.2088125,
+                "predicted_per_second": 8.050958542092173
+              }
+            }
+          ],
+          "memory_after_batch": {
+            "working_set_bytes": 1946714112,
+            "private_commit_bytes": 1076006912,
+            "lifetime_peak_working_set_bytes": 1947332608
+          }
+        },
+        {
+          "concurrency": 8,
+          "elapsed_seconds": 14.673214299982646,
+          "total_tokens": 512,
+          "tokens_per_second": 34.89351341379956,
+          "requests": [
+            {
+              "request_index": 0,
+              "prompt_sha256": "49525da6bd72b74870806d1ffbed1acc6c190b3cb641a58091e50a52c77fa0e7",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "09dc63bfd1fb469881abb5f4dbfb30fce2bef44926c57aa76e6b55603a602c9c",
+              "content_sha256": "81019752e4a2693dd0ed18535a81961773d7d9b9fa7b4a31efb52c2ece2c8506",
+              "ttft_ms": 1126.1358999763615,
+              "latency_ms": 7348.506099981023,
+              "tokens_evaluated": 23,
+              "tokens_cached": 86,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 23,
+                "prompt_ms": 1115.032,
+                "prompt_per_token_ms": 48.47965217391304,
+                "prompt_per_second": 20.627210698885772,
+                "predicted_n": 64,
+                "predicted_ms": 6221.514,
+                "predicted_per_token_ms": 97.21115625,
+                "predicted_per_second": 10.286885153678027
+              }
+            },
+            {
+              "request_index": 1,
+              "prompt_sha256": "6cb2d3b3fc1372350a061e9e092db4358c863c6672839d5e5170383551e70bbb",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "2d301b8d7725b2c2346ceef662612c90010138e01f2aa4a28c61c364eeb8ecda",
+              "content_sha256": "665ed20155c7d2de9fdea37e89aa804bb124c6b5405ab324ae2dd82b13031f8b",
+              "ttft_ms": 8408.916699991096,
+              "latency_ms": 14672.270800016122,
+              "tokens_evaluated": 19,
+              "tokens_cached": 82,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 19,
+                "prompt_ms": 1053.388,
+                "prompt_per_token_ms": 55.44147368421052,
+                "prompt_per_second": 18.037038584073485,
+                "predicted_n": 64,
+                "predicted_ms": 6262.199,
+                "predicted_per_token_ms": 97.846859375,
+                "predicted_per_second": 10.220052093521781
+              }
+            },
+            {
+              "request_index": 2,
+              "prompt_sha256": "fdaa8eb047bb50f5fc274e2ad403b1668c6af249ed7ff85f9e0024e8504c390b",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "c63f1520dd3700ffcbf7b3cf5d68d75e89f3940e33d65f7a761a4707190879b0",
+              "content_sha256": "4cb8e2eb95f15dbb0f260f337d366b98adb5cb1b5d54f18d95db704880591153",
+              "ttft_ms": 8407.347800006391,
+              "latency_ms": 14671.364100009669,
+              "tokens_evaluated": 19,
+              "tokens_cached": 82,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 19,
+                "prompt_ms": 1052.39,
+                "prompt_per_token_ms": 55.38894736842106,
+                "prompt_per_second": 18.054143425916248,
+                "predicted_n": 64,
+                "predicted_ms": 6262.764,
+                "predicted_per_token_ms": 97.8556875,
+                "predicted_per_second": 10.219130083777706
+              }
+            },
+            {
+              "request_index": 3,
+              "prompt_sha256": "969c0b35728fc98cfc05978b4ca4a6411df00983c1e621a86c0facc1fc266bad",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "569a00d4493066de269caef575322a8d1c8909f75eea2f78acc182be494fb61d",
+              "content_sha256": "663096f2c3638e41e40d82ed7b48478f722f2b0babba053bed816773a9c99dbd",
+              "ttft_ms": 1128.8044000102673,
+              "latency_ms": 7350.810600008117,
+              "tokens_evaluated": 17,
+              "tokens_cached": 80,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 17,
+                "prompt_ms": 1116.171,
+                "prompt_per_token_ms": 65.65711764705883,
+                "prompt_per_second": 15.230641183116207,
+                "predicted_n": 64,
+                "predicted_ms": 6221.112,
+                "predicted_per_token_ms": 97.204875,
+                "predicted_per_second": 10.287549878542615
+              }
+            },
+            {
+              "request_index": 4,
+              "prompt_sha256": "5b61a907cd4be92e9f86e13774a8b1bb502a9e4d0cd58f7ba785d16e56d7639f",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "e9fbb40625c412022657302ddcd8758220e632d55fd5ef0dd0736e076d706b9f",
+              "content_sha256": "a9aa0128092a6988f5a7d6fee03fdcfc7b3139a949fd3116c2e6b03134ec8e0a",
+              "ttft_ms": 8409.485899988795,
+              "latency_ms": 14672.40299997502,
+              "tokens_evaluated": 19,
+              "tokens_cached": 82,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 19,
+                "prompt_ms": 1054.362,
+                "prompt_per_token_ms": 55.492736842105266,
+                "prompt_per_second": 18.020376303394848,
+                "predicted_n": 64,
+                "predicted_ms": 6261.683,
+                "predicted_per_token_ms": 97.838796875,
+                "predicted_per_second": 10.220894286727706
+              }
+            },
+            {
+              "request_index": 5,
+              "prompt_sha256": "e3ed83fbf2f530230e54430b3e8c1a97986c9276c9fafc511138003cba6682f9",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "ea3fafa1c6c1739dd3fde0cbc4784302df327a77e177a0762229981afa482e79",
+              "content_sha256": "79863c8fdb22d27e40d48fb909722ad65c07e500e66b901163733f34606d4362",
+              "ttft_ms": 8405.71690001525,
+              "latency_ms": 14670.16110001714,
+              "tokens_evaluated": 18,
+              "tokens_cached": 81,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 18,
+                "prompt_ms": 1051.307,
+                "prompt_per_token_ms": 58.405944444444444,
+                "prompt_per_second": 17.121544896019905,
+                "predicted_n": 64,
+                "predicted_ms": 6263.39,
+                "predicted_per_token_ms": 97.86546875,
+                "predicted_per_second": 10.21810872386998
+              }
+            },
+            {
+              "request_index": 6,
+              "prompt_sha256": "a5126ecb3c7a8923bcef41ee8bc3b33950cd43b05aec0b952656ae1caeeb7f0c",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "22c389c18f27b84caf7d3806d221dc8515ab74a831b3d3dcd9f56306afce75ee",
+              "content_sha256": "08cab7e076702a634764373d05182b27ea16ae32c9d427d5669e899040e86b3e",
+              "ttft_ms": 1125.7868999964558,
+              "latency_ms": 7348.631900007604,
+              "tokens_evaluated": 18,
+              "tokens_cached": 81,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 18,
+                "prompt_ms": 1113.906,
+                "prompt_per_token_ms": 61.88366666666666,
+                "prompt_per_second": 16.159352764057292,
+                "predicted_n": 64,
+                "predicted_ms": 6221.85,
+                "predicted_per_token_ms": 97.21640625,
+                "predicted_per_second": 10.286329628647428
+              }
+            },
+            {
+              "request_index": 7,
+              "prompt_sha256": "2052c3bc7311e6ec7d694ce4562d423d886ae06ca7f6b3c2da719a1321282346",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "0a925a393f227d8c698e81de3cc5287155536c00bce7104003f11403ddacedbf",
+              "content_sha256": "f8adeeaeb83134daeca9677fff7c88c386c5a25b73554db3173b4ad6268a47fe",
+              "ttft_ms": 1125.7555999909528,
+              "latency_ms": 7349.353099998552,
+              "tokens_evaluated": 19,
+              "tokens_cached": 82,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 19,
+                "prompt_ms": 1112.686,
+                "prompt_per_token_ms": 58.56242105263158,
+                "prompt_per_second": 17.07579676566435,
+                "predicted_n": 64,
+                "predicted_ms": 6222.268,
+                "predicted_per_token_ms": 97.2229375,
+                "predicted_per_second": 10.285638612801634
+              }
+            }
+          ],
+          "memory_after_batch": {
+            "working_set_bytes": 1964826624,
+            "private_commit_bytes": 1092665344,
+            "lifetime_peak_working_set_bytes": 1964826624
+          }
+        }
+      ]
+    },
+    {
+      "version": "baseline",
+      "run_index": 3,
+      "argv": [
+        "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-perf-audit\\bin\\Release\\llama-server.exe",
+        "-m",
+        "D:\\Github Site ETU\\ETU-AI\\ai-server\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "57658",
+        "-ngl",
+        "0",
+        "-t",
+        "8",
+        "-tb",
+        "8",
+        "-np",
+        "4",
+        "-c",
+        "8192",
+        "-b",
+        "512",
+        "-ub",
+        "512",
+        "-ctk",
+        "f16",
+        "-ctv",
+        "f16",
+        "--offline",
+        "--no-webui"
+      ],
+      "server_log": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-benchmark-new\\qwen-abba.r03-baseline.server.log",
+      "batches": [
+        {
+          "concurrency": 1,
+          "elapsed_seconds": 2.9973421999893617,
+          "total_tokens": 64,
+          "tokens_per_second": 21.352250003428754,
+          "requests": [
+            {
+              "request_index": 0,
+              "prompt_sha256": "49525da6bd72b74870806d1ffbed1acc6c190b3cb641a58091e50a52c77fa0e7",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "74b17f99927075892bf13deb665aa64a2981708217d8ab630eb3536fc1c56f01",
+              "content_sha256": "9a40884225dca6fdd5ee236046469e07a7b87b30db9bea662b4d2486217ee045",
+              "ttft_ms": 384.02029999997467,
+              "latency_ms": 2997.0069999981206,
+              "tokens_evaluated": 23,
+              "tokens_cached": 86,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 23,
+                "prompt_ms": 379.5,
+                "prompt_per_token_ms": 16.5,
+                "prompt_per_second": 60.60606060606061,
+                "predicted_n": 64,
+                "predicted_ms": 2612.263,
+                "predicted_per_token_ms": 40.816609375,
+                "predicted_per_second": 24.499830223832745
+              }
+            }
+          ],
+          "memory_after_batch": {
+            "working_set_bytes": 1923899392,
+            "private_commit_bytes": 1060073472,
+            "lifetime_peak_working_set_bytes": 1923899392
+          }
+        },
+        {
+          "concurrency": 4,
+          "elapsed_seconds": 6.872245200007455,
+          "total_tokens": 256,
+          "tokens_per_second": 37.251290160560956,
+          "requests": [
+            {
+              "request_index": 0,
+              "prompt_sha256": "49525da6bd72b74870806d1ffbed1acc6c190b3cb641a58091e50a52c77fa0e7",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "9462b17dcb460f196c99f4fda59a556023c60dea415851a1a874bf31b66042ab",
+              "content_sha256": "2182292db51d7d0eb57ae73a65b31ec4d04564b91f6c66c2b699ea273ddb247c",
+              "ttft_ms": 1069.9599000217859,
+              "latency_ms": 6870.672800025204,
+              "tokens_evaluated": 23,
+              "tokens_cached": 86,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 23,
+                "prompt_ms": 1059.07,
+                "prompt_per_token_ms": 46.046521739130434,
+                "prompt_per_second": 21.717166948360354,
+                "predicted_n": 64,
+                "predicted_ms": 5799.006,
+                "predicted_per_token_ms": 90.60946875,
+                "predicted_per_second": 11.036374164813763
+              }
+            },
+            {
+              "request_index": 1,
+              "prompt_sha256": "6cb2d3b3fc1372350a061e9e092db4358c863c6672839d5e5170383551e70bbb",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "2e4284ff4621a3716ba8989c2e199888951a7fcd41ac802c1583c3407d3cb0b9",
+              "content_sha256": "2f67f2acb5834f81fcdbd2a7e1fdabe685e8ed7c6cbe8ef582d3a84d00ae86f4",
+              "ttft_ms": 1071.1502000049222,
+              "latency_ms": 6871.315099997446,
+              "tokens_evaluated": 19,
+              "tokens_cached": 82,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 19,
+                "prompt_ms": 1060.355,
+                "prompt_per_token_ms": 55.808157894736844,
+                "prompt_per_second": 17.918527285673196,
+                "predicted_n": 64,
+                "predicted_ms": 5798.291,
+                "predicted_per_token_ms": 90.598296875,
+                "predicted_per_second": 11.037735084355027
+              }
+            },
+            {
+              "request_index": 2,
+              "prompt_sha256": "fdaa8eb047bb50f5fc274e2ad403b1668c6af249ed7ff85f9e0024e8504c390b",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "69629c8f845c2de4c921b410646aeaf01a1198f1292815123951a3cb100b7f5a",
+              "content_sha256": "2ed21563094a210b7de69248967fd8864f90520db6a0d6af9f29030d8a957c08",
+              "ttft_ms": 1068.384199985303,
+              "latency_ms": 6869.950599997537,
+              "tokens_evaluated": 19,
+              "tokens_cached": 82,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 19,
+                "prompt_ms": 1057.866,
+                "prompt_per_token_ms": 55.677157894736844,
+                "prompt_per_second": 17.960686892290706,
+                "predicted_n": 64,
+                "predicted_ms": 5799.822,
+                "predicted_per_token_ms": 90.62221875,
+                "predicted_per_second": 11.034821413484758
+              }
+            },
+            {
+              "request_index": 3,
+              "prompt_sha256": "969c0b35728fc98cfc05978b4ca4a6411df00983c1e621a86c0facc1fc266bad",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "569a00d4493066de269caef575322a8d1c8909f75eea2f78acc182be494fb61d",
+              "content_sha256": "663096f2c3638e41e40d82ed7b48478f722f2b0babba053bed816773a9c99dbd",
+              "ttft_ms": 1072.7665000013076,
+              "latency_ms": 6872.0558999921195,
+              "tokens_evaluated": 17,
+              "tokens_cached": 80,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 17,
+                "prompt_ms": 1061.526,
+                "prompt_per_token_ms": 62.442705882352946,
+                "prompt_per_second": 16.014680752049408,
+                "predicted_n": 64,
+                "predicted_ms": 5797.569,
+                "predicted_per_token_ms": 90.587015625,
+                "predicted_per_second": 11.039109668207484
+              }
+            }
+          ],
+          "memory_after_batch": {
+            "working_set_bytes": 1945120768,
+            "private_commit_bytes": 1073262592,
+            "lifetime_peak_working_set_bytes": 1945120768
+          }
+        },
+        {
+          "concurrency": 8,
+          "elapsed_seconds": 14.925258400005987,
+          "total_tokens": 512,
+          "tokens_per_second": 34.304263703722185,
+          "requests": [
+            {
+              "request_index": 0,
+              "prompt_sha256": "49525da6bd72b74870806d1ffbed1acc6c190b3cb641a58091e50a52c77fa0e7",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "74b17f99927075892bf13deb665aa64a2981708217d8ab630eb3536fc1c56f01",
+              "content_sha256": "9a40884225dca6fdd5ee236046469e07a7b87b30db9bea662b4d2486217ee045",
+              "ttft_ms": 1164.7261999896728,
+              "latency_ms": 7421.3688999880105,
+              "tokens_evaluated": 23,
+              "tokens_cached": 86,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 23,
+                "prompt_ms": 1154.193,
+                "prompt_per_token_ms": 50.18230434782608,
+                "prompt_per_second": 19.927343173975235,
+                "predicted_n": 64,
+                "predicted_ms": 6255.321,
+                "predicted_per_token_ms": 97.739390625,
+                "predicted_per_second": 10.231289489380321
+              }
+            },
+            {
+              "request_index": 1,
+              "prompt_sha256": "6cb2d3b3fc1372350a061e9e092db4358c863c6672839d5e5170383551e70bbb",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "2d301b8d7725b2c2346ceef662612c90010138e01f2aa4a28c61c364eeb8ecda",
+              "content_sha256": "665ed20155c7d2de9fdea37e89aa804bb124c6b5405ab324ae2dd82b13031f8b",
+              "ttft_ms": 1168.2768000173382,
+              "latency_ms": 7423.488300002646,
+              "tokens_evaluated": 19,
+              "tokens_cached": 82,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 19,
+                "prompt_ms": 1156.591,
+                "prompt_per_token_ms": 60.87321052631578,
+                "prompt_per_second": 16.427587626049313,
+                "predicted_n": 64,
+                "predicted_ms": 6254.629,
+                "predicted_per_token_ms": 97.728578125,
+                "predicted_per_second": 10.232421459370332
+              }
+            },
+            {
+              "request_index": 2,
+              "prompt_sha256": "fdaa8eb047bb50f5fc274e2ad403b1668c6af249ed7ff85f9e0024e8504c390b",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "e777fc38682637542af70f64fd947572838a671c1c07870d8616d14cfe489965",
+              "content_sha256": "5dd9caef730b15f58dc16084ab1126ebc287f739254fe6d2d6eec6a72660b1ca",
+              "ttft_ms": 8529.159800003981,
+              "latency_ms": 14923.357899999246,
+              "tokens_evaluated": 19,
+              "tokens_cached": 82,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 19,
+                "prompt_ms": 1099.339,
+                "prompt_per_token_ms": 57.85994736842105,
+                "prompt_per_second": 17.283112852359466,
+                "predicted_n": 64,
+                "predicted_ms": 6392.812,
+                "predicted_per_token_ms": 99.8876875,
+                "predicted_per_second": 10.011243878280794
+              }
+            },
+            {
+              "request_index": 3,
+              "prompt_sha256": "969c0b35728fc98cfc05978b4ca4a6411df00983c1e621a86c0facc1fc266bad",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "569a00d4493066de269caef575322a8d1c8909f75eea2f78acc182be494fb61d",
+              "content_sha256": "663096f2c3638e41e40d82ed7b48478f722f2b0babba053bed816773a9c99dbd",
+              "ttft_ms": 8532.459999987623,
+              "latency_ms": 14923.933599988231,
+              "tokens_evaluated": 17,
+              "tokens_cached": 80,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 17,
+                "prompt_ms": 1103.145,
+                "prompt_per_token_ms": 64.89088235294118,
+                "prompt_per_second": 15.410485475617438,
+                "predicted_n": 64,
+                "predicted_ms": 6390.367,
+                "predicted_per_token_ms": 99.849484375,
+                "predicted_per_second": 10.015074251604016
+              }
+            },
+            {
+              "request_index": 4,
+              "prompt_sha256": "5b61a907cd4be92e9f86e13774a8b1bb502a9e4d0cd58f7ba785d16e56d7639f",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "51d74fa1d9c5789c9002361f8d1a25874eb0081261857c3b44c0c7269e95f82a",
+              "content_sha256": "456a803d3de9de9fe27a1d0cdef6651f0678ebfa89a5194407d28aee026b21a0",
+              "ttft_ms": 8531.236999988323,
+              "latency_ms": 14923.299999994924,
+              "tokens_evaluated": 19,
+              "tokens_cached": 82,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 19,
+                "prompt_ms": 1101.95,
+                "prompt_per_token_ms": 57.997368421052634,
+                "prompt_per_second": 17.242161622578156,
+                "predicted_n": 64,
+                "predicted_ms": 6391.115,
+                "predicted_per_token_ms": 99.861171875,
+                "predicted_per_second": 10.013902112542178
+              }
+            },
+            {
+              "request_index": 5,
+              "prompt_sha256": "e3ed83fbf2f530230e54430b3e8c1a97986c9276c9fafc511138003cba6682f9",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "ea3fafa1c6c1739dd3fde0cbc4784302df327a77e177a0762229981afa482e79",
+              "content_sha256": "79863c8fdb22d27e40d48fb909722ad65c07e500e66b901163733f34606d4362",
+              "ttft_ms": 1168.9859999751206,
+              "latency_ms": 7424.4470999983605,
+              "tokens_evaluated": 18,
+              "tokens_cached": 81,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 18,
+                "prompt_ms": 1157.73,
+                "prompt_per_token_ms": 64.31833333333333,
+                "prompt_per_second": 15.547666554377964,
+                "predicted_n": 64,
+                "predicted_ms": 6254.67,
+                "predicted_per_token_ms": 97.72921875,
+                "predicted_per_second": 10.232354384803674
+              }
+            },
+            {
+              "request_index": 6,
+              "prompt_sha256": "a5126ecb3c7a8923bcef41ee8bc3b33950cd43b05aec0b952656ae1caeeb7f0c",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "22c389c18f27b84caf7d3806d221dc8515ab74a831b3d3dcd9f56306afce75ee",
+              "content_sha256": "08cab7e076702a634764373d05182b27ea16ae32c9d427d5669e899040e86b3e",
+              "ttft_ms": 8530.015600001207,
+              "latency_ms": 14923.716399993282,
+              "tokens_evaluated": 18,
+              "tokens_cached": 81,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 18,
+                "prompt_ms": 1100.578,
+                "prompt_per_token_ms": 61.14322222222222,
+                "prompt_per_second": 16.35504253219672,
+                "predicted_n": 64,
+                "predicted_ms": 6392.06,
+                "predicted_per_token_ms": 99.8759375,
+                "predicted_per_second": 10.01242166062271
+              }
+            },
+            {
+              "request_index": 7,
+              "prompt_sha256": "2052c3bc7311e6ec7d694ce4562d423d886ae06ca7f6b3c2da719a1321282346",
+              "tokens": 64,
+              "streamed_token_ids": 64,
+              "streamed_tokens_sha256": "f71e91b9e5cd0b5686ee71d3d691435b04069703362939f875b8db948f483eca",
+              "content_sha256": "d4b9f9d2e7595af4e4a2450d98f16ac9923579f4dc9e86ef935e4a6517d52a27",
+              "ttft_ms": 1167.1090000018012,
+              "latency_ms": 7423.293800005922,
+              "tokens_evaluated": 19,
+              "tokens_cached": 82,
+              "server_timings": {
+                "cache_n": 0,
+                "prompt_n": 19,
+                "prompt_ms": 1155.37,
+                "prompt_per_token_ms": 60.808947368421045,
+                "prompt_per_second": 16.444948371517352,
+                "predicted_n": 64,
+                "predicted_ms": 6254.919,
+                "predicted_per_token_ms": 97.733109375,
+                "predicted_per_second": 10.231947048395032
+              }
+            }
+          ],
+          "memory_after_batch": {
+            "working_set_bytes": 1958658048,
+            "private_commit_bytes": 1085411328,
+            "lifetime_peak_working_set_bytes": 1958658048
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "concurrency": 1,
+      "versions": {
+        "baseline": {
+          "runs": 2,
+          "requests": 2,
+          "median_batch_tokens_per_second": 20.682044128235773,
+          "batch_tokens_per_second": [
+            20.011838253042793,
+            21.352250003428754
+          ],
+          "ttft_p50_ms": 388.1552499951795,
+          "ttft_p95_ms": 391.8767049908638,
+          "latency_p50_ms": 3097.351999997045,
+          "latency_p95_ms": 3187.662499996077,
+          "output_hashes_stable": true
+        },
+        "candidate": {
+          "runs": 2,
+          "requests": 2,
+          "median_batch_tokens_per_second": 19.64061016396331,
+          "batch_tokens_per_second": [
+            19.971642140469775,
+            19.309578187456843
+          ],
+          "ttft_p50_ms": 425.52669999713544,
+          "ttft_p95_ms": 428.0011599927093,
+          "latency_p50_ms": 3259.127199984505,
+          "latency_p95_ms": 3308.5634799776017,
+          "output_hashes_stable": true
+        }
+      },
+      "candidate_throughput_change_percent": -5.03544987050224,
+      "output_hash_sets_match": true
+    },
+    {
+      "concurrency": 4,
+      "versions": {
+        "baseline": {
+          "runs": 2,
+          "requests": 8,
+          "median_batch_tokens_per_second": 31.728106224058585,
+          "batch_tokens_per_second": [
+            26.20492228755621,
+            37.251290160560956
+          ],
+          "ttft_p50_ms": 1200.2404500090051,
+          "ttft_p95_ms": 1331.2852400078555,
+          "latency_p50_ms": 8319.457349993172,
+          "latency_p95_ms": 9768.5647550039,
+          "output_hashes_stable": true
+        },
+        "candidate": {
+          "runs": 2,
+          "requests": 8,
+          "median_batch_tokens_per_second": 30.56173366777264,
+          "batch_tokens_per_second": [
+            33.093794159972944,
+            28.029673175572334
+          ],
+          "ttft_p50_ms": 1179.208599991398,
+          "ttft_p95_ms": 1291.3434599991888,
+          "latency_p50_ms": 8432.772650005063,
+          "latency_p95_ms": 9132.164165010909,
+          "output_hashes_stable": false
+        }
+      },
+      "candidate_throughput_change_percent": -3.676149304497467,
+      "output_hash_sets_match": false
+    },
+    {
+      "concurrency": 8,
+      "versions": {
+        "baseline": {
+          "runs": 2,
+          "requests": 16,
+          "median_batch_tokens_per_second": 32.75595250342555,
+          "batch_tokens_per_second": [
+            31.207641303128913,
+            34.304263703722185
+          ],
+          "ttft_p50_ms": 4979.422000003979,
+          "ttft_p95_ms": 9672.843900007138,
+          "latency_p50_ms": 11695.447899997816,
+          "latency_p95_ms": 16405.128600010357,
+          "output_hashes_stable": false
+        },
+        "candidate": {
+          "runs": 2,
+          "requests": 16,
+          "median_batch_tokens_per_second": 34.27984884592171,
+          "batch_tokens_per_second": [
+            33.666184278043865,
+            34.89351341379956
+          ],
+          "ttft_p50_ms": 4797.723750001751,
+          "ttft_p95_ms": 9026.609275002556,
+          "latency_p50_ms": 11251.805600011721,
+          "latency_p95_ms": 15206.374349996622,
+          "output_hashes_stable": false
+        }
+      },
+      "candidate_throughput_change_percent": 4.652273025297604,
+      "output_hash_sets_match": false
+    }
+  ],
+  "completed": true
+}

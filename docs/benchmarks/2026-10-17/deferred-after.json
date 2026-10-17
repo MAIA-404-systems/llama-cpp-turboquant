@@ -1,0 +1,15 @@
+{
+  "wrapped_completion": {
+    "passed": true,
+    "seconds_after_slot_release": 0.014999999984866008,
+    "pinned_still_waiting": true,
+    "error": null
+  },
+  "slot_erase": {
+    "passed": true,
+    "seconds_after_slot_release": 0.030999999988125637,
+    "pinned_still_waiting": true,
+    "error": null
+  },
+  "passed": true
+}

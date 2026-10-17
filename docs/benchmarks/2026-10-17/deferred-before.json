@@ -1,0 +1,15 @@
+{
+  "wrapped_completion": {
+    "passed": false,
+    "seconds_after_slot_release": 2.0,
+    "pinned_still_waiting": true,
+    "error": "free slot remained idle behind the pinned request"
+  },
+  "slot_erase": {
+    "passed": false,
+    "seconds_after_slot_release": 2.0,
+    "pinned_still_waiting": true,
+    "error": "free slot remained idle behind the pinned request"
+  },
+  "passed": false
+}

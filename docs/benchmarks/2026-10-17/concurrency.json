@@ -1,0 +1,21 @@
+{
+  "busy_slot": {
+    "active_matches": true,
+    "queued_matches": true,
+    "active_count": 256
+  },
+  "parallel": {
+    "clients": 8,
+    "slots": 4,
+    "requests": 24,
+    "matches": 24,
+    "elapsed_seconds": 0.29699999999138527
+  },
+  "cancellation": {
+    "survivors": 8,
+    "requests": 8,
+    "slots_idle": true
+  },
+  "passed": true,
+  "busy_slot_deferred": true
+}

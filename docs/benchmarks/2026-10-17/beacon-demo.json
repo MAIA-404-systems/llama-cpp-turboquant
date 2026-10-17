@@ -1,0 +1,396 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-10-17T20-36-33-566Z-969add97",
+  "startedAt": "2026-10-17T20:36:33.569Z",
+  "input": {
+    "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "prompt": "Explique brièvement pourquoi un cache clé-valeur accélère la génération.",
+    "maxTokens": 128,
+    "context": 4096,
+    "repeats": 2,
+    "concurrency": 4
+  },
+  "status": "complete",
+  "results": [
+    {
+      "candidate": "base",
+      "label": "Serveur de base",
+      "revision": "version: 10744 (32ce2e73c)",
+      "provenance": {
+        "executable": {
+          "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-perf-audit\\bin\\Release\\llama-server.exe",
+          "bytes": 19335680,
+          "modifiedAt": "2026-10-16T10:10:26.736Z",
+          "version": "version: 10744 (32ce2e73c)\r\nbuilt with MSVC 19.43.34810.0 for x64",
+          "sha256": "9c75d1d733d6adf85f94ceea84212db8c12b597e533b8ee8b6e6920da89fc8e8"
+        },
+        "executablePathVerified": true,
+        "commandLine": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-perf-audit\\bin\\Release\\llama-server.exe -m \"D:\\Github Site ETU\\ETU-AI\\ai-server\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf\" --n-gpu-layers 28 --n-cpu-moe 0 --cache-type-k f16 --cache-type-v f16 -c 4096 --load-mode mmap+mlock --host 127.0.0.1 --port 17881 --reasoning off --reasoning-budget 0",
+        "pid": 2316,
+        "beaconConfig": {
+          "ngl": 28,
+          "ncmoe": 0,
+          "cache_k": "f16",
+          "cache_v": "f16",
+          "speed": 40,
+          "vram": 1177.5600891113281
+        },
+        "context": 4096,
+        "targetDevice": "CPU"
+      },
+      "round": 1,
+      "concurrency": 4,
+      "loadMs": 6157,
+      "processElapsedMs": 18774,
+      "memory": {
+        "workingSetMb": 1880,
+        "peakWorkingSetMb": 1880,
+        "privateBytesMb": 906,
+        "samples": 36
+      },
+      "batchDurationMs": 11232,
+      "aggregateGenerationTokensPerSecond": 38.10626398246314,
+      "outputTokens": 428,
+      "metrics": {
+        "ttftMs": 1797,
+        "generationTokensPerSecond": 12.324189471325791,
+        "promptTokensPerSecond": 28.3093115557647,
+        "totalMs": 10754
+      },
+      "requests": [
+        {
+          "request": 1,
+          "ttftMs": 1798,
+          "generationTokensPerSecond": 12.027459397301651,
+          "promptTokensPerSecond": 28.321508120307406,
+          "totalMs": 10282,
+          "outputTokens": 102,
+          "promptTokens": 48,
+          "textSha256": "5b298cb37837a4931a6511bcca191e86748050daafd8be29fba6cafe3176df9e"
+        },
+        {
+          "request": 2,
+          "ttftMs": 1796,
+          "generationTokensPerSecond": 12.620919545349933,
+          "promptTokensPerSecond": 28.34336570381891,
+          "totalMs": 11226,
+          "outputTokens": 119,
+          "promptTokens": 48,
+          "textSha256": "27b983c4f94d80e53cc222aefd60871ab87d9f028f6def69407260327d355978"
+        },
+        {
+          "request": 3,
+          "ttftMs": 1797,
+          "generationTokensPerSecond": 11.98386644743454,
+          "promptTokensPerSecond": 28.297114991221996,
+          "totalMs": 9146,
+          "outputTokens": 88,
+          "promptTokens": 48,
+          "textSha256": "d9cc43b44777b18f1ac975fd28e83110192d32d850028fa8e9ce54100e967b6a"
+        },
+        {
+          "request": 4,
+          "ttftMs": 1797,
+          "generationTokensPerSecond": 12.6261192816014,
+          "promptTokensPerSecond": 28.273030297497073,
+          "totalMs": 11229,
+          "outputTokens": 119,
+          "promptTokens": 48,
+          "textSha256": "27b983c4f94d80e53cc222aefd60871ab87d9f028f6def69407260327d355978"
+        }
+      ],
+      "text": "Un cache clé-valeur accélère la génération en stockant des données fréquemment utilisées dans une mémoire temporaire. Cela permet de réduire le temps d'accès aux données, car elles sont déjà dans la mémoire et non à chaque fois qu'elles sont requises. Cela peut également améliorer la performance du système en réduisant le nombre de requêtes à la base de données ou à d'autres sources de données."
+    },
+    {
+      "candidate": "modified",
+      "label": "Serveur modifié",
+      "revision": "version: 10749 (da16785dc)",
+      "provenance": {
+        "executable": {
+          "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-benchmark-new\\bin\\Release\\llama-server.exe",
+          "bytes": 9238016,
+          "modifiedAt": "2026-10-17T16:44:29.384Z",
+          "version": "version: 10749 (da16785dc)\r\nbuilt with MSVC 19.43.34810.0 for x64",
+          "sha256": "cba41d4d3f3dcd94b7b8d478519f81dacccc8e9c82519b7b7f4d3b8238bb24ba"
+        },
+        "executablePathVerified": true,
+        "commandLine": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-benchmark-new\\bin\\Release\\llama-server.exe -m \"D:\\Github Site ETU\\ETU-AI\\ai-server\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf\" --n-gpu-layers 28 --n-cpu-moe 0 --cache-type-k f16 --cache-type-v f16 -c 4096 --load-mode mmap+mlock --host 127.0.0.1 --port 17882 --reasoning off --reasoning-budget 0",
+        "pid": 43016,
+        "beaconConfig": {
+          "ngl": 28,
+          "ncmoe": 0,
+          "cache_k": "f16",
+          "cache_v": "f16",
+          "speed": 40,
+          "vram": 1177.5600891113281
+        },
+        "context": 4096,
+        "targetDevice": "CPU"
+      },
+      "round": 1,
+      "concurrency": 4,
+      "loadMs": 6041,
+      "processElapsedMs": 18617,
+      "memory": {
+        "workingSetMb": 1874,
+        "peakWorkingSetMb": 1874,
+        "privateBytesMb": 905,
+        "samples": 36
+      },
+      "batchDurationMs": 11271,
+      "aggregateGenerationTokensPerSecond": 39.92413420833442,
+      "outputTokens": 450,
+      "metrics": {
+        "ttftMs": 1930.5,
+        "generationTokensPerSecond": 12.978912310458455,
+        "promptTokensPerSecond": 33.18786623801016,
+        "totalMs": 10573.5
+      },
+      "requests": [
+        {
+          "request": 1,
+          "ttftMs": 488,
+          "generationTokensPerSecond": 11.472097641240321,
+          "promptTokensPerSecond": 123.12427856868025,
+          "totalMs": 10864,
+          "outputTokens": 119,
+          "promptTokens": 48,
+          "textSha256": "298ee49e59a787a27f9ab384fef72448d2a127586c740249b216c2628cbbde78"
+        },
+        {
+          "request": 2,
+          "ttftMs": 1931,
+          "generationTokensPerSecond": 13.713569180296044,
+          "promptTokensPerSecond": 33.17334107377958,
+          "totalMs": 11271,
+          "outputTokens": 128,
+          "promptTokens": 48,
+          "textSha256": "b908f8919e7ef4598d824247ced1929e28cd14a93f86f00694208646987c8ee2"
+        },
+        {
+          "request": 3,
+          "ttftMs": 1930,
+          "generationTokensPerSecond": 13.013807375650673,
+          "promptTokensPerSecond": 33.20239140224074,
+          "totalMs": 9239,
+          "outputTokens": 95,
+          "promptTokens": 48,
+          "textSha256": "512d8a3a1944199d824ed84459db09b51165423c0e6c8e166e6483e42ecbf3bf"
+        },
+        {
+          "request": 4,
+          "ttftMs": 1931,
+          "generationTokensPerSecond": 12.944017245266236,
+          "promptTokensPerSecond": 33.14733992597094,
+          "totalMs": 10283,
+          "outputTokens": 108,
+          "promptTokens": 48,
+          "textSha256": "c2addd1b9bb73c0f293d1422885f1f8cd057c95286d85928119409623666124d"
+        }
+      ],
+      "text": "Un cache clé-valeur accélère la génération en stockant des données fréquemment utilisées dans une mémoire temporaire, ce qui permet de réduire le temps d'accès aux données. Cela permet également de réduire la quantité de données à traiter, car les données fréquemment utilisées sont déjà dans la mémoire. Enfin, un cache clé-valeur peut être utilisé pour stocker des données générées par un algorithme, ce qui peut accélérer la génération elle-même."
+    },
+    {
+      "candidate": "modified",
+      "label": "Serveur modifié",
+      "revision": "version: 10749 (da16785dc)",
+      "provenance": {
+        "executable": {
+          "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-benchmark-new\\bin\\Release\\llama-server.exe",
+          "bytes": 9238016,
+          "modifiedAt": "2026-10-17T16:44:29.384Z",
+          "version": "version: 10749 (da16785dc)\r\nbuilt with MSVC 19.43.34810.0 for x64",
+          "sha256": "cba41d4d3f3dcd94b7b8d478519f81dacccc8e9c82519b7b7f4d3b8238bb24ba"
+        },
+        "executablePathVerified": true,
+        "commandLine": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-benchmark-new\\bin\\Release\\llama-server.exe -m \"D:\\Github Site ETU\\ETU-AI\\ai-server\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf\" --n-gpu-layers 28 --n-cpu-moe 0 --cache-type-k f16 --cache-type-v f16 -c 4096 --load-mode mmap+mlock --host 127.0.0.1 --port 17882 --reasoning off --reasoning-budget 0",
+        "pid": 2656,
+        "beaconConfig": {
+          "ngl": 28,
+          "ncmoe": 0,
+          "cache_k": "f16",
+          "cache_v": "f16",
+          "speed": 40,
+          "vram": 1177.5600891113281
+        },
+        "context": 4096,
+        "targetDevice": "CPU"
+      },
+      "round": 2,
+      "concurrency": 4,
+      "loadMs": 5651,
+      "processElapsedMs": 18785,
+      "memory": {
+        "workingSetMb": 1873,
+        "peakWorkingSetMb": 1873,
+        "privateBytesMb": 905,
+        "samples": 38
+      },
+      "batchDurationMs": 11830,
+      "aggregateGenerationTokensPerSecond": 38.03768936556421,
+      "outputTokens": 450,
+      "metrics": {
+        "ttftMs": 1979.5,
+        "generationTokensPerSecond": 12.251732582408845,
+        "promptTokensPerSecond": 31.694597255473433,
+        "totalMs": 11125.5
+      },
+      "requests": [
+        {
+          "request": 1,
+          "ttftMs": 465,
+          "generationTokensPerSecond": 10.858433042339495,
+          "promptTokensPerSecond": 123.49014008412766,
+          "totalMs": 11433,
+          "outputTokens": 119,
+          "promptTokens": 48,
+          "textSha256": "298ee49e59a787a27f9ab384fef72448d2a127586c740249b216c2628cbbde78"
+        },
+        {
+          "request": 2,
+          "ttftMs": 1981,
+          "generationTokensPerSecond": 12.232231635880897,
+          "promptTokensPerSecond": 31.65861460583376,
+          "totalMs": 10818,
+          "outputTokens": 108,
+          "promptTokens": 48,
+          "textSha256": "c2addd1b9bb73c0f293d1422885f1f8cd057c95286d85928119409623666124d"
+        },
+        {
+          "request": 3,
+          "ttftMs": 1980,
+          "generationTokensPerSecond": 13.003724144685123,
+          "promptTokensPerSecond": 31.680428953008022,
+          "totalMs": 11830,
+          "outputTokens": 128,
+          "promptTokens": 48,
+          "textSha256": "b908f8919e7ef4598d824247ced1929e28cd14a93f86f00694208646987c8ee2"
+        },
+        {
+          "request": 4,
+          "ttftMs": 1979,
+          "generationTokensPerSecond": 12.271233528936795,
+          "promptTokensPerSecond": 31.708765557938847,
+          "totalMs": 9729,
+          "outputTokens": 95,
+          "promptTokens": 48,
+          "textSha256": "512d8a3a1944199d824ed84459db09b51165423c0e6c8e166e6483e42ecbf3bf"
+        }
+      ],
+      "text": "Un cache clé-valeur accélère la génération en stockant des données fréquemment utilisées dans une mémoire temporaire, ce qui permet de réduire le temps d'accès aux données. Cela permet également de réduire la quantité de données à traiter, car les données fréquemment utilisées sont déjà dans la mémoire. Enfin, un cache clé-valeur peut être utilisé pour stocker des données générées par un algorithme, ce qui peut accélérer la génération elle-même."
+    },
+    {
+      "candidate": "base",
+      "label": "Serveur de base",
+      "revision": "version: 10744 (32ce2e73c)",
+      "provenance": {
+        "executable": {
+          "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-perf-audit\\bin\\Release\\llama-server.exe",
+          "bytes": 19335680,
+          "modifiedAt": "2026-10-16T10:10:26.736Z",
+          "version": "version: 10744 (32ce2e73c)\r\nbuilt with MSVC 19.43.34810.0 for x64",
+          "sha256": "9c75d1d733d6adf85f94ceea84212db8c12b597e533b8ee8b6e6920da89fc8e8"
+        },
+        "executablePathVerified": true,
+        "commandLine": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-perf-audit\\bin\\Release\\llama-server.exe -m \"D:\\Github Site ETU\\ETU-AI\\ai-server\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf\" --n-gpu-layers 28 --n-cpu-moe 0 --cache-type-k f16 --cache-type-v f16 -c 4096 --load-mode mmap+mlock --host 127.0.0.1 --port 17881 --reasoning off --reasoning-budget 0",
+        "pid": 14632,
+        "beaconConfig": {
+          "ngl": 28,
+          "ncmoe": 0,
+          "cache_k": "f16",
+          "cache_v": "f16",
+          "speed": 40,
+          "vram": 1177.5600891113281
+        },
+        "context": 4096,
+        "targetDevice": "CPU"
+      },
+      "round": 2,
+      "concurrency": 4,
+      "loadMs": 5718,
+      "processElapsedMs": 20770,
+      "memory": {
+        "workingSetMb": 1874,
+        "peakWorkingSetMb": 1874,
+        "privateBytesMb": 905,
+        "samples": 44
+      },
+      "batchDurationMs": 13724,
+      "aggregateGenerationTokensPerSecond": 32.78852025233152,
+      "outputTokens": 450,
+      "metrics": {
+        "ttftMs": 2026.5,
+        "generationTokensPerSecond": 10.42130027068838,
+        "promptTokensPerSecond": 31.466253497486477,
+        "totalMs": 12814.5
+      },
+      "requests": [
+        {
+          "request": 1,
+          "ttftMs": 501,
+          "generationTokensPerSecond": 9.374329666499952,
+          "promptTokensPerSecond": 114.22669715884888,
+          "totalMs": 13203,
+          "outputTokens": 119,
+          "promptTokens": 48,
+          "textSha256": "298ee49e59a787a27f9ab384fef72448d2a127586c740249b216c2628cbbde78"
+        },
+        {
+          "request": 2,
+          "ttftMs": 2028,
+          "generationTokensPerSecond": 10.396500383948535,
+          "promptTokensPerSecond": 31.426261224249288,
+          "totalMs": 12426,
+          "outputTokens": 108,
+          "promptTokens": 48,
+          "textSha256": "c2addd1b9bb73c0f293d1422885f1f8cd057c95286d85928119409623666124d"
+        },
+        {
+          "request": 3,
+          "ttftMs": 2027,
+          "generationTokensPerSecond": 10.949850795451056,
+          "promptTokensPerSecond": 31.453732542359333,
+          "totalMs": 13723,
+          "outputTokens": 128,
+          "promptTokens": 48,
+          "textSha256": "b908f8919e7ef4598d824247ced1929e28cd14a93f86f00694208646987c8ee2"
+        },
+        {
+          "request": 4,
+          "ttftMs": 2026,
+          "generationTokensPerSecond": 10.446100157428228,
+          "promptTokensPerSecond": 31.47877445261362,
+          "totalMs": 11129,
+          "outputTokens": 95,
+          "promptTokens": 48,
+          "textSha256": "512d8a3a1944199d824ed84459db09b51165423c0e6c8e166e6483e42ecbf3bf"
+        }
+      ],
+      "text": "Un cache clé-valeur accélère la génération en stockant des données fréquemment utilisées dans une mémoire temporaire, ce qui permet de réduire le temps d'accès aux données. Cela permet également de réduire la quantité de données à traiter, car les données fréquemment utilisées sont déjà dans la mémoire. Enfin, un cache clé-valeur peut être utilisé pour stocker des données générées par un algorithme, ce qui peut accélérer la génération elle-même."
+    }
+  ],
+  "measurement": "Cold server per batch; sequential builds; identical concurrent prompts; timing includes Beacon proxy.",
+  "model": {
+    "path": "D:\\github site etu\\etu-ai\\ai-server\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "bytes": 1117320736,
+    "modifiedAt": "2026-10-01T06:02:56.759Z"
+  },
+  "completedAt": "2026-10-17T20:37:50.844Z",
+  "validation": {
+    "identicalWork": false,
+    "rounds": [
+      {
+        "round": 1,
+        "matched": 0,
+        "requests": 4,
+        "identical": false
+      },
+      {
+        "round": 2,
+        "matched": 4,
+        "requests": 4,
+        "identical": true
+      }
+    ]
+  }
+}

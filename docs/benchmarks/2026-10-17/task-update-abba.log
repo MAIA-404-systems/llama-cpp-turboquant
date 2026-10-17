@@ -1,0 +1,8 @@
+before task_update response_type=0 chunks=4096 chunk_bytes=32 retained_bytes=262144 median_us=685.149 min_us=637.040 max_us=733.820
+before task_update response_type=2 chunks=4096 chunk_bytes=32 retained_bytes=262144 median_us=746.058 min_us=735.388 max_us=757.940
+after task_update response_type=0 chunks=4096 chunk_bytes=32 retained_bytes=0 median_us=0.002 min_us=0.002 max_us=0.002
+after task_update response_type=2 chunks=4096 chunk_bytes=32 retained_bytes=0 median_us=0.002 min_us=0.002 max_us=0.002
+after task_update response_type=0 chunks=4096 chunk_bytes=32 retained_bytes=0 median_us=0.002 min_us=0.002 max_us=0.002
+after task_update response_type=2 chunks=4096 chunk_bytes=32 retained_bytes=0 median_us=0.002 min_us=0.002 max_us=0.002
+before task_update response_type=0 chunks=4096 chunk_bytes=32 retained_bytes=262144 median_us=782.212 min_us=752.197 max_us=799.600
+before task_update response_type=2 chunks=4096 chunk_bytes=32 retained_bytes=262144 median_us=897.842 min_us=784.761 max_us=1192.650
