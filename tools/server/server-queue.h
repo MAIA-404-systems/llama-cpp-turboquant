@@ -45,9 +45,9 @@ public:
     // Get the next id for creating a new task
     int get_new_id();
 
-    // Call when the state of one slot is changed, it will move one task from deferred to main queue
-    // prioritize tasks that use the specified slot (otherwise, pop the first deferred task)
-    void pop_deferred_task(int id_slot);
+    // Move one runnable deferred task to the main queue, preferring the specified slot.
+    // can_start runs under mutex_tasks and must not call queue methods.
+    void pop_deferred_task(int id_slot, const std::function<bool(const server_task &)> & can_start);
 
     // if sleeping, request exiting sleep state and wait until it is done
     // returns immediately if not sleeping

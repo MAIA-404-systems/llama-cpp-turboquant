@@ -74,27 +74,27 @@ int server_queue::get_new_id() {
     return new_id;
 }
 
-void server_queue::pop_deferred_task(int id_slot) {
+void server_queue::pop_deferred_task(int id_slot, const std::function<bool(const server_task &)> & can_start) {
     std::unique_lock<std::mutex> lock(mutex_tasks);
-    if (!queue_tasks_deferred.empty()) {
-        // try to find a task that uses the specified slot
-        bool found = false;
-        for (auto it = queue_tasks_deferred.begin(); it != queue_tasks_deferred.end(); ++it) {
-            if (it->id_slot == id_slot) {
-                QUE_DBG("pop deferred task (use slot %d), id_task = %d\n", id_slot, it->id);
-                queue_tasks.emplace_front(std::move(*it));
-                queue_tasks_deferred.erase(it);
-                found = true;
-                break;
-            }
+    auto selected = queue_tasks_deferred.end();
+    for (auto it = queue_tasks_deferred.begin(); it != queue_tasks_deferred.end(); ++it) {
+        if (!can_start(*it)) {
+            continue;
         }
-        // if not tasks found using the slot, just pop the first deferred task (default behavior)
-        if (!found) {
-            QUE_DBG("pop deferred task, id_task = %d\n", queue_tasks_deferred.front().id);
-            queue_tasks.emplace_front(std::move(queue_tasks_deferred.front()));
-            queue_tasks_deferred.pop_front();
+        if (selected == queue_tasks_deferred.end()) {
+            selected = it;
+        }
+        if (id_slot >= 0 && it->id_slot == id_slot) {
+            selected = it;
+            break;
         }
     }
+    if (selected == queue_tasks_deferred.end()) {
+        return;
+    }
+    QUE_DBG("pop deferred task, id_task = %d\n", selected->id);
+    queue_tasks.emplace_front(std::move(*selected));
+    queue_tasks_deferred.erase(selected);
     time_last_task = ggml_time_ms();
     condition_tasks.notify_one();
 }

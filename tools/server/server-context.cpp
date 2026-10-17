@@ -1658,7 +1658,7 @@ private:
             SLT_TRC(slot, "new slot, n_ctx = %d\n", slot.n_ctx);
 
             slot.callback_on_release = [this](int id_slot) {
-                queue_tasks.pop_deferred_task(id_slot);
+                schedule_deferred_task(id_slot);
             };
 
             slot.reset();
@@ -2596,6 +2596,34 @@ private:
         return true;
     }
 
+    void schedule_deferred_task(int id_slot = -1) {
+        const size_t n_free = std::count_if(slots.begin(), slots.end(), [](const server_slot & slot) {
+            return !slot.is_processing();
+        });
+        if (n_free == 0) {
+            return;
+        }
+        queue_tasks.pop_deferred_task(id_slot, [this, n_free](const server_task & task) {
+            int id_requested = task.id_slot;
+            switch (task.type) {
+                case SERVER_TASK_TYPE_SLOT_SAVE:
+                case SERVER_TASK_TYPE_SLOT_RESTORE:
+                case SERVER_TASK_TYPE_SLOT_ERASE:
+                    id_requested = task.slot_action.id_slot;
+                    break;
+                default:
+                    break;
+            }
+            if (id_requested != -1) {
+                const server_slot * slot = get_slot_by_id(id_requested);
+                if (slot && slot->is_processing()) {
+                    return false;
+                }
+            }
+            return n_free > task.child_tasks.size();
+        });
+    }
+
     std::vector<server_slot *> get_free_slots(size_t n_slots_needed, int exclude_id_slot) {
         std::vector<server_slot *> free_slots;
         for (auto & slot : slots) {
@@ -2821,14 +2849,14 @@ private:
                         // if no slot is available, we defer this task for processing later
                         SRV_DBG("no slot is available, defer task, id_task = %d\n", id_task);
                         queue_tasks.defer(std::move(task));
-                        break;
+                        return;
                     }
 
                     if (slot->is_processing()) {
                         // if requested slot is unavailable, we defer this task for processing later
                         SRV_DBG("requested slot is unavailable, defer task, id_task = %d\n", id_task);
                         queue_tasks.defer(std::move(task));
-                        break;
+                        return;
                     }
 
                     if (task.is_parent()) {
@@ -2838,7 +2866,7 @@ private:
                         if (child_slots.size() < n_child_tasks) {
                             SRV_DBG("not enough free slots for child tasks, n_free = %zu, n_children = %zu, defer task, id_task = %d\n", child_slots.size(), n_child_tasks, id_task);
                             queue_tasks.defer(std::move(task));
-                            break;
+                            return;
                         }
                         if (!launch_slots_with_parent_task(*slot, child_slots, std::move(task))) {
                             SRV_ERR("failed to launch slot with parent task, id_task = %d\n", id_task);
@@ -2982,7 +3010,7 @@ private:
                         // if requested slot is unavailable, we defer this task for processing later
                         SRV_DBG("requested slot is unavailable, defer task, id_task = %d\n", task.id);
                         queue_tasks.defer(std::move(task));
-                        break;
+                        return;
                     }
 
                     const int64_t t_start = ggml_time_us();
@@ -3029,7 +3057,7 @@ private:
                         // if requested slot is unavailable, we defer this task for processing later
                         SRV_DBG("requested slot is unavailable, defer task, id_task = %d\n", task.id);
                         queue_tasks.defer(std::move(task));
-                        break;
+                        return;
                     }
 
                     const int64_t t_start = ggml_time_us();
@@ -3097,7 +3125,7 @@ private:
                         // if requested slot is unavailable, we defer this task for processing later
                         SRV_DBG("requested slot is unavailable, defer task, id_task = %d\n", task.id);
                         queue_tasks.defer(std::move(task));
-                        break;
+                        return;
                     }
 
                     // Erase token cache
@@ -3150,6 +3178,19 @@ private:
                     res->id = task.id;
                     queue_results.send(std::move(res));
                 } break;
+        }
+        switch (task.type) {
+            case SERVER_TASK_TYPE_COMPLETION:
+            case SERVER_TASK_TYPE_INFILL:
+            case SERVER_TASK_TYPE_EMBEDDING:
+            case SERVER_TASK_TYPE_RERANK:
+            case SERVER_TASK_TYPE_SLOT_SAVE:
+            case SERVER_TASK_TYPE_SLOT_RESTORE:
+            case SERVER_TASK_TYPE_SLOT_ERASE:
+                schedule_deferred_task();
+                break;
+            default:
+                break;
         }
     }
 

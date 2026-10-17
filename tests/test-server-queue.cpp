@@ -193,6 +193,72 @@ static void test_unregister_waiter(testing & t) {
     t.assert_true(value(responses.recv_with_timeout({1}, 0)) == 11);
 }
 
+static server_task deferred_task(int id, int id_slot = -1) {
+    server_task task(SERVER_TASK_TYPE_COMPLETION);
+    task.id = id;
+    task.id_slot = id_slot;
+    return task;
+}
+
+static std::vector<int> drain_tasks(server_queue & queue) {
+    std::vector<int> received;
+    queue.on_new_task([&](server_task && task) { received.push_back(task.id); });
+    queue.on_update_slots([&] { queue.terminate(); });
+    queue.start_loop();
+    return received;
+}
+
+static void test_deferred_ready(testing & t) {
+    server_queue queue;
+    queue.defer(deferred_task(1, 0));
+    queue.defer(deferred_task(2));
+    queue.defer(deferred_task(3));
+    queue.pop_deferred_task(1, [](const server_task & task) { return task.id_slot != 0; });
+    t.assert_true(drain_tasks(queue) == std::vector<int>{2});
+    t.assert_true(queue.queue_tasks_deferred_size() == 2);
+    queue.pop_deferred_task(-1, [](const server_task &) { return true; });
+    t.assert_true(drain_tasks(queue) == std::vector<int>{1});
+    queue.pop_deferred_task(-1, [](const server_task &) { return true; });
+    t.assert_true(drain_tasks(queue) == std::vector<int>{3});
+    t.assert_true(queue.queue_tasks_deferred_size() == 0);
+}
+
+static void test_deferred_affinity(testing & t) {
+    server_queue queue;
+    queue.defer(deferred_task(1));
+    queue.defer(deferred_task(2, 1));
+    queue.defer(deferred_task(3, 1));
+    for (int expected : {2, 3, 1}) {
+        queue.pop_deferred_task(1, [](const server_task &) { return true; });
+        t.assert_true(drain_tasks(queue) == std::vector<int>{expected});
+    }
+    t.assert_true(queue.queue_tasks_deferred_size() == 0);
+}
+
+static void test_deferred_capacity(testing & t) {
+    server_queue queue;
+    auto parent = deferred_task(1, 0);
+    parent.add_child(1, 10);
+    parent.add_child(1, 11);
+    queue.defer(std::move(parent));
+    queue.defer(deferred_task(2));
+    size_t n_free = 0;
+    auto can_start = [&](const server_task & task) { return n_free > task.child_tasks.size(); };
+    queue.pop_deferred_task(0, can_start);
+    t.assert_true(drain_tasks(queue).empty());
+    t.assert_true(queue.queue_tasks_deferred_size() == 2);
+    n_free = 1;
+    queue.pop_deferred_task(0, can_start);
+    t.assert_true(drain_tasks(queue) == std::vector<int>{2});
+    n_free = 2;
+    queue.pop_deferred_task(0, can_start);
+    t.assert_true(drain_tasks(queue).empty());
+    n_free = 3;
+    queue.pop_deferred_task(0, can_start);
+    t.assert_true(drain_tasks(queue) == std::vector<int>{1});
+    t.assert_true(queue.queue_tasks_deferred_size() == 0);
+}
+
 static int bench(int iterations) {
     if (iterations <= 0) {
         return 1;
@@ -225,6 +291,7 @@ static int bench(int iterations) {
 }
 
 int main(int argc, char ** argv) {
+    ggml_time_init();
     if (argc > 1 && std::string(argv[1]) == "--bench") {
         return bench(argc > 2 ? std::atoi(argv[2]) : 2000);
     }
@@ -240,5 +307,8 @@ int main(int argc, char ** argv) {
     t.test("waiters", test_waiters);
     t.test("shared_waiters", test_shared_waiters);
     t.test("unregister_waiter", test_unregister_waiter);
+    t.test("deferred_ready", test_deferred_ready);
+    t.test("deferred_affinity", test_deferred_affinity);
+    t.test("deferred_capacity", test_deferred_capacity);
     return t.summary();
 }
