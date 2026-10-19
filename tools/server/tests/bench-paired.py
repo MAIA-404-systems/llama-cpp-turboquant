@@ -106,12 +106,22 @@ class MemorySampler:
                 )
             ]
 
+        class MemoryStatus(ctypes.Structure):
+            _fields_ = [("length", wintypes.DWORD), ("load_percent", wintypes.DWORD)] + [
+                (name, ctypes.c_ulonglong) for name in (
+                    "total_physical", "available_physical", "total_pagefile", "available_pagefile",
+                    "total_virtual", "available_virtual", "available_extended_virtual",
+                )
+            ]
+
         self.counters_type = Counters
+        self.memory_status_type = MemoryStatus
         self.kernel = ctypes.WinDLL("kernel32", use_last_error=True)
         self.psapi = ctypes.WinDLL("psapi", use_last_error=True)
         self.kernel.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
         self.kernel.OpenProcess.restype = wintypes.HANDLE
         self.kernel.CloseHandle.argtypes = [wintypes.HANDLE]
+        self.kernel.GlobalMemoryStatusEx.argtypes = [ctypes.POINTER(MemoryStatus)]
         self.psapi.GetProcessMemoryInfo.argtypes = [wintypes.HANDLE, ctypes.POINTER(Counters), wintypes.DWORD]
         self.handle = self.kernel.OpenProcess(0x0410, False, pid)
 
@@ -121,11 +131,17 @@ class MemorySampler:
         counters = self.counters_type()
         counters.cb = ctypes.sizeof(counters)
         if self.psapi.GetProcessMemoryInfo(self.handle, ctypes.byref(counters), counters.cb):
-            self.samples.append({
+            sample = {
                 "elapsed_seconds": time.perf_counter() - self.started,
                 "working_set_bytes": counters.WorkingSetSize,
                 "private_commit_bytes": counters.PrivateUsage,
-            })
+            }
+            memory = self.memory_status_type()
+            memory.length = ctypes.sizeof(memory)
+            if self.kernel.GlobalMemoryStatusEx(ctypes.byref(memory)):
+                sample["system_available_physical_bytes"] = memory.available_physical
+                sample["system_memory_load_percent"] = memory.load_percent
+            self.samples.append(sample)
 
     def poll(self):
         while not self.stop.wait(0.1):
@@ -328,6 +344,11 @@ def signature(batch):
     return [(item["index"], item["tokens"], item["content_sha256"], item["streamed_tokens_sha256"]) for item in batch["requests"]]
 
 
+def sampling_gap(batch):
+    samples = batch.get("memory_samples", [])
+    return max((after["elapsed_seconds"] - before["elapsed_seconds"] for before, after in zip(samples, samples[1:])), default=0)
+
+
 def summarize(plan, runs):
     rows = []
     expected_pairs = {pair["id"] for pair in plan["pairs"]}
@@ -351,12 +372,15 @@ def summarize(plan, runs):
         outputs_match = all(signature(before) == signature(after) for _, before, after in pairs)
         stable = all(len({json_hash(signature(sides[side])) for _, *sides in pairs}) == 1 for side in (0, 1))
         valid = all(before["valid"] and after["valid"] for _, before, after in pairs)
+        maximum_gap = max(sampling_gap(batch) for _, *sides in pairs for batch in sides)
+        continuous = maximum_gap <= plan["settings"].get("max_sample_gap", 5.0)
         runs_complete = all(completed_runs[(pair["id"], label)] for pair, _, _ in pairs for label in ("baseline", "candidate"))
         row = {
             "case_id": case["id"], "concurrency": case["concurrency"], "pairs": len(pairs),
             "all_planned_pairs_present": complete, "valid_counts_and_context": valid,
             "all_server_runs_completed": runs_complete,
             "paired_outputs_equal": outputs_match, "outputs_stable_within_each_version": stable,
+            "maximum_sampling_gap_seconds": maximum_gap, "timing_observation_continuous": continuous,
             "versions": {}, "metrics": {}, "order_strata": {},
         }
         for side, label in enumerate(("baseline", "candidate")):
@@ -372,6 +396,7 @@ def summarize(plan, runs):
                 "latency_p95_ms": percentile([item["latency_ms"] for item in requests], 0.95),
                 "sampled_peak_working_set_bytes": max((sample["working_set_bytes"] for sample in memory), default=None),
                 "sampled_peak_private_commit_bytes": max((sample["private_commit_bytes"] for sample in memory), default=None),
+                "minimum_system_available_physical_bytes": min((sample["system_available_physical_bytes"] for sample in memory if "system_available_physical_bytes" in sample), default=None),
             }
         for metric in ("tokens_per_second", "mean_ttft_ms", "mean_decode_ms", "mean_latency_ms"):
             ratios = [after[metric] / before[metric] for _, before, after in pairs if before[metric] > 0 and after[metric] > 0]
@@ -386,7 +411,7 @@ def summarize(plan, runs):
         consistent_order = all(value["pairs"] > 0 and value["geometric_mean_throughput_ratio"] > 1 for value in row["order_strata"].values())
         throughput = row["metrics"]["tokens_per_second"]
         throughput["sign_test"] = sign_test(throughput["paired_ratios"], len(plan["cases"]))
-        eligible = complete and runs_complete and len(pairs) >= 8 and valid and outputs_match and stable and plan["settings"]["stage"] == "confirmation"
+        eligible = complete and runs_complete and len(pairs) >= 8 and valid and continuous and outputs_match and stable and plan["settings"]["stage"] == "confirmation"
         row["confirmation_eligible"] = eligible
         row["throughput_improvement_supported"] = eligible and throughput["bootstrap_interval"][0] > 1 and throughput["sign_test"]["bonferroni_p_value"] <= 0.05 and consistent_order
         row["minimum_useful_throughput_gain"] = 0.05
@@ -422,13 +447,16 @@ def create_plan(args, settings, identities):
 def run(args):
     settings = {key: getattr(args, key) for key in (
         "pairs", "stage", "seed", "concurrency", "tokens", "threads", "threads_batch", "slots", "context",
-        "batch", "ubatch", "gpu_layers", "warmups", "prompt_repeat", "prompt", "common_args", "baseline_args", "candidate_args",
+        "batch", "ubatch", "gpu_layers", "warmups", "prompt_repeat", "prompt", "max_sample_gap", "common_args", "baseline_args", "candidate_args",
     )}
     identities = {"model": {"path": str(args.model), "sha256": file_hash(args.model)}, "executables": {}, "inherited_environment": inherited_environment()}
     for label in ("baseline", "candidate"):
         binary = getattr(args, label)
         version = subprocess.run([str(binary), "--version"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=30, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         identities["executables"][label] = {"path": str(binary), "sha256": file_hash(binary), "version_output": version.stdout.decode(errors="replace"), "version_exit_code": version.returncode}
+        identities["executables"][label]["adjacent_dlls"] = {
+            path.name: file_hash(path) for path in sorted(binary.parent.glob("*.dll"))
+        }
     if args.plan.exists():
         plan = json.loads(args.plan.read_text(encoding="utf-8"))
         if plan["plan_sha256"] != json_hash({key: value for key, value in plan.items() if key != "plan_sha256"}):
@@ -452,6 +480,7 @@ def run(args):
             "The plan records inherited LLAMA_, GGML_, TURBO_, OpenMP and device-selection variables. Values of secret-like variable names are omitted. Power state, temperatures and unrelated background workloads are not controlled by this script.",
             "Streamed token IDs may omit incomplete UTF-8 prefixes. Their hashes are compared conservatively, but tokens_predicted supplies throughput counts.",
             "Windows memory samples are taken every 100 ms during measured batches, with boundary samples. Sampled peaks can miss short spikes and exclude loading and warmup.",
+            "All measurements are retained. A Windows sampling gap above the predeclared max_sample_gap excludes the experiment from confirmation; it can indicate suspension or observer starvation, not a server speedup. This check is unavailable without memory samples and cannot rule out shorter interference.",
         ],
         "runs": [], "completed": False,
     }
@@ -510,6 +539,7 @@ def main():
         run_parser.add_argument("--" + name, type=int, default=default)
     run_parser.add_argument("--pair-count", type=int, help="Number of pairs in this block, otherwise all remaining pairs")
     run_parser.add_argument("--timeout", type=float, default=300)
+    run_parser.add_argument("--max-sample-gap", type=float, default=5.0, help="Maximum Windows memory-sampling gap in seconds for confirmation")
     run_parser.add_argument("--prompt", help="Use this text for all prompts instead of the built-in set")
     run_parser.add_argument("--prepare-only", action="store_true")
     for name in ("common", "baseline", "candidate"):
@@ -534,7 +564,7 @@ def main():
             raise ValueError("--pairs must be a positive even number, with at least two pairs")
         if args.stage == "confirmation" and args.pairs < 8:
             raise ValueError("confirmation requires at least eight pairs; use --stage pilot for shorter experiments")
-        for name in ("tokens", "threads", "threads_batch", "slots", "context", "batch", "ubatch", "warmups", "prompt_repeat", "timeout"):
+        for name in ("tokens", "threads", "threads_batch", "slots", "context", "batch", "ubatch", "warmups", "prompt_repeat", "timeout", "max_sample_gap"):
             if getattr(args, name) <= 0:
                 raise ValueError(f"--{name.replace('_', '-')} must be positive")
         if args.tokens < 2:

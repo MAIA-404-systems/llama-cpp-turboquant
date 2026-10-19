@@ -100,6 +100,19 @@ def comparison_fixture():
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_observer_pause_keeps_results_but_blocks_confirmation(self):
+        plan, runs = comparison_fixture()
+        runs[0]["batches"][0]["memory_samples"] = [
+            {"elapsed_seconds": elapsed, "working_set_bytes": 100, "private_commit_bytes": 200}
+            for elapsed in (0, 0.1, 1780, 1780.1)
+        ]
+        row, = BENCH.summarize(plan, runs)
+        self.assertEqual(row["pairs"], 12)
+        self.assertAlmostEqual(row["maximum_sampling_gap_seconds"], 1779.9)
+        self.assertFalse(row["timing_observation_continuous"])
+        self.assertFalse(row["confirmation_eligible"])
+        self.assertFalse(row["throughput_improvement_supported"])
+
     def test_exact_sign_test_and_multiple_comparison_correction(self):
         result = BENCH.sign_test([1.2] * 12, 2)
         self.assertEqual(result["one_sided_p_value"], 1 / 4096)
