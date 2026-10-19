@@ -43,6 +43,25 @@ def utc_now():
     return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
 
+@contextlib.contextmanager
+def keep_awake():
+    restore = None
+    if os.name == "nt":
+        execution_state = ctypes.WinDLL("kernel32", use_last_error=True).SetThreadExecutionState
+        execution_state.argtypes = [ctypes.c_uint32]
+        execution_state.restype = ctypes.c_uint32
+        previous = execution_state(0x80000001)
+        if previous:
+            restore = lambda: execution_state(previous | 0x80000000)
+        else:
+            print("WARNING: could not inhibit automatic system sleep", flush=True)
+    try:
+        yield
+    finally:
+        if restore:
+            restore()
+
+
 def json_hash(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
@@ -480,6 +499,7 @@ def run(args):
             "The plan records inherited LLAMA_, GGML_, TURBO_, OpenMP and device-selection variables. Values of secret-like variable names are omitted. Power state, temperatures and unrelated background workloads are not controlled by this script.",
             "Streamed token IDs may omit incomplete UTF-8 prefixes. Their hashes are compared conservatively, but tokens_predicted supplies throughput counts.",
             "Windows memory samples are taken every 100 ms during measured batches, with boundary samples. Sampled peaks can miss short spikes and exclude loading and warmup.",
+            "The benchmark requests temporary Windows system wakefulness and restores the calling thread's execution state afterwards. It does not alter the power plan or prevent manual sleep.",
             "All measurements are retained. A Windows sampling gap above the predeclared max_sample_gap excludes the experiment from confirmation; it can indicate suspension or observer starvation, not a server speedup. This check is unavailable without memory samples and cannot rule out shorter interference.",
         ],
         "runs": [], "completed": False,
@@ -586,7 +606,8 @@ def main():
     except (ValueError, json.JSONDecodeError) as error:
         parser.error(str(error))
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    return run(args)
+    with keep_awake():
+        return run(args)
 
 
 if __name__ == "__main__":

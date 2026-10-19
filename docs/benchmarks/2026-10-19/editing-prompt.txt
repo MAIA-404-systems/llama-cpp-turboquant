@@ -1,0 +1,51 @@
+Rewrite the Python module below. Change the default tax rate in invoice_total from 0.20 to 0.19. Keep every other line unchanged. Output only the complete updated module, without an explanation.
+
+Original module:
+```python
+from dataclasses import dataclass
+from decimal import Decimal
+from typing import Iterable
+
+
+@dataclass(frozen=True)
+class InvoiceLine:
+    product: str
+    quantity: int
+    unit_price: Decimal
+
+    def subtotal(self) -> Decimal:
+        if self.quantity < 0:
+            raise ValueError("quantity must not be negative")
+        if self.unit_price < 0:
+            raise ValueError("unit_price must not be negative")
+        return self.unit_price * self.quantity
+
+
+def invoice_subtotal(lines: Iterable[InvoiceLine]) -> Decimal:
+    return sum((line.subtotal() for line in lines), Decimal("0.00"))
+
+
+def invoice_total(lines: Iterable[InvoiceLine], tax_rate: Decimal = Decimal("0.20")) -> Decimal:
+    if tax_rate < 0:
+        raise ValueError("tax_rate must not be negative")
+    subtotal = invoice_subtotal(lines)
+    return (subtotal * (Decimal("1.00") + tax_rate)).quantize(Decimal("0.01"))
+
+
+def format_invoice(lines: Iterable[InvoiceLine]) -> str:
+    items = list(lines)
+    rows = ["INVOICE", "-------"]
+    for line in items:
+        rows.append(f"{line.product}: {line.quantity} x {line.unit_price:.2f} = {line.subtotal():.2f}")
+    rows.append(f"Subtotal: {invoice_subtotal(items):.2f}")
+    rows.append(f"Total: {invoice_total(items):.2f}")
+    return "\n".join(rows)
+```
+
+Updated module:
+```python
+from dataclasses import dataclass
+from decimal import Decimal
+from typing import Iterable
+
+
