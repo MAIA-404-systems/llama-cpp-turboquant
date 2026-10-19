@@ -10,6 +10,7 @@
 #include "build-info.h"
 #include "common.h"
 #include "fit.h"
+#include "ggml-cpu.h"
 #include "llama.h"
 #include "log.h"
 #include "sampling.h"
@@ -38,6 +39,63 @@
 using json = nlohmann::ordered_json;
 
 constexpr int HTTP_POLLING_SECONDS = 1;
+
+struct server_cpu_threadpools {
+    using pool_ptr = std::unique_ptr<ggml_threadpool, decltype(&ggml_threadpool_free)>;
+
+    pool_ptr generation{nullptr, nullptr};
+    pool_ptr batch{nullptr, nullptr};
+
+    bool init(llama_context * ctx, const common_params & params) {
+        auto * device = ggml_backend_dev_by_type(GGML_BACKEND_DEVICE_TYPE_CPU);
+        if (!device) {
+            return true;
+        }
+
+        auto * reg = ggml_backend_dev_backend_reg(device);
+        auto * create = (decltype(ggml_threadpool_new) *) ggml_backend_reg_get_proc_address(reg, "ggml_threadpool_new");
+        auto * release = (decltype(ggml_threadpool_free) *) ggml_backend_reg_get_proc_address(reg, "ggml_threadpool_free");
+        if (!create || !release) {
+            SRV_WRN("%s", "CPU backend does not support persistent threadpools\n");
+            return true;
+        }
+
+        auto tpp = ggml_threadpool_params_from_cpu_params(params.cpuparams);
+        auto tpp_batch = ggml_threadpool_params_from_cpu_params(params.cpuparams_batch);
+        tpp.n_threads = llama_n_threads(ctx);
+        tpp_batch.n_threads = llama_n_threads_batch(ctx);
+
+        // Apply main-thread placement on the inference thread at the first compute.
+        tpp.paused = true;
+        tpp_batch.paused = true;
+
+        pool_ptr next_generation{create(&tpp), release};
+        if (!next_generation) {
+            SRV_ERR("%s", "failed to create generation threadpool\n");
+            return false;
+        }
+
+        pool_ptr next_batch{nullptr, release};
+        if (!ggml_threadpool_params_match(&tpp, &tpp_batch)) {
+            next_batch.reset(create(&tpp_batch));
+            if (!next_batch) {
+                SRV_ERR("%s", "failed to create batch threadpool\n");
+                return false;
+            }
+        }
+
+        generation = std::move(next_generation);
+        batch = std::move(next_batch);
+        llama_attach_threadpool(ctx, generation.get(), batch.get());
+        SRV_INF("CPU threadpools: generation = %d, batch = %d, shared = %d\n", tpp.n_threads, tpp_batch.n_threads, !batch);
+        return true;
+    }
+
+    void reset() {
+        generation.reset();
+        batch.reset();
+    }
+};
 
 static uint32_t server_n_outputs_max(const common_params & params) {
     const uint32_t n_batch  = params.n_batch;
@@ -1131,6 +1189,7 @@ private:
     common_params params_load;
 
     // note: keep these alive - they determine the lifetime of the model, context, etc.
+    server_cpu_threadpools cpu_threadpools;
     common_init_result_ptr llama_init;
 
     llama_context * ctx_tgt = nullptr;
@@ -1187,6 +1246,7 @@ private:
         model_dft = nullptr;
 
         llama_init.reset();
+        cpu_threadpools.reset();
 
         ctx_tgt = nullptr;
         model_tgt = nullptr;
@@ -1483,6 +1543,11 @@ private:
 
         if (ctx_tgt == nullptr) {
             SRV_ERR("failed to create_context with model '%s'\n", params_base.model.path.c_str());
+            return false;
+        }
+
+        // Separate draft and multimodal contexts need coordinated CPU pools.
+        if (!has_spec && !has_mmproj && !cpu_threadpools.init(ctx_tgt, params_base)) {
             return false;
         }
 
