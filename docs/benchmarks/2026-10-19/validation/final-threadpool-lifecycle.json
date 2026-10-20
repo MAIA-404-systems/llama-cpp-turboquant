@@ -1,0 +1,18 @@
+[
+  {
+    "generation_threads": 2,
+    "batch_threads": 2,
+    "sleep_cycles": 2,
+    "matches": 8,
+    "passed": true,
+    "pool_initializations": 3
+  },
+  {
+    "generation_threads": 2,
+    "batch_threads": 4,
+    "sleep_cycles": 2,
+    "matches": 8,
+    "passed": true,
+    "pool_initializations": 3
+  }
+]

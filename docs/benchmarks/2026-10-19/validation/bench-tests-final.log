@@ -1,0 +1,19 @@
+test_complete_matching_balanced_evidence_can_confirm_a_gain (test_bench_paired.EvidenceTests.test_complete_matching_balanced_evidence_can_confirm_a_gain) ... ok
+test_duplicate_run_cannot_select_the_more_favorable_result (test_bench_paired.EvidenceTests.test_duplicate_run_cannot_select_the_more_favorable_result) ... ok
+test_equal_text_with_different_token_ids_cannot_confirm (test_bench_paired.EvidenceTests.test_equal_text_with_different_token_ids_cannot_confirm) ... ok
+test_exact_sign_test_and_multiple_comparison_correction (test_bench_paired.EvidenceTests.test_exact_sign_test_and_multiple_comparison_correction) ... ok
+test_missing_planned_pair_cannot_confirm_a_favorable_subset (test_bench_paired.EvidenceTests.test_missing_planned_pair_cannot_confirm_a_favorable_subset) ... ok
+test_observer_pause_keeps_results_but_blocks_confirmation (test_bench_paired.EvidenceTests.test_observer_pause_keeps_results_but_blocks_confirmation) ... ok
+test_partial_server_run_cannot_confirm_even_with_all_batches (test_bench_paired.EvidenceTests.test_partial_server_run_cannot_confirm_even_with_all_batches) ... ok
+test_recovered_series_remains_descriptive (test_bench_paired.ReportTests.test_recovered_series_remains_descriptive) ... ok
+test_report_applies_family_correction (test_bench_paired.ReportTests.test_report_applies_family_correction) ... ok
+test_report_rejects_incomplete_server_run (test_bench_paired.ReportTests.test_report_rejects_incomplete_server_run) ... ok
+test_count_mismatch_or_truncation_invalidates_measurement (test_bench_paired.StreamTests.test_count_mismatch_or_truncation_invalidates_measurement) ... ok
+test_invalid_index_and_events_after_final_are_rejected (test_bench_paired.StreamTests.test_invalid_index_and_events_after_final_are_rejected) ... ok
+test_missing_final_result_is_not_a_successful_batch (test_bench_paired.StreamTests.test_missing_final_result_is_not_a_successful_batch) ... ok
+test_null_and_interleaved_native_events_preserve_each_completion (test_bench_paired.StreamTests.test_null_and_interleaved_native_events_preserve_each_completion) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 3.143s
+
+OK

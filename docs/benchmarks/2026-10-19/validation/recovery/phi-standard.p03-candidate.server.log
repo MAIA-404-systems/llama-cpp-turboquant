@@ -1,0 +1,32 @@
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.010.658 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.010.760 I srv          init: The UI is disabled
+0.00.010.761 I srv          init: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.010.902 W srv  llama_server: -----------------
+0.00.010.902 W srv  llama_server: CORS is set to allow all origins ('*') and no API key is set
+0.00.010.903 W srv  llama_server: this can be a security risk (cross-origin attacks)
+0.00.010.903 W srv  llama_server: more info: https://github.com/ggml-org/llama.cpp/pull/25655
+0.00.010.903 W srv  llama_server: -----------------
+0.00.021.717 I srv    load_model: loading model 'D:\Github Site ETU\ETU-AI\ai-server\models\Phi-3.5-mini-instruct-Q4_K_M.gguf'
+0.00.177.500 W load_arch_hparams: Phi SWA is currently disabled - results might be suboptimal for some models (see https://github.com/ggml-org/llama.cpp/pull/13676)
+0.00.191.894 W load: control-looking token:      2 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.00.202.520 W load_tensors: all device split weights are zero, falling back to a uniform split
+0.05.660.441 I srv          init: CPU threadpools: generation = 8, batch = 8, shared = 1
+0.10.983.410 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 2048, kv_unified = 'false'
+0.10.984.592 I srv    load_model: prompt cache is enabled, size limit: 8192 MiB
+0.11.003.378 I srv  llama_server: model loaded
+0.11.003.392 I srv  llama_server: listening on http://127.0.0.1:53056
+0.11.106.725 I slot get_availabl: id  3 | task -1 | selected slot by LRU, t_last = -1
+0.11.107.054 I srv        update: prompt cache: 0 prompts, 0.0 MiB (limit 8192.0 MiB, 8192 tokens)
+0.11.107.092 I slot launch_slot_: id  3 | task 0 | processing task, is_child = 0
+0.11.107.100 I slot get_availabl: id  2 | task -1 | selected slot by LRU, t_last = -1
+0.11.107.103 I srv        update: prompt cache: 0 prompts, 0.0 MiB (limit 8192.0 MiB, 8192 tokens)
+0.11.107.125 I slot launch_slot_: id  2 | task 1 | processing task, is_child = 0
+0.11.107.129 I slot get_availabl: id  1 | task -1 | selected slot by LRU, t_last = -1
+0.11.107.134 I srv        update: prompt cache: 0 prompts, 0.0 MiB (limit 8192.0 MiB, 8192 tokens)
+0.11.107.146 I slot launch_slot_: id  1 | task 2 | processing task, is_child = 0
+0.11.107.148 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = -1
+0.11.107.149 I srv        update: prompt cache: 0 prompts, 0.0 MiB (limit 8192.0 MiB, 8192 tokens)
+0.11.107.163 I slot launch_slot_: id  0 | task 3 | processing task, is_child = 0

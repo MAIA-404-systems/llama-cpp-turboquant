@@ -1,0 +1,31 @@
+{
+  "captured_utc": "2026-10-19T00:47:45.6741759Z",
+  "cpu": [
+    {
+      "Name": "Intel(R) Core(TM) Ultra 7 155U",
+      "NumberOfCores": 12,
+      "NumberOfLogicalProcessors": 14,
+      "MaxClockSpeed": 1700
+    }
+  ],
+  "battery": [
+    {
+      "BatteryStatus": 2,
+      "EstimatedChargeRemaining": 100
+    }
+  ],
+  "power_scheme": "GUID du mode de gestion de l’alimentation : 381b4222-f694-41f0-9685-ff5bb260df2e  (Utilisation normale)",
+  "memory_bytes": 16636305408,
+  "graphics": [
+    {
+      "Name": "Parsec Virtual Display Adapter",
+      "DriverVersion": "0.45.0.0"
+    },
+    {
+      "Name": "Intel(R) Graphics",
+      "DriverVersion": "32.0.101.6790"
+    }
+  ],
+  "avx2": true,
+  "avx_vnni": true
+}

@@ -29,7 +29,9 @@ def finite(value):
     return isinstance(value, (int, float)) and math.isfinite(value)
 
 
-def status(row, stage):
+def status(row, stage, corrected_p):
+    if row.get("analysis_status") == "descriptive_only_after_interruption":
+        return "REPRISE: DESCRIPTIF UNIQUEMENT", COLORS["neutral"]
     if not row.get("timing_observation_continuous", True):
         return "MESURE INTERROMPUE", COLORS["invalid"]
     if not row.get("valid_counts_and_context", False):
@@ -38,16 +40,16 @@ def status(row, stage):
         return "SORTIES DIFFERENTES", COLORS["invalid"]
     if not row.get("outputs_stable_within_each_version", False):
         return "SORTIES INSTABLES", COLORS["invalid"]
-    if not row.get("all_planned_pairs_present", False):
+    if not row.get("all_planned_pairs_present", False) or not row.get("all_server_runs_completed", False):
         return "EXPERIENCE INCOMPLETE", COLORS["neutral"]
     if stage != "confirmation":
         return "PILOTE: exploratoire", COLORS["baseline"]
-    if row.get("throughput_improvement_supported", False):
+    if row.get("throughput_improvement_supported", False) and corrected_p <= 0.05:
         return "Critere de gain satisfait", COLORS["candidate"]
     return "Gain non etabli", COLORS["neutral"]
 
 
-def load_experiments(paths, labels):
+def load_experiments(paths, labels, family_size=None):
     experiments = []
     entries = []
     for index, path in enumerate(paths):
@@ -81,10 +83,16 @@ def load_experiments(paths, labels):
                 raise ValueError(f"{path}: invalid throughput ratio or interval")
             entry = {"experiment": experiment, "row": row, "metric": metric, "pairs": pairs}
             entry["label"] = f"{experiment['label']} | {row['concurrency']} session(s)"
-            entry["status"], entry["color"] = status(row, experiment["stage"])
             entries.append(entry)
     if not entries:
         raise ValueError("no complete measured pairs with a summary; finish or summarize the benchmark first")
+    family_size = family_size or sum(len(experiment["plan"]["cases"]) for experiment in experiments)
+    if family_size < len(entries):
+        raise ValueError("family size cannot be smaller than the number of displayed comparisons")
+    for entry in entries:
+        entry["family_size"] = family_size
+        entry["corrected_p"] = min(1.0, family_size * entry["metric"]["sign_test"]["one_sided_p_value"])
+        entry["status"], entry["color"] = status(entry["row"], entry["experiment"]["stage"], entry["corrected_p"])
     return experiments, entries
 
 
@@ -193,9 +201,9 @@ def write_html(experiments, entries, output_dir):
         gain = (metric["geometric_mean_ratio"] - 1) * 100
         interval = " ; ".join(f"{(value - 1) * 100:+.2f}%" for value in metric["bootstrap_interval"])
         versions = row["versions"]
-        cells = [entry["label"], entry["experiment"]["stage"], row["pairs"], number(versions["baseline"]["median_tokens_per_second"]), number(versions["candidate"]["median_tokens_per_second"]), f"{gain:+.2f}%", f"[{interval}] ({metric['interval_coverage'] * 100:g}%)", entry["status"]]
+        cells = [entry["label"], entry["experiment"]["stage"], row["pairs"], number(versions["baseline"]["median_tokens_per_second"]), number(versions["candidate"]["median_tokens_per_second"]), f"{gain:+.2f}%", f"[{interval}] ({metric['interval_coverage'] * 100:g}%)", number(entry["corrected_p"], 5), entry["status"]]
         rows.append("<tr>" + "".join(f"<td>{escaped(cell)}</td>" for cell in cells) + "</tr>")
-    table = '<div class="scroll"><table><thead><tr>' + "".join(f"<th>{heading}</th>" for heading in ("Experience / sessions", "Phase", "Paires", "A mediane t/s", "B mediane t/s", "Gain geometrique", "Intervalle bootstrap", "Verdict du protocole")) + "</tr></thead><tbody>" + "".join(rows) + "</tbody></table></div>"
+    table = '<div class="scroll"><table><thead><tr>' + "".join(f"<th>{heading}</th>" for heading in ("Experience / sessions", "Phase", "Paires", "A mediane t/s", "B mediane t/s", "Gain geometrique", "Intervalle bootstrap", "p corrige (famille)", "Verdict du protocole")) + "</tr></thead><tbody>" + "".join(rows) + "</tbody></table></div>"
     details = []
     raw_dir = output_dir / "raw"
     raw_dir.mkdir(exist_ok=True)
@@ -218,6 +226,7 @@ body{{font:16px/1.55 system-ui,sans-serif;color:#203344;background:#f3f6fa;margi
 </style><main><h1>llama-server : comparaison appariee</h1>
 <div class="intro"><p>A = reference ; B = candidate. Chaque paire compare deux processus frais avec le meme modele, les memes prompts et le meme nombre de tokens. Les arguments exacts figurent dans les donnees.</p>
 <p>Le debit couvre la requete complete, premier token inclus. Le gain est la moyenne geometrique des rapports B/A ; il n'est pas le rapport des medianes affichees. Les intervalles bootstrap sont ceux du protocole, avec correction entre cas du meme plan. Les fichiers fournis ne sont pas fusionnes.</p>
+<p>Le verdict applique aussi une correction de Bonferroni du test des signes sur {entries[0]['family_size']} comparaisons. Un gain necessite p corrige &lt;= 0,05 en plus des controles du protocole. Une serie reprise apres interruption reste descriptive.</p>
 <p class="note">Un pilote reste exploratoire, meme si son intervalle est positif. Des sorties differentes, instables ou des paires manquantes empechent une confirmation. Un intervalle ne supprime pas les effets possibles de temperature, de charge externe ou de protocole. Les TTFT sont regroupes sur les requetes ; les pics memoire sont echantillonnes, hors chargement et chauffe.</p></div>
 {table}{''.join(sections)}<h2>Reproduction et donnees sources</h2>{''.join(details)}</main></html>
 """
@@ -229,11 +238,14 @@ def main():
     parser.add_argument("inputs", type=pathlib.Path, nargs="+")
     parser.add_argument("--output-dir", type=pathlib.Path, required=True)
     parser.add_argument("--labels", nargs="+", help="One short experiment label per input JSON, in the same order")
+    parser.add_argument("--family-size", type=int, help="Number of declared comparisons for sign-test correction; defaults to all planned cases in the input files")
     args = parser.parse_args()
     if args.labels and len(args.labels) != len(args.inputs):
         parser.error("--labels must have one label per input file")
     try:
-        experiments, entries = load_experiments(args.inputs, args.labels)
+        if args.family_size is not None and args.family_size <= 0:
+            raise ValueError("family size must be positive")
+        experiments, entries = load_experiments(args.inputs, args.labels, args.family_size)
     except (OSError, ValueError, KeyError) as error:
         parser.error(str(error))
     import matplotlib

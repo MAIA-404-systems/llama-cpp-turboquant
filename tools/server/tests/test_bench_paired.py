@@ -13,6 +13,9 @@ from unittest import mock
 SPEC = importlib.util.spec_from_file_location("bench_paired", pathlib.Path(__file__).with_name("bench-paired.py"))
 BENCH = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(BENCH)
+PLOT_SPEC = importlib.util.spec_from_file_location("plot_paired", pathlib.Path(__file__).with_name("plot-paired.py"))
+PLOT = importlib.util.module_from_spec(PLOT_SPEC)
+PLOT_SPEC.loader.exec_module(PLOT)
 
 
 class EventResponse(io.BytesIO):
@@ -161,6 +164,24 @@ class EvidenceTests(unittest.TestCase):
         plan, runs = comparison_fixture()
         with self.assertRaisesRegex(ValueError, "duplicate run"):
             BENCH.summarize(plan, runs + [copy.deepcopy(runs[0])])
+
+
+class ReportTests(unittest.TestCase):
+    def test_report_applies_family_correction(self):
+        row, = BENCH.summarize(*comparison_fixture())
+        self.assertTrue(row["throughput_improvement_supported"])
+        self.assertEqual(PLOT.status(row, "confirmation", 0.14)[0], "Gain non etabli")
+        self.assertEqual(PLOT.status(row, "confirmation", 0.0017)[0], "Critere de gain satisfait")
+
+    def test_recovered_series_remains_descriptive(self):
+        row, = BENCH.summarize(*comparison_fixture())
+        row["analysis_status"] = "descriptive_only_after_interruption"
+        self.assertEqual(PLOT.status(row, "confirmation", 0.0017)[0], "REPRISE: DESCRIPTIF UNIQUEMENT")
+
+    def test_report_rejects_incomplete_server_run(self):
+        row, = BENCH.summarize(*comparison_fixture())
+        row["all_server_runs_completed"] = False
+        self.assertEqual(PLOT.status(row, "confirmation", 0.0017)[0], "EXPERIENCE INCOMPLETE")
 
 
 if __name__ == "__main__":

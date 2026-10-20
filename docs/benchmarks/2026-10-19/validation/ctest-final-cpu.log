@@ -1,0 +1,24 @@
+Internal ctest changing into directory: C:/Users/max14/Documents/GitHub/llama-cpp-turboquant/build-benchmark-new
+Test project C:/Users/max14/Documents/GitHub/llama-cpp-turboquant/build-benchmark-new
+    Start 17: test-sampling
+1/7 Test #17: test-sampling ....................   Passed    1.41 sec
+    Start 22: test-batch-alloc
+2/7 Test #22: test-batch-alloc .................   Passed    0.07 sec
+    Start 24: test-server-queue
+3/7 Test #24: test-server-queue ................   Passed    7.30 sec
+    Start 25: test-server-stream
+4/7 Test #25: test-server-stream ...............   Passed    0.13 sec
+    Start 26: test-server-task
+5/7 Test #26: test-server-task .................   Passed    0.12 sec
+    Start 54: test-quantize-fns
+6/7 Test #54: test-quantize-fns ................   Passed    3.81 sec
+    Start 59: test-turbo-quant
+7/7 Test #59: test-turbo-quant .................   Passed    0.09 sec
+
+100% tests passed, 0 tests failed out of 7
+
+Label Time Summary:
+main     =  12.84 sec*proc (6 tests)
+turbo    =   0.09 sec*proc (1 test)
+
+Total Test time (real) =  12.98 sec

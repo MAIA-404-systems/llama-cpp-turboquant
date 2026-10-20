@@ -1,0 +1,276 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-10-19T22:04:21Z",
+  "settings": {
+    "pairs": 8,
+    "stage": "confirmation",
+    "seed": 20261021,
+    "concurrency": [
+      1,
+      4
+    ],
+    "tokens": 64,
+    "threads": 8,
+    "threads_batch": 8,
+    "slots": 4,
+    "context": 8192,
+    "batch": 512,
+    "ubatch": 512,
+    "gpu_layers": 0,
+    "warmups": 1,
+    "prompt_repeat": 1,
+    "prompt": null,
+    "max_sample_gap": 5.0,
+    "common_args": [],
+    "baseline_args": [],
+    "candidate_args": []
+  },
+  "model": {
+    "path": "D:\\Github Site ETU\\ETU-AI\\ai-server\\models\\Phi-3.5-mini-instruct-Q4_K_M.gguf",
+    "sha256": "e4165e3a71af97f1b4820da61079826d8752a2088e313af0c7d346796c38eff5"
+  },
+  "executables": {
+    "baseline": {
+      "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-evidence\\baseline\\llama-server.exe",
+      "sha256": "cba41d4d3f3dcd94b7b8d478519f81dacccc8e9c82519b7b7f4d3b8238bb24ba",
+      "version_output": "version: 10749 (da16785dc)\r\nbuilt with MSVC 19.43.34810.0 for x64\r\n",
+      "version_exit_code": 0,
+      "adjacent_dlls": {}
+    },
+    "candidate": {
+      "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-benchmark-new\\bin\\Release\\llama-server.exe",
+      "sha256": "0990d86f310cbe9ad19d1343a6636529fbc8586a60aaae68a09b13fde497aedb",
+      "version_output": "version: 10753 (e3f79a282)\r\nbuilt with MSVC 19.43.34810.0 for x64\r\n",
+      "version_exit_code": 0,
+      "adjacent_dlls": {
+        "ggml-base.dll": "8ffe055a6b10523fdf3e7ba593d11be06de6b91fb778ef0047ce1e0a45a4dc1a",
+        "ggml-cpu.dll": "89bdc4b8f6657b4c08206eaf32529117e7501da2f3abfd4d93fb69d038e82b27",
+        "ggml.dll": "4d716ccd2e92921c5943b651106eb366d8de0953c023d62cafb7473cbb6c7bff",
+        "llama-common.dll": "d8a269bc77a89b0f4c6ffb20cdfc6b365d2781ccd131e7ac6a75528c0fcbec6b",
+        "llama-server-impl.dll": "2f352ce2430e29289120f531385f2d02445d03aa6a865279419efd2df8a80054",
+        "llama.dll": "8c952b95f0e6c45ac859b39ea8b5688b9dad335dcd3abadf0cbb422d06b8fc03",
+        "mtmd.dll": "aa0f45c9be1713d1bdca0741113b1c277fabc11cbd6439e8681b62d100f2cc58"
+      }
+    }
+  },
+  "inherited_environment": {
+    "variables": {},
+    "redacted_names": []
+  },
+  "cases": [
+    {
+      "id": "c1",
+      "concurrency": 1
+    },
+    {
+      "id": "c4",
+      "concurrency": 4
+    }
+  ],
+  "pairs": [
+    {
+      "id": 0,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "case_order": [
+        "c1",
+        "c4"
+      ]
+    },
+    {
+      "id": 1,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "case_order": [
+        "c1",
+        "c4"
+      ]
+    },
+    {
+      "id": 2,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "case_order": [
+        "c1",
+        "c4"
+      ]
+    },
+    {
+      "id": 3,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "case_order": [
+        "c4",
+        "c1"
+      ]
+    },
+    {
+      "id": 4,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "case_order": [
+        "c4",
+        "c1"
+      ]
+    },
+    {
+      "id": 5,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "case_order": [
+        "c4",
+        "c1"
+      ]
+    },
+    {
+      "id": 6,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "case_order": [
+        "c4",
+        "c1"
+      ]
+    },
+    {
+      "id": 7,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "case_order": [
+        "c4",
+        "c1"
+      ]
+    }
+  ],
+  "prompts": [
+    {
+      "text": "Explain why the sky appears blue during the day and red near sunset. Use simple words and give an example.\n",
+      "token_ids": [
+        12027,
+        7420,
+        2020,
+        278,
+        14744,
+        5692,
+        7254,
+        2645,
+        278,
+        2462,
+        322,
+        2654,
+        2978,
+        6575,
+        842,
+        29889,
+        4803,
+        2560,
+        3838,
+        322,
+        2367,
+        385,
+        1342,
+        29889,
+        13
+      ],
+      "tokens_sha256": "2b94e149f4c8f2abff9ed97f15b8b23b11b0ec8c1ee1b5a5caaad80ed4a1b79c"
+    },
+    {
+      "text": "Write a short story about a traveller finding an old map in a small village beside a river.\n",
+      "token_ids": [
+        14350,
+        263,
+        3273,
+        5828,
+        1048,
+        263,
+        6427,
+        4539,
+        9138,
+        385,
+        2030,
+        2910,
+        297,
+        263,
+        2319,
+        5720,
+        17620,
+        263,
+        8580,
+        29889,
+        13
+      ],
+      "tokens_sha256": "705faa372167df51a6b2cbb65306326a90640eb4e8f4795dec481abd92819f3f"
+    },
+    {
+      "text": "Describe how to grow tomatoes in a small garden, from planting the seeds to picking the fruit.\n",
+      "token_ids": [
+        20355,
+        915,
+        920,
+        304,
+        6548,
+        6454,
+        20452,
+        297,
+        263,
+        2319,
+        16423,
+        29892,
+        515,
+        8024,
+        292,
+        278,
+        409,
+        5779,
+        304,
+        5839,
+        292,
+        278,
+        15774,
+        29889,
+        13
+      ],
+      "tokens_sha256": "3759c868643a007e6bf2ccba1ed742b21b822bc938234702220f99015afe430a"
+    },
+    {
+      "text": "Explain how a computer stores information and what happens when a program reads a file.\n",
+      "token_ids": [
+        12027,
+        7420,
+        920,
+        263,
+        6601,
+        14422,
+        2472,
+        322,
+        825,
+        5930,
+        746,
+        263,
+        1824,
+        13623,
+        263,
+        934,
+        29889,
+        13
+      ],
+      "tokens_sha256": "81cb6875f390922e69ab44673de1444be6da4568e64948f4ec7ea30ef7d40d8f"
+    }
+  ],
+  "plan_sha256": "0e4aebd813aff966e7b69601fa4ebd2e5f39dde531a9fe2b15b71ee9ad5f56e5"
+}

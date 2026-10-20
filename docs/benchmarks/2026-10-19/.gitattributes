@@ -1,0 +1,6 @@
+# Preserve captured bytes, including Windows line endings.
+*.json -text whitespace=cr-at-eol
+*.py -text whitespace=cr-at-eol,-blank-at-eof
+# Renderer output and captured logs are generated artifacts.
+*.svg -whitespace
+*.log -text -whitespace
