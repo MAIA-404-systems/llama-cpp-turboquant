@@ -2653,6 +2653,7 @@ struct llama_sampler_penalties : public llama_sampler_backend {
 
     // a frequency map to count token occurrences
     std::unordered_map<llama_token, int> token_count;
+    std::vector<int> token_count_dense;
 
     // backend graph inputs
     ggml_tensor * inp_token_ids = nullptr;
@@ -2737,14 +2738,30 @@ static void llama_sampler_penalties_apply(struct llama_sampler * smpl, llama_tok
         return;
     }
 
+    const bool use_dense = ctx->n_vocab > 0 && cur_p->size >= 1024 &&
+        cur_p->size >= (size_t) ctx->n_vocab / 4 && !ctx->token_count.empty();
+    if (use_dense) {
+        ctx->token_count_dense.resize(ctx->n_vocab, 0);
+        for (const auto & entry : ctx->token_count) {
+            if (entry.first >= 0 && entry.first < ctx->n_vocab) {
+                ctx->token_count_dense[entry.first] = entry.second;
+            }
+        }
+    }
+
     // Apply frequency and presence penalties to the cur_p
     for (size_t i = 0; i < cur_p->size; ++i) {
-        const auto token_iter = ctx->token_count.find(cur_p->data[i].id);
-        if (token_iter == ctx->token_count.end()) {
+        const auto token = cur_p->data[i].id;
+        int count;
+        if (use_dense && token >= 0 && token < ctx->n_vocab) {
+            count = ctx->token_count_dense[token];
+        } else {
+            const auto token_iter = ctx->token_count.find(token);
+            count = token_iter == ctx->token_count.end() ? 0 : token_iter->second;
+        }
+        if (count == 0) {
             continue;
         }
-
-        const int count = token_iter->second;
 
         assert(count > 0 && count <= ctx->penalty_last_n);
 
@@ -2757,6 +2774,15 @@ static void llama_sampler_penalties_apply(struct llama_sampler * smpl, llama_tok
         }
 
         cur_p->data[i].logit -= float(count) * ctx->penalty_freq + float(count > 0) * ctx->penalty_present;
+    }
+
+    // Keep the scratch empty between calls, including clone and reset.
+    if (use_dense) {
+        for (const auto & entry : ctx->token_count) {
+            if (entry.first >= 0 && entry.first < ctx->n_vocab) {
+                ctx->token_count_dense[entry.first] = 0;
+            }
+        }
     }
 
     cur_p->sorted = false;

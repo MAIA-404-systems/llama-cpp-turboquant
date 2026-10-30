@@ -37,6 +37,9 @@ static llama_model_ptr load_model(const test_args & args) {
     if (args.device != "auto") {
         if (args.device == "gpu") {
             devs[0] = ggml_backend_dev_by_type(GGML_BACKEND_DEVICE_TYPE_GPU);
+            if (devs[0] == nullptr) {
+                devs[0] = ggml_backend_dev_by_type(GGML_BACKEND_DEVICE_TYPE_IGPU);
+            }
 
             if (devs[0] == nullptr) {
                 fprintf(stderr, "Error: GPU requested but not available\n");
@@ -261,6 +264,65 @@ struct test_context {
         return piece;
     }
 };
+
+static void check_no_backend_outputs(test_context & test_ctx, int32_t idx) {
+    auto * ctx = test_ctx.ctx.get();
+    GGML_ASSERT(llama_get_sampled_token_ith(ctx, idx) == LLAMA_TOKEN_NULL);
+    GGML_ASSERT(llama_get_sampled_probs_ith(ctx, idx) == nullptr);
+    GGML_ASSERT(llama_get_sampled_logits_ith(ctx, idx) == nullptr);
+    GGML_ASSERT(llama_get_sampled_probs_count_ith(ctx, idx) == 0);
+    GGML_ASSERT(llama_get_sampled_logits_count_ith(ctx, idx) == (uint32_t) test_ctx.n_vocab);
+    GGML_ASSERT(llama_get_sampled_candidates_count_ith(ctx, idx) == 0);
+
+    const llama_token * candidates = llama_get_sampled_candidates_ith(ctx, idx);
+    GGML_ASSERT(candidates != nullptr);
+    for (int i = 0; i < test_ctx.n_vocab; ++i) {
+        GGML_ASSERT(candidates[i] == i);
+    }
+}
+
+static void test_backend_absent_outputs(const test_params & params) {
+    llama_sampler_ptr sampler(llama_sampler_chain_init(llama_sampler_chain_default_params()));
+    llama_sampler_chain_add(sampler.get(), llama_sampler_init_greedy());
+
+    std::vector<llama_sampler_seq_config> configs;
+    test_context test_ctx(params, configs, 2);
+    check_no_backend_outputs(test_ctx, 0);
+    check_no_backend_outputs(test_ctx, -1);
+
+    GGML_ASSERT(test_ctx.decode({{0, "Hello"}, {1, "Some"}}));
+    const int32_t idx0 = test_ctx.idx_for_seq(0);
+    const int32_t idx1 = test_ctx.idx_for_seq(1);
+    check_no_backend_outputs(test_ctx, idx0);
+    check_no_backend_outputs(test_ctx, idx1);
+    check_no_backend_outputs(test_ctx, -1);
+
+    // The last decode outputs do not change when a sampler is attached.
+    GGML_ASSERT(llama_set_sampler(test_ctx.ctx.get(), 0, sampler.get()));
+    check_no_backend_outputs(test_ctx, idx0);
+
+    float * logits0 = llama_get_logits_ith(test_ctx.ctx.get(), idx0);
+    float * logits1 = llama_get_logits_ith(test_ctx.ctx.get(), idx1);
+    GGML_ASSERT(logits0 != nullptr);
+    GGML_ASSERT(logits1 != nullptr);
+    GGML_ASSERT(logits0 == llama_get_logits_ith(test_ctx.ctx.get(), -2));
+    GGML_ASSERT(logits1 == llama_get_logits_ith(test_ctx.ctx.get(), -1));
+    GGML_ASSERT(logits0 == llama_get_logits(test_ctx.ctx.get()));
+    GGML_ASSERT(logits1 == logits0 + test_ctx.n_vocab);
+    for (int i = 0; i < test_ctx.n_vocab; ++i) {
+        GGML_ASSERT(!std::isnan(logits0[i]));
+        GGML_ASSERT(!std::isnan(logits1[i]));
+    }
+
+    GGML_ASSERT(llama_set_sampler(test_ctx.ctx.get(), 0, nullptr));
+    const llama_token token = static_cast<llama_token>(std::max_element(logits0, logits0 + test_ctx.n_vocab) - logits0);
+    GGML_ASSERT(test_ctx.decode_token(token));
+    check_no_backend_outputs(test_ctx, test_ctx.idx_for_seq(0));
+    check_no_backend_outputs(test_ctx, -1);
+    GGML_ASSERT(llama_get_logits_ith(test_ctx.ctx.get(), -1) != nullptr);
+
+    printf("backend absent outputs test PASSED\n");
+}
 
 static void test_backend_greedy_sampling(const test_params & params) {
     const int seq_id = 0;
@@ -1391,13 +1453,15 @@ static void test_backend_set_sampler(const test_params & params) {
 
     int32_t batch_idx = test_ctx.idx_for_seq(seq_id);
 
-    // Sample using backend sampler configured above
+    // Removing a sampler must keep the outputs from the last decode.
+    GGML_ASSERT(llama_set_sampler(test_ctx.ctx.get(), seq_id, nullptr));
+
     llama_token backend_token = llama_get_sampled_token_ith(test_ctx.ctx.get(), batch_idx);
+    GGML_ASSERT(backend_token >= 0 && backend_token < test_ctx.n_vocab);
+    GGML_ASSERT(llama_get_sampled_probs_ith(test_ctx.ctx.get(), batch_idx) != nullptr);
+    GGML_ASSERT(llama_get_sampled_probs_count_ith(test_ctx.ctx.get(), batch_idx) == (uint32_t) test_ctx.n_vocab);
     const std::string backend_token_str = test_ctx.token_to_piece(backend_token, false);
     printf("dist sampled token = %d, string='%s'\n", backend_token, backend_token_str.c_str());
-
-    // Now clear the backend sampler for this sequence.
-    llama_set_sampler(test_ctx.ctx.get(), seq_id, nullptr);
     printf("Cleared backend sampler for seq_id %d\n", seq_id);
 
     // Sample using CPU sampler
@@ -1410,10 +1474,9 @@ static void test_backend_set_sampler(const test_params & params) {
         GGML_ASSERT(false && "Failed to decode token");
     }
 
-    // Should not have any sampled token or probs after clearing the backend sampler.
     const int32_t idx = test_ctx.idx_for_seq(seq_id);
-    GGML_ASSERT(llama_get_sampled_token_ith(test_ctx.ctx.get(), idx) == LLAMA_TOKEN_NULL);
-    GGML_ASSERT(llama_get_sampled_probs_ith(test_ctx.ctx.get(), idx) == nullptr);
+    check_no_backend_outputs(test_ctx, idx);
+    check_no_backend_outputs(test_ctx, -1);
 
     // Sample the token using the CPU sampler chain.
     llama_token token2 = llama_sampler_sample(chain.get(), test_ctx.ctx.get(), seq_id);
@@ -1426,13 +1489,17 @@ static void test_backend_set_sampler(const test_params & params) {
     llama_sampler_ptr new_backend_sampler_chain(llama_sampler_chain_init(new_backend_chain_params));
     llama_sampler_chain_add(new_backend_sampler_chain.get(), llama_sampler_init_top_k(20));
     llama_sampler_chain_add(new_backend_sampler_chain.get(), llama_sampler_init_dist(seed));
-    llama_set_sampler(test_ctx.ctx.get(), seq_id, new_backend_sampler_chain.get());
+    GGML_ASSERT(llama_set_sampler(test_ctx.ctx.get(), seq_id, new_backend_sampler_chain.get()));
+    check_no_backend_outputs(test_ctx, idx);
 
     if (!test_ctx.decode_tokens(tokens2)) {
         GGML_ASSERT(false && "Failed to decode token");
     }
 
     llama_token new_backend_token = llama_get_sampled_token_ith(test_ctx.ctx.get(), test_ctx.idx_for_seq(seq_id));
+    GGML_ASSERT(new_backend_token >= 0 && new_backend_token < test_ctx.n_vocab);
+    GGML_ASSERT(llama_get_sampled_probs_count_ith(test_ctx.ctx.get(), test_ctx.idx_for_seq(seq_id)) == 20);
+    GGML_ASSERT(llama_get_sampled_candidates_count_ith(test_ctx.ctx.get(), test_ctx.idx_for_seq(seq_id)) == 20);
     const std::string new_backend_token_str = test_ctx.token_to_piece(new_backend_token, false);
     printf("dist sampled token = %d, string='%s'\n", new_backend_token, new_backend_token_str.c_str());
 
@@ -1573,6 +1640,7 @@ struct backend_test_case {
 };
 
 static const backend_test_case BACKEND_TESTS[] = {
+    { "absent",          test_backend_absent_outputs,          true  },
     { "greedy",          test_backend_greedy_sampling,         true  },
     { "logit_bias",      test_backend_logit_bias_sampling,     true  },
     { "penalties",       test_backend_penalties_sampling,      true  },

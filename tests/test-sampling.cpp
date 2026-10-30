@@ -7,6 +7,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstring>
 #include <string>
 #include <vector>
 
@@ -204,6 +205,99 @@ static void test_penalties(
     tester.check();
 }
 
+static void test_penalties_large() {
+    const int last_n = 17;
+    std::vector<llama_token_data> data;
+    for (int i = 0; i < 2048; ++i) {
+        data.push_back({(i * 173) % 2048, float(i % 31 - 15) / 7.0f, float(i) / 2048.0f});
+    }
+    data[0].id = -1;
+    data[1].id = 2048;
+    data[2].id = 2057;
+    data[3].id = 7;
+    data[4].id = 7;
+    data[3].logit = 0.0f;
+    data[4].logit = -0.0f;
+    data[5].id = 2047;
+    data[6].id = 0;
+    data[7].id = 7;
+
+    for (const int n_vocab : {0, 2048, 16384}) {
+        for (const float repeat : {0.7f, 1.0f, 1.1f}) {
+            const float frequency = repeat == 1.0f ? -0.2f : 0.2f;
+            const float presence = repeat == 1.0f ? -0.3f : 0.3f;
+            auto * sampler = llama_sampler_init_penalties(n_vocab, last_n, repeat, frequency, presence);
+            std::vector<llama_token> history;
+            auto accept = [](llama_sampler * s, std::vector<llama_token> & h, llama_token token) {
+                llama_sampler_accept(s, token);
+                h.push_back(token);
+            };
+            auto check = [&](llama_sampler * s, const std::vector<llama_token> & h) {
+                for (const size_t n_candidates : {40, 1023, 1024, 1025, 2048}) {
+                    std::vector<llama_token_data> actual(data.begin(), data.begin() + n_candidates);
+                    auto expected = actual;
+                    const auto first = h.end() - std::min(h.size(), (size_t) last_n);
+                    for (auto & candidate : expected) {
+                        const int count = (int) std::count(first, h.end(), candidate.id);
+                        if (count == 0) {
+                            continue;
+                        }
+                        if (candidate.logit <= 0) {
+                            candidate.logit *= repeat;
+                        } else {
+                            candidate.logit /= repeat;
+                        }
+                        candidate.logit -= float(count) * frequency + float(count > 0) * presence;
+                    }
+
+                    llama_token_data_array cur_p = {actual.data(), actual.size(), 3, true};
+                    llama_sampler_apply(s, &cur_p);
+                    GGML_ASSERT(cur_p.data == actual.data());
+                    GGML_ASSERT(cur_p.size == actual.size());
+                    GGML_ASSERT(cur_p.selected == 3);
+                    GGML_ASSERT(!cur_p.sorted);
+                    for (size_t i = 0; i < actual.size(); ++i) {
+                        GGML_ASSERT(actual[i].id == expected[i].id);
+                        GGML_ASSERT(actual[i].p == expected[i].p);
+                        GGML_ASSERT(std::memcmp(&actual[i].logit, &expected[i].logit, sizeof(float)) == 0);
+                    }
+                }
+            };
+
+            check(sampler, history);
+            for (int i = 0; i < 32; ++i) {
+                accept(sampler, history, data[i % 8].id);
+            }
+            check(sampler, history);
+            check(sampler, history);
+            auto * clone = llama_sampler_clone(sampler);
+            auto clone_history = history;
+            check(clone, clone_history);
+
+            for (int i = 0; i < last_n + 3; ++i) {
+                accept(sampler, history, data[20 + i].id);
+            }
+            check(sampler, history);
+            check(clone, clone_history);
+            accept(clone, clone_history, -1);
+            check(clone, clone_history);
+
+            llama_sampler_reset(sampler);
+            history.clear();
+            check(sampler, history);
+            accept(sampler, history, 7);
+            accept(sampler, history, 2057);
+            check(sampler, history);
+            llama_sampler_reset(clone);
+            clone_history.clear();
+            check(clone, clone_history);
+            llama_sampler_free(clone);
+            llama_sampler_free(sampler);
+        }
+    }
+    printf("Large penalties, candidate order, duplicate IDs, history, clone and reset OK\n");
+}
+
 static void test_dry(
     const std::vector<float> & probs, const std::vector<llama_token> & last_tokens,
     const std::vector<float> & expected_probs, float dry_multiplier, float dry_base,
@@ -368,11 +462,51 @@ static void bench_min_p() {
     }
 }
 
+static void bench_penalties() {
+    const int n_iter = 256;
+    for (const int n_vocab : {32768, 131072, 151936}) {
+        for (const int n_candidates : {40, n_vocab}) {
+            for (const int n_history : {64, 512}) {
+                std::vector<llama_token_data> data;
+                for (int i = 0; i < n_candidates; ++i) {
+                    data.push_back({i, float(i % 31 - 15) / 7.0f, 0.0f});
+                }
+                auto cur = data;
+                auto * sampler = llama_sampler_init_penalties(n_vocab, n_history, 1.1f, 0.2f, 0.3f);
+                for (int i = 0; i < n_history; ++i) {
+                    llama_sampler_accept(sampler, (i * 173) % n_vocab);
+                }
+                for (int i = 0; i < 8; ++i) {
+                    std::copy(data.begin(), data.end(), cur.begin());
+                    llama_token_data_array cur_p = {cur.data(), cur.size(), -1, false};
+                    llama_sampler_apply(sampler, &cur_p);
+                }
+                double checksum = 0.0;
+                const int64_t t_start = ggml_time_us();
+                for (int i = 0; i < n_iter; ++i) {
+                    std::copy(data.begin(), data.end(), cur.begin());
+                    llama_token_data_array cur_p = {cur.data(), cur.size(), -1, false};
+                    llama_sampler_apply(sampler, &cur_p);
+                    checksum += cur[0].logit;
+                }
+                const int64_t t_end = ggml_time_us();
+                llama_sampler_free(sampler);
+                printf("penalties: n_vocab=%d candidates=%d history=%d: %.3f us/iter checksum=%.6f\n",
+                        n_vocab, n_candidates, n_history, (t_end - t_start) / (double) n_iter, checksum);
+            }
+        }
+    }
+}
+
 int main(int argc, char ** argv) {
     ggml_time_init();
 
     if (argc == 2 && std::string(argv[1]) == "--bench-min-p") {
         bench_min_p();
+        return 0;
+    }
+    if (argc == 2 && std::string(argv[1]) == "--bench-penalties") {
+        bench_penalties();
         return 0;
     }
 
@@ -421,6 +555,7 @@ int main(int argc, char ** argv) {
     test_penalties({0.2f, 0.2f, 0.2f, 0.2f, 0.2f}, {0},             {0.000011f, 0.249997f, 0.249997f, 0.249997f, 0.249997f}, 1.0f, 5.0f, 5.0f);
     test_penalties({0.2f, 0.2f, 0.2f, 0.2f, 0.2f}, {0, 1, 2},       {0.000023f, 0.000023f, 0.000023f, 0.499966f, 0.499966f}, 1.0f, 5.0f, 5.0f);
     test_penalties({0.2f, 0.2f, 0.2f, 0.2f, 0.2f}, {0, 1, 2, 0, 0}, {0.000000f, 0.000023f, 0.000023f, 0.499977f, 0.499977f}, 1.0f, 5.0f, 5.0f);
+    test_penalties_large();
 
 
     test_dry({0.25f, 0.25f, 0.25f, 0.25f}, {0, 1}, {0.25f, 0.25f, 0.25f, 0.25f}, 1.0f, 1.1f, 2, 4, {});

@@ -191,6 +191,7 @@ struct common_speculative_impl_draft_simple : public common_speculative_impl {
     common_params_speculative_draft params;
 
     llama_batch batch;
+    std::vector<int8_t> no_logits;
 
     std::vector<common_sampler_ptr> smpls;
 
@@ -269,8 +270,13 @@ struct common_speculative_impl_draft_simple : public common_speculative_impl {
     bool process(const llama_batch & batch) override {
         auto * ctx_dft = params.ctx_dft;
 
+        if (batch.n_tokens > 0 && no_logits.size() < (size_t) batch.n_tokens) {
+            no_logits.resize(batch.n_tokens, 0);
+        }
+
         llama_batch batch_dft = batch;
-        batch_dft.logits = nullptr;
+        // Drafting computes fresh logits before sampling; this batch only updates the memory.
+        batch_dft.logits = no_logits.data();
 
         const int ret = llama_decode(ctx_dft, batch_dft);
 

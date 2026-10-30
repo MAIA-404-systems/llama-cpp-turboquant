@@ -932,6 +932,13 @@ void llama_context::synchronize() {
     t_compute_start_us = 0;
 }
 
+void llama_context::synchronize_sampling() {
+    // All sampling output views are allocated and cleared together.
+    if (sampling.sampled.has_data()) {
+        synchronize();
+    }
+}
+
 const llama_model & llama_context::get_model() const {
     return model;
 }
@@ -1263,11 +1270,11 @@ float * llama_context::get_embeddings_layer_inp(uint32_t lid) {
 }
 
 llama_token llama_context::get_sampled_token_ith(int32_t idx) {
-    output_reorder();
-
     if (!sampling.sampled.has_data()) {
         return LLAMA_TOKEN_NULL;
     }
+
+    output_reorder();
 
     try {
         const int64_t row = output_resolve_row(idx);
@@ -1280,11 +1287,11 @@ llama_token llama_context::get_sampled_token_ith(int32_t idx) {
 }
 
 float * llama_context::get_sampled_probs_ith(int32_t idx) {
-    output_reorder();
-
     if (!sampling.probs.has_data()) {
         return nullptr;
     }
+
+    output_reorder();
 
     try {
         const int64_t row = output_resolve_row(idx);
@@ -1299,11 +1306,11 @@ float * llama_context::get_sampled_probs_ith(int32_t idx) {
 }
 
 float * llama_context::get_sampled_logits_ith(int32_t idx) {
-    output_reorder();
-
     if (!sampling.logits.has_data()) {
         return nullptr;
     }
+
+    output_reorder();
 
     try {
         const int64_t row = output_resolve_row(idx);
@@ -1318,12 +1325,15 @@ float * llama_context::get_sampled_logits_ith(int32_t idx) {
 }
 
 const llama_token * llama_context::get_sampled_candidates_ith(int32_t idx) {
+    if (!sampling.candidates.has_data()) {
+        return sampling.token_ids_full_vocab.data();
+    }
+
     output_reorder();
 
     try {
         const int64_t row = output_resolve_row(idx);
-        if (sampling.candidates.has_data() &&
-            (size_t) row < sampling.candidates_count.size() &&
+        if ((size_t) row < sampling.candidates_count.size() &&
             sampling.candidates_count[row] > 0) {
             return sampling.candidates.data + row*model.vocab.n_tokens();
         }
@@ -1336,11 +1346,11 @@ const llama_token * llama_context::get_sampled_candidates_ith(int32_t idx) {
 }
 
 size_t llama_context::get_sampled_candidates_count(int32_t idx) {
-    output_reorder();
-
     if (!sampling.candidates.has_data()) {
         return 0;
     }
+
+    output_reorder();
 
     try {
         const int64_t row = output_resolve_row(idx);
@@ -1355,11 +1365,11 @@ size_t llama_context::get_sampled_candidates_count(int32_t idx) {
 }
 
 size_t llama_context::get_sampled_logits_count(int32_t idx) {
-    output_reorder();
-
     if (!sampling.logits.has_data()) {
         return model.vocab.n_tokens();
     }
+
+    output_reorder();
 
     try {
         const int64_t row = output_resolve_row(idx);
@@ -1374,11 +1384,11 @@ size_t llama_context::get_sampled_logits_count(int32_t idx) {
 }
 
 size_t llama_context::get_sampled_probs_count(int32_t idx) {
-    output_reorder();
-
     if (!sampling.probs.has_data()) {
         return 0;
     }
+
+    output_reorder();
 
     try {
         const int64_t row = output_resolve_row(idx);
@@ -2606,7 +2616,7 @@ void llama_context::output_reorder() {
             }
         }
 
-        if (!sampling.samplers.empty()) {
+        if (sampling.sampled.has_data()) {
             assert(sampling.logits.size > 0);
             assert(sampling.probs.size > 0);
             assert(sampling.candidates.size > 0);
@@ -4136,43 +4146,43 @@ bool llama_set_sampler(llama_context * ctx, llama_seq_id seq_id, llama_sampler *
 }
 
 llama_token llama_get_sampled_token_ith(llama_context * ctx, int32_t i) {
-    ctx->synchronize();
+    ctx->synchronize_sampling();
 
     return ctx->get_sampled_token_ith(i);
 }
 
 float * llama_get_sampled_probs_ith(llama_context * ctx, int32_t i) {
-    ctx->synchronize();
+    ctx->synchronize_sampling();
 
     return ctx->get_sampled_probs_ith(i);
 }
 
 float * llama_get_sampled_logits_ith(llama_context * ctx, int32_t i) {
-    ctx->synchronize();
+    ctx->synchronize_sampling();
 
     return ctx->get_sampled_logits_ith(i);
 }
 
 llama_token * llama_get_sampled_candidates_ith(llama_context * ctx, int32_t i) {
-    ctx->synchronize();
+    ctx->synchronize_sampling();
 
     return const_cast<llama_token *>(ctx->get_sampled_candidates_ith(i));
 }
 
 uint32_t llama_get_sampled_candidates_count_ith(llama_context * ctx, int32_t i) {
-    ctx->synchronize();
+    ctx->synchronize_sampling();
 
     return static_cast<uint32_t>(ctx->get_sampled_candidates_count(i));
 }
 
 uint32_t llama_get_sampled_logits_count_ith(llama_context * ctx, int32_t i) {
-    ctx->synchronize();
+    ctx->synchronize_sampling();
 
     return static_cast<uint32_t>(ctx->get_sampled_logits_count(i));
 }
 
 uint32_t llama_get_sampled_probs_count_ith(llama_context * ctx, int32_t i) {
-    ctx->synchronize();
+    ctx->synchronize_sampling();
 
     return static_cast<uint32_t>(ctx->get_sampled_probs_count(i));
 }
