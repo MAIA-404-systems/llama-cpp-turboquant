@@ -1,0 +1,361 @@
+pair 1/8 candidate c4: 33.148 tokens/s, valid=True
+pair 1/8 candidate c1: 21.934 tokens/s, valid=True
+pair 1/8 baseline c4: 31.466 tokens/s, valid=True
+pair 1/8 baseline c1: 22.598 tokens/s, valid=True
+pair 2/8 baseline c1: 22.263 tokens/s, valid=True
+pair 2/8 baseline c4: 33.529 tokens/s, valid=True
+pair 2/8 candidate c1: 21.898 tokens/s, valid=True
+pair 2/8 candidate c4: 32.989 tokens/s, valid=True
+pair 3/8 candidate c4: 34.349 tokens/s, valid=True
+pair 3/8 candidate c1: 22.642 tokens/s, valid=True
+pair 3/8 baseline c4: 33.782 tokens/s, valid=True
+pair 3/8 baseline c1: 23.032 tokens/s, valid=True
+pair 4/8 baseline c4: 33.650 tokens/s, valid=True
+pair 4/8 baseline c1: 22.676 tokens/s, valid=True
+pair 4/8 candidate c4: 33.420 tokens/s, valid=True
+pair 4/8 candidate c1: 23.034 tokens/s, valid=True
+pair 5/8 candidate c4: 34.220 tokens/s, valid=True
+pair 5/8 candidate c1: 21.998 tokens/s, valid=True
+pair 5/8 baseline c4: 31.856 tokens/s, valid=True
+pair 5/8 baseline c1: 21.320 tokens/s, valid=True
+pair 6/8 baseline c4: 32.851 tokens/s, valid=True
+pair 6/8 baseline c1: 21.407 tokens/s, valid=True
+pair 6/8 candidate c4: 31.241 tokens/s, valid=True
+pair 6/8 candidate c1: 21.352 tokens/s, valid=True
+pair 7/8 candidate c1: 21.437 tokens/s, valid=True
+pair 7/8 candidate c4: 33.755 tokens/s, valid=True
+pair 7/8 baseline c1: 19.867 tokens/s, valid=True
+pair 7/8 baseline c4: 31.366 tokens/s, valid=True
+pair 8/8 baseline c1: 21.348 tokens/s, valid=True
+pair 8/8 baseline c4: 31.390 tokens/s, valid=True
+pair 8/8 candidate c1: 22.059 tokens/s, valid=True
+pair 8/8 candidate c4: 33.128 tokens/s, valid=True
+[
+  {
+    "case_id": "c1",
+    "concurrency": 1,
+    "pairs": 8,
+    "all_planned_pairs_present": true,
+    "valid_counts_and_context": true,
+    "all_server_runs_completed": true,
+    "paired_outputs_equal": true,
+    "outputs_stable_within_each_version": true,
+    "maximum_sampling_gap_seconds": 0.12007030000677332,
+    "timing_observation_continuous": true,
+    "versions": {
+      "baseline": {
+        "tokens_per_second": [
+          22.597511439628285,
+          22.26313330638309,
+          23.03233004985785,
+          22.676337400121515,
+          21.320216188720007,
+          21.40739769648839,
+          19.866819053468664,
+          21.347853668975056
+        ],
+        "median_tokens_per_second": 21.83526550143574,
+        "ttft_p50_ms": 404.7084999983781,
+        "ttft_p95_ms": 449.6805150025466,
+        "latency_p50_ms": 4397.9204999996,
+        "latency_p95_ms": 4716.564954999922,
+        "sampled_peak_working_set_bytes": 1335820288,
+        "sampled_peak_private_commit_bytes": 402432000,
+        "minimum_system_available_physical_bytes": 6974541824
+      },
+      "candidate": {
+        "tokens_per_second": [
+          21.933784326975807,
+          21.897849679045457,
+          22.642030093825834,
+          23.033840382563998,
+          21.99845162977702,
+          21.351798843415178,
+          21.43728511076597,
+          22.059244236468764
+        ],
+        "median_tokens_per_second": 21.966117978376413,
+        "ttft_p50_ms": 405.3902500018012,
+        "ttft_p95_ms": 435.3605299947958,
+        "latency_p50_ms": 4370.04560000787,
+        "latency_p95_ms": 4489.4519350076735,
+        "sampled_peak_working_set_bytes": 1338900480,
+        "sampled_peak_private_commit_bytes": 405430272,
+        "minimum_system_available_physical_bytes": 7085080576
+      }
+    },
+    "metrics": {
+      "tokens_per_second": {
+        "paired_ratios": [
+          0.9706283094744438,
+          0.9835924430622305,
+          0.9830542565521101,
+          1.0157654640665457,
+          1.0318118463271424,
+          0.9974028205641113,
+          1.0790496985486515,
+          1.0333237513487163
+        ],
+        "geometric_mean_ratio": 1.011284855902385,
+        "bootstrap_interval": [
+          0.9879538394320566,
+          1.0379619761046008
+        ],
+        "interval_coverage": 0.975,
+        "bootstrap_repetitions": 10000,
+        "pairs_above_one": 4,
+        "pairs_below_one": 4,
+        "sign_test": {
+          "wins": 4,
+          "losses": 4,
+          "ties_excluded": 0,
+          "one_sided_p_value": 0.63671875,
+          "bonferroni_p_value": 1.0,
+          "planned_comparisons": 2
+        }
+      },
+      "mean_ttft_ms": {
+        "paired_ratios": [
+          1.0114022685070698,
+          1.1211997478506202,
+          1.02682784015407,
+          0.988959735717946,
+          0.8870050070473939,
+          0.9610382089274069,
+          0.9078111514142427,
+          0.9153120178694181
+        ],
+        "geometric_mean_ratio": 0.9748534219619569,
+        "bootstrap_interval": [
+          0.9292090015587225,
+          1.0266364249071622
+        ],
+        "interval_coverage": 0.95,
+        "bootstrap_repetitions": 10000,
+        "pairs_above_one": 3,
+        "pairs_below_one": 5
+      },
+      "mean_decode_ms": {
+        "paired_ratios": [
+          1.0322626097634917,
+          1.0059935298386107,
+          1.0162123741724312,
+          0.9840002069040366,
+          0.9780982196795799,
+          1.0069171238802648,
+          0.9287629478104958,
+          0.9728519272882342
+        ],
+        "geometric_mean_ratio": 0.990174206730083,
+        "bootstrap_interval": [
+          0.9691634137402003,
+          1.0093613000569903
+        ],
+        "interval_coverage": 0.95,
+        "bootstrap_repetitions": 10000,
+        "pairs_above_one": 4,
+        "pairs_below_one": 4
+      },
+      "mean_latency_ms": {
+        "paired_ratios": [
+          1.0302588699466049,
+          1.0166731887737779,
+          1.0172364311718103,
+          0.9844673338901779,
+          0.9691552867802512,
+          1.0025837301604443,
+          0.9267439081917249,
+          0.9677179017316769
+        ],
+        "geometric_mean_ratio": 0.988830117798816,
+        "bootstrap_interval": [
+          0.9663465434424965,
+          1.0097784625131323
+        ],
+        "interval_coverage": 0.95,
+        "bootstrap_repetitions": 10000,
+        "pairs_above_one": 4,
+        "pairs_below_one": 4
+      }
+    },
+    "order_strata": {
+      "baseline_first": {
+        "pairs": 4,
+        "geometric_mean_throughput_ratio": 1.0073465596188906
+      },
+      "candidate_first": {
+        "pairs": 4,
+        "geometric_mean_throughput_ratio": 1.015238549248061
+      }
+    },
+    "confirmation_eligible": true,
+    "throughput_improvement_supported": false,
+    "minimum_useful_throughput_gain": 0.05,
+    "observed_throughput_gain_at_least_five_percent": false,
+    "throughput_gain_at_least_five_percent_supported": false
+  },
+  {
+    "case_id": "c4",
+    "concurrency": 4,
+    "pairs": 8,
+    "all_planned_pairs_present": true,
+    "valid_counts_and_context": true,
+    "all_server_runs_completed": true,
+    "paired_outputs_equal": true,
+    "outputs_stable_within_each_version": true,
+    "maximum_sampling_gap_seconds": 0.11729100000229664,
+    "timing_observation_continuous": true,
+    "versions": {
+      "baseline": {
+        "tokens_per_second": [
+          31.466022128929566,
+          33.529169587331225,
+          33.78249952332667,
+          33.64975671754474,
+          31.856089320082766,
+          32.85111461651201,
+          31.365615783487677,
+          31.389920416990364
+        ],
+        "median_tokens_per_second": 32.35360196829738,
+        "ttft_p50_ms": 1567.7576000016415,
+        "ttft_p95_ms": 1731.0348649894877,
+        "latency_p50_ms": 11868.865750002442,
+        "latency_p95_ms": 12239.215670010162,
+        "sampled_peak_working_set_bytes": 1336176640,
+        "sampled_peak_private_commit_bytes": 402755584,
+        "minimum_system_available_physical_bytes": 7068315648
+      },
+      "candidate": {
+        "tokens_per_second": [
+          33.14815971391154,
+          32.988990697525665,
+          34.34886836045147,
+          33.42039084047063,
+          34.21987433091258,
+          31.24126500536356,
+          33.7549330329189,
+          33.12833393757657
+        ],
+        "median_tokens_per_second": 33.284275277191085,
+        "ttft_p50_ms": 1580.3226499992888,
+        "ttft_p95_ms": 1762.01045499256,
+        "latency_p50_ms": 11535.222799997428,
+        "latency_p95_ms": 12289.38195999217,
+        "sampled_peak_working_set_bytes": 1338617856,
+        "sampled_peak_private_commit_bytes": 405626880,
+        "minimum_system_available_physical_bytes": 7036121088
+      }
+    },
+    "metrics": {
+      "tokens_per_second": {
+        "paired_ratios": [
+          1.0534588572425694,
+          0.9838892851670963,
+          1.0167651548913283,
+          0.9931837285184734,
+          1.0742019833972412,
+          0.9509955863007679,
+          1.0761763220567495,
+          1.0553812656258046
+        ],
+        "geometric_mean_ratio": 1.0245812773627336,
+        "bootstrap_interval": [
+          0.9900399295262464,
+          1.0574127544510017
+        ],
+        "interval_coverage": 0.975,
+        "bootstrap_repetitions": 10000,
+        "pairs_above_one": 5,
+        "pairs_below_one": 3,
+        "sign_test": {
+          "wins": 5,
+          "losses": 3,
+          "ties_excluded": 0,
+          "one_sided_p_value": 0.36328125,
+          "bonferroni_p_value": 0.7265625,
+          "planned_comparisons": 2
+        }
+      },
+      "mean_ttft_ms": {
+        "paired_ratios": [
+          1.0178567511595635,
+          0.9982344088648798,
+          1.0136520251854517,
+          1.0029866560774496,
+          1.0120606622703825,
+          1.0241822832498426,
+          0.9724666314070287,
+          0.99305150833223
+        ],
+        "geometric_mean_ratio": 1.004191848075754,
+        "bootstrap_interval": [
+          0.9929280069759776,
+          1.0139482839299312
+        ],
+        "interval_coverage": 0.95,
+        "bootstrap_repetitions": 10000,
+        "pairs_above_one": 5,
+        "pairs_below_one": 3
+      },
+      "mean_decode_ms": {
+        "paired_ratios": [
+          0.9379171369922306,
+          1.0195143264616737,
+          0.9787813172756541,
+          1.0076558474276176,
+          0.9185683529400871,
+          1.054410988696048,
+          0.9251467560139179,
+          0.943100095955328
+        ],
+        "geometric_mean_ratio": 0.9720322871608312,
+        "bootstrap_interval": [
+          0.9418857544201097,
+          1.0055772490165584
+        ],
+        "interval_coverage": 0.95,
+        "bootstrap_repetitions": 10000,
+        "pairs_above_one": 3,
+        "pairs_below_one": 5
+      },
+      "mean_latency_ms": {
+        "paired_ratios": [
+          0.9492660930138396,
+          1.0164536646135904,
+          0.9835362364506675,
+          1.0070062184739437,
+          0.9310155908662562,
+          1.0516406878587006,
+          0.9293572457808003,
+          0.9475942676724753
+        ],
+        "geometric_mean_ratio": 0.9760924197283136,
+        "bootstrap_interval": [
+          0.9488459006039994,
+          1.0063638040887266
+        ],
+        "interval_coverage": 0.95,
+        "bootstrap_repetitions": 10000,
+        "pairs_above_one": 3,
+        "pairs_below_one": 5
+      }
+    },
+    "order_strata": {
+      "baseline_first": {
+        "pairs": 4,
+        "geometric_mean_throughput_ratio": 0.9951554532543341
+      },
+      "candidate_first": {
+        "pairs": 4,
+        "geometric_mean_throughput_ratio": 1.0548771958082812
+      }
+    },
+    "confirmation_eligible": true,
+    "throughput_improvement_supported": false,
+    "minimum_useful_throughput_gain": 0.05,
+    "observed_throughput_gain_at_least_five_percent": false,
+    "throughput_gain_at_least_five_percent_supported": false
+  }
+]
+Results: C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-oct29\cpu-penalties.json

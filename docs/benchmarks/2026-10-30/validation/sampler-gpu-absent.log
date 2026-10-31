@@ -1,0 +1,7 @@
+using 'D:\github site etu\etu-ai\ai-server\models\Llama-3.2-1B-Instruct-Q4_K_M.gguf'
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = Intel(R) Graphics (Intel Corporation) | uma: 1 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 32 | shared memory: 32768 | int dot: 1 | matrix cores: none
+Error: GPU requested but not available
+
+=== absent ===
+C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\tests\test-backend-sampler.cpp:86: GGML_ASSERT(model) failed

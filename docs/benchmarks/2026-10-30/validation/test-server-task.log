@@ -1,0 +1,13 @@
+raw_completion
+raw_completion (42 assertion(s))                                                [PASS]
+chat_and_transcription
+chat_and_transcription (41 assertion(s))                                        [PASS]
+reasoning_and_prefill
+reasoning_and_prefill (5 assertion(s))                                          [PASS]
+begin_marker
+begin_marker (2 assertion(s))                                                   [PASS]
+
+tests      : 4
+assertions : 90
+failures   : 0
+exceptions : 0

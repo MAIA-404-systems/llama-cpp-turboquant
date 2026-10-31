@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-10-30T22:07:11Z",
+  "settings": {
+    "pairs": 8,
+    "stage": "confirmation",
+    "seed": 30102026,
+    "concurrency": [
+      1
+    ],
+    "tokens": 64,
+    "threads": 8,
+    "threads_batch": 8,
+    "slots": 4,
+    "context": 4096,
+    "batch": 512,
+    "ubatch": 512,
+    "gpu_layers": 0,
+    "warmups": 1,
+    "prompt_repeat": 1,
+    "prompt": null,
+    "max_sample_gap": 5.0,
+    "common_args": [
+      "--spec-type",
+      "draft-simple",
+      "--spec-draft-model",
+      "D:\\github site etu\\etu-ai\\ai-server\\models\\Llama-3.2-1B-Instruct-Q4_K_M.gguf",
+      "--spec-draft-n-max",
+      "3",
+      "--spec-draft-n-min",
+      "0",
+      "--spec-draft-p-min",
+      "0",
+      "--spec-draft-ngl",
+      "0",
+      "--spec-draft-threads",
+      "8",
+      "--spec-draft-threads-batch",
+      "8",
+      "--flash-attn",
+      "on"
+    ],
+    "baseline_args": [],
+    "candidate_args": []
+  },
+  "model": {
+    "path": "D:\\Github Site ETU\\ETU-AI\\ai-server\\models\\Llama-3.2-1B-Instruct-Q4_K_M.gguf",
+    "sha256": "6f85a640a97cf2bf5b8e764087b1e83da0fdb51d7c9fab7d0fece9385611df83"
+  },
+  "executables": {
+    "baseline": {
+      "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan\\llama-server.exe",
+      "sha256": "c5b3e0d5f2a77e430f7fdb5214e34210225ee85c2124a04dcc0e5d46d5f4fca7",
+      "version_output": "version: 10754 (e97764b89)\r\nbuilt with MSVC 19.43.34810.0 for x64\r\n",
+      "version_exit_code": 0,
+      "adjacent_dlls": {
+        "ggml-base.dll": "60ff86c3a717319b107c7376674ac937adc42168003fbd9ee954190ab245b414",
+        "ggml-cpu.dll": "5f6a459e187c792dca7a43914a24a958e1e1899f548cf672c85cbb89e9cfe70d",
+        "ggml-vulkan.dll": "268fc9b116133905e5551c517fd5b1cf732c07ff72c5d71f805eaa8ba5570c2a",
+        "ggml.dll": "d1208ba357923b716c97a4d686a8d3c4447fcc06bc02a2a562a93b535e199eca",
+        "llama-bench-impl.dll": "ce02e74701461915dbba3bd52cca869b88e673de22f7bd6f5fcf1e1ffc307e70",
+        "llama-common.dll": "640ee78bfe78cb0ff7ac7fbcfe0673eb7852f84007525c73a112946270f57d2e",
+        "llama-server-impl.dll": "4c76c3f4bf19600de5af20459c3e4e30e668a082ef5abc3793b05ec74d06af77",
+        "llama.dll": "0372354510958cf11618264d816d1056e993401690c63ed6a0ff02f4ec46ecf6",
+        "mtmd.dll": "2ca570c9c106f7af09a369decd2587b686ecec77f22b8beced9b14f77e5d0042"
+      }
+    },
+    "candidate": {
+      "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release\\llama-server.exe",
+      "sha256": "75fbf35572977cd0aaa94c806d5081ab1ce43d2c6ab943c0b087d6b896d1e473",
+      "version_output": "version: 10756 (480b3400d)\r\nbuilt with MSVC 19.43.34810.0 for x64\r\n",
+      "version_exit_code": 0,
+      "adjacent_dlls": {
+        "ggml-base.dll": "073c2b1c6f0cff0ed5c23ef95af93ae5757c348b5dab656f085a22b1cdc5d72e",
+        "ggml-cpu.dll": "5f6a459e187c792dca7a43914a24a958e1e1899f548cf672c85cbb89e9cfe70d",
+        "ggml-vulkan.dll": "268fc9b116133905e5551c517fd5b1cf732c07ff72c5d71f805eaa8ba5570c2a",
+        "ggml.dll": "d1208ba357923b716c97a4d686a8d3c4447fcc06bc02a2a562a93b535e199eca",
+        "llama-bench-impl.dll": "8170253d22d35eacba55207ade7bfc9de0ed1167c4423de8970e319a40038e57",
+        "llama-common.dll": "232d3471d57ce38a7a7a96e4da8e3d209fbf9ad1db131bd8b16ba3fe80abb2a4",
+        "llama-server-impl.dll": "74d1866b000b3d12252415472152452d7f9448c5aacc1f442eba8d8818c84bd5",
+        "llama.dll": "0d74ec906afc3b3330ffcb7f59b0ba5fe5ade8c3b5edfe68a159e988361dea74",
+        "mtmd.dll": "2ca570c9c106f7af09a369decd2587b686ecec77f22b8beced9b14f77e5d0042"
+      }
+    }
+  },
+  "inherited_environment": {
+    "variables": {},
+    "redacted_names": []
+  },
+  "cases": [
+    {
+      "id": "c1",
+      "concurrency": 1
+    }
+  ],
+  "pairs": [
+    {
+      "id": 0,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "case_order": [
+        "c1"
+      ]
+    },
+    {
+      "id": 1,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "case_order": [
+        "c1"
+      ]
+    },
+    {
+      "id": 2,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "case_order": [
+        "c1"
+      ]
+    },
+    {
+      "id": 3,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "case_order": [
+        "c1"
+      ]
+    },
+    {
+      "id": 4,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "case_order": [
+        "c1"
+      ]
+    },
+    {
+      "id": 5,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "case_order": [
+        "c1"
+      ]
+    },
+    {
+      "id": 6,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "case_order": [
+        "c1"
+      ]
+    },
+    {
+      "id": 7,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "case_order": [
+        "c1"
+      ]
+    }
+  ],
+  "prompts": [
+    {
+      "text": "Explain why the sky appears blue during the day and red near sunset. Use simple words and give an example.\n",
+      "token_ids": [
+        128000,
+        849,
+        21435,
+        3249,
+        279,
+        13180,
+        8111,
+        6437,
+        2391,
+        279,
+        1938,
+        323,
+        2579,
+        3221,
+        44084,
+        13,
+        5560,
+        4382,
+        4339,
+        323,
+        3041,
+        459,
+        3187,
+        627
+      ],
+      "tokens_sha256": "42ca81beb1b84c497cfff46f7c9448095d6b30246ee65b53178c0a6cd4d7ce4a"
+    }
+  ],
+  "plan_sha256": "ce57f2f5b975a031aefc4337581279fdf3c627ec7431bd14698f355247aea3da"
+}

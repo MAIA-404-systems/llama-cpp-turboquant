@@ -1,0 +1,12 @@
+penalties: n_vocab=32768 candidates=40 history=64: 0.152 us/iter checksum=-731.428589
+penalties: n_vocab=32768 candidates=40 history=512: 0.160 us/iter checksum=-731.428589
+penalties: n_vocab=32768 candidates=32768 history=64: 124.867 us/iter checksum=-731.428589
+penalties: n_vocab=32768 candidates=32768 history=512: 529.824 us/iter checksum=-731.428589
+penalties: n_vocab=131072 candidates=40 history=64: 0.086 us/iter checksum=-731.428589
+penalties: n_vocab=131072 candidates=40 history=512: 0.090 us/iter checksum=-731.428589
+penalties: n_vocab=131072 candidates=131072 history=64: 497.676 us/iter checksum=-731.428589
+penalties: n_vocab=131072 candidates=131072 history=512: 2291.523 us/iter checksum=-731.428589
+penalties: n_vocab=151936 candidates=40 history=64: 0.160 us/iter checksum=-731.428589
+penalties: n_vocab=151936 candidates=40 history=512: 0.254 us/iter checksum=-731.428589
+penalties: n_vocab=151936 candidates=151936 history=64: 723.074 us/iter checksum=-731.428589
+penalties: n_vocab=151936 candidates=151936 history=512: 2376.238 us/iter checksum=-731.428589

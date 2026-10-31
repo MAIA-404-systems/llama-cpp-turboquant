@@ -1,0 +1,98 @@
+CMake is re-running because C:/Users/max14/Documents/GitHub/llama-cpp-turboquant/build-speed-pool/common/CMakeFiles/generate.stamp is out-of-date.
+  the file 'C:/Users/max14/Documents/GitHub/llama-cpp-turboquant/.git/index'
+  is newer than 'C:/Users/max14/Documents/GitHub/llama-cpp-turboquant/build-speed-pool/common/CMakeFiles/generate.stamp.depend'
+  result='-1'
+-- Selecting Windows SDK version 10.0.22621.0 to target Windows 10.0.26200.
+CMAKE_BUILD_TYPE=
+-- Warning: ccache not found - consider installing it for faster compilation or disable this warning with GGML_CCACHE=OFF
+-- CMAKE_SYSTEM_PROCESSOR: AMD64
+-- CMAKE_GENERATOR_PLATFORM: x64
+-- GGML_SYSTEM_ARCH: x86
+-- Including CPU backend
+-- x86 detected
+-- Adding CPU backend variant ggml-cpu: /arch:AVX2 GGML_AVX2;GGML_FMA;GGML_F16C
+-- ggml version: 0.18.1
+-- ggml commit:  9968e9e93
+-- Configuring done (1.0s)
+-- Generating done (7.4s)
+-- Build files have been written to: C:/Users/max14/Documents/GitHub/llama-cpp-turboquant/build-speed-pool
+Version MSBuild 17.13.19+0d9f5a35a pour .NET Framework
+
+  cpp-httplib.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\vendor\cpp-httplib\Release\cpp-httplib.lib
+  ggml-turbo-quant.c
+  ggml-backend-meta.cpp
+  build-info.cpp
+  ggml-threading.cpp
+  ggml.c
+  gguf.cpp
+  ggml-quants.c
+  ggml-backend.cpp
+  ggml-alloc.c
+  ggml.cpp
+  ggml-opt.cpp
+  llama-common-base.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\common\Release\llama-common-base.lib
+  ggml-base.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\ggml\src\Release\ggml-base.lib
+  ggml-cpu.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\ggml\src\Release\ggml-cpu.lib
+  ggml.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\ggml\src\Release\ggml.lib
+  llama-sampler.cpp
+  llama-context.cpp
+  llama-memory-hybrid-iswa.cpp
+  llama.cpp
+  llama-memory-hybrid.cpp
+  llama-kv-cache.cpp
+C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\src\llama.cpp(74,5): warning C4297: 'llama_load_mode_from_str' : la fonction lève une exception alors qu'elle est présumée ne pas le faire [C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\src\llama.vcxproj]
+      C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\src\llama.cpp(74,5):
+      __declspec(nothrow), throw(), noexcept(true) ou noexcept a été spécifié sur la fonction
+  
+  llama.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\src\Release\llama.lib
+  speculative.cpp
+  llama-common.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\common\Release\llama-common.lib
+  test-sampling.cpp
+  test-sampling.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\bin\Release\test-sampling.exe
+Version MSBuild 17.13.19+0d9f5a35a pour .NET Framework
+
+  cpp-httplib.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\vendor\cpp-httplib\Release\cpp-httplib.lib
+  ggml-base.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\ggml\src\Release\ggml-base.lib
+  llama-common-base.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\common\Release\llama-common-base.lib
+  ggml-cpu.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\ggml\src\Release\ggml-cpu.lib
+  ggml.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\ggml\src\Release\ggml.lib
+  llama.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\src\Release\llama.lib
+  llama-common.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\common\Release\llama-common.lib
+  test-batch-alloc.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\bin\Release\test-batch-alloc.exe
+Version MSBuild 17.13.19+0d9f5a35a pour .NET Framework
+
+  cpp-httplib.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\vendor\cpp-httplib\Release\cpp-httplib.lib
+  ggml-base.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\ggml\src\Release\ggml-base.lib
+  llama-common-base.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\common\Release\llama-common-base.lib
+  ggml-cpu.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\ggml\src\Release\ggml-cpu.lib
+  ggml.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\ggml\src\Release\ggml.lib
+  llama.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\src\Release\llama.lib
+  llama-common.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\common\Release\llama-common.lib
+  mtmd.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\tools\mtmd\Release\mtmd.lib
+  server-context.cpp
+  server-context.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\tools\server\Release\server-context.lib
+  test-server-queue.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\bin\Release\test-server-queue.exe
+Version MSBuild 17.13.19+0d9f5a35a pour .NET Framework
+
+  cpp-httplib.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\vendor\cpp-httplib\Release\cpp-httplib.lib
+  ggml-base.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\ggml\src\Release\ggml-base.lib
+  llama-common-base.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\common\Release\llama-common-base.lib
+  ggml-cpu.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\ggml\src\Release\ggml-cpu.lib
+  ggml.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\ggml\src\Release\ggml.lib
+  llama.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\src\Release\llama.lib
+  mtmd.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\tools\mtmd\Release\mtmd.lib
+  llama-common.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\common\Release\llama-common.lib
+  server-context.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\tools\server\Release\server-context.lib
+  test-server-stream.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\bin\Release\test-server-stream.exe
+Version MSBuild 17.13.19+0d9f5a35a pour .NET Framework
+
+  cpp-httplib.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\vendor\cpp-httplib\Release\cpp-httplib.lib
+  llama-common-base.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\common\Release\llama-common-base.lib
+  ggml-base.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\ggml\src\Release\ggml-base.lib
+  ggml-cpu.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\ggml\src\Release\ggml-cpu.lib
+  ggml.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\ggml\src\Release\ggml.lib
+  llama.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\src\Release\llama.lib
+  mtmd.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\tools\mtmd\Release\mtmd.lib
+  llama-common.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\common\Release\llama-common.lib
+  server-context.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\tools\server\Release\server-context.lib
+  test-server-task.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-pool\bin\Release\test-server-task.exe

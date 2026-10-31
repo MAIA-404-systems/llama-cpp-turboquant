@@ -1,0 +1,16 @@
+0.00.099.599 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.100.878 I srv          init: The UI is disabled
+0.00.100.882 I srv          init: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.100.989 W srv  llama_server: -----------------
+0.00.100.992 W srv  llama_server: CORS is set to allow all origins ('*') and no API key is set
+0.00.100.993 W srv  llama_server: this can be a security risk (cross-origin attacks)
+0.00.100.993 W srv  llama_server: more info: https://github.com/ggml-org/llama.cpp/pull/25655
+0.00.100.993 W srv  llama_server: -----------------
+0.00.104.577 I srv    load_model: loading model 'D:\Github Site ETU\ETU-AI\ai-server\models\Llama-3.2-1B-Instruct-Q4_K_M.gguf'
+0.01.410.132 I srv    load_model: [spec] reserving 74.00 MiB on Vulkan0 for the speculative model and context
+0.01.410.141 I srv    load_model: [spec] estimated memory usage of draft model is 74.00 MiB
+0.02.703.611 I common_speculative_init_result: loading draft model 'D:\github site etu\etu-ai\ai-server\models\Llama-3.2-1B-Instruct-Q4_K_M.gguf'
+0.03.249.375 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 1024, kv_unified = 'false'
+0.03.454.093 I srv    load_model: prompt cache is enabled, size limit: 8192 MiB
+0.03.469.465 I srv  llama_server: model loaded
+0.03.469.481 I srv  llama_server: listening on http://127.0.0.1:60662

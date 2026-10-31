@@ -1,0 +1,3671 @@
+{
+  "schema": 1,
+  "started_utc": "2026-10-30T22:03:55.382166+00:00",
+  "completed": true,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "logical_cpus": 14,
+  "plan": {
+    "pairs": 12,
+    "orders": [
+      "AB",
+      "BA",
+      "AB",
+      "BA",
+      "AB",
+      "BA",
+      "AB",
+      "BA",
+      "AB",
+      "BA",
+      "AB",
+      "BA"
+    ],
+    "cases": [
+      [
+        32768,
+        40,
+        64
+      ],
+      [
+        32768,
+        40,
+        512
+      ],
+      [
+        32768,
+        32768,
+        64
+      ],
+      [
+        32768,
+        32768,
+        512
+      ],
+      [
+        131072,
+        40,
+        64
+      ],
+      [
+        131072,
+        40,
+        512
+      ],
+      [
+        131072,
+        131072,
+        64
+      ],
+      [
+        131072,
+        131072,
+        512
+      ],
+      [
+        151936,
+        40,
+        64
+      ],
+      [
+        151936,
+        40,
+        512
+      ],
+      [
+        151936,
+        151936,
+        64
+      ],
+      [
+        151936,
+        151936,
+        512
+      ]
+    ],
+    "warmup_orders": [
+      "AB"
+    ],
+    "iterations_per_case": 256,
+    "internal_warmups_per_case": 8,
+    "bootstrap_samples": 50000,
+    "bootstrap_seed": 20261030,
+    "ratio": "baseline microseconds / candidate microseconds",
+    "outlier_removal": false,
+    "confidence": "paired log-ratio bootstrap; Bonferroni across 12 cases",
+    "checksum_scope": "Printed sum of first candidate logit over 256 iterations; not a full output hash"
+  },
+  "harness": {
+    "source": {
+      "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-harness.cpp",
+      "bytes": 1919,
+      "sha256": "2bc9da5831235ca471f1ba25846a0dc487200ca756e764b9b42ce0c26b13ba6d"
+    },
+    "function_sha256": "36eb93e9c26fdc5246b3df5686371e163a9c4f6166184c3b1b5411e093eeeb8c",
+    "candidate_exe": {
+      "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release\\penalties-harness.exe",
+      "bytes": 16384,
+      "sha256": "bf6d3c8932ae9b46f5d40550b3c110a047eeffee5c2f563147e2e5a6f4cc8880"
+    },
+    "baseline_exe": {
+      "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan\\penalties-harness-current.exe",
+      "bytes": 16384,
+      "sha256": "bf6d3c8932ae9b46f5d40550b3c110a047eeffee5c2f563147e2e5a6f4cc8880"
+    }
+  },
+  "baseline_before": {
+    "manifest": {
+      "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-manifest.json",
+      "bytes": 1854,
+      "sha256": "ae8d37d3fad747652a0bb40282eba1efbbe125b7c6fdc3cb7beabe09c20bef01"
+    },
+    "metadata": {
+      "CapturedUtc": "2026-10-29T20:57:59.8044520Z",
+      "Source": "9968e9e93",
+      "EmbeddedVersion": "e97764b89",
+      "Files": [
+        {
+          "Name": "ggml-base.dll",
+          "Bytes": 711168,
+          "SHA256": "60ff86c3a717319b107c7376674ac937adc42168003fbd9ee954190ab245b414"
+        },
+        {
+          "Name": "ggml-cpu.dll",
+          "Bytes": 907264,
+          "SHA256": "5f6a459e187c792dca7a43914a24a958e1e1899f548cf672c85cbb89e9cfe70d"
+        },
+        {
+          "Name": "ggml-vulkan.dll",
+          "Bytes": 55205376,
+          "SHA256": "268fc9b116133905e5551c517fd5b1cf732c07ff72c5d71f805eaa8ba5570c2a"
+        },
+        {
+          "Name": "ggml.dll",
+          "Bytes": 68608,
+          "SHA256": "d1208ba357923b716c97a4d686a8d3c4447fcc06bc02a2a562a93b535e199eca"
+        },
+        {
+          "Name": "llama-bench-impl.dll",
+          "Bytes": 382464,
+          "SHA256": "ce02e74701461915dbba3bd52cca869b88e673de22f7bd6f5fcf1e1ffc307e70"
+        },
+        {
+          "Name": "llama-bench.exe",
+          "Bytes": 10752,
+          "SHA256": "e3fa2f4510e07ba3d4365e570181d2ff134949d807ef7dc87518f20ab1971b80"
+        },
+        {
+          "Name": "llama-common.dll",
+          "Bytes": 3790848,
+          "SHA256": "640ee78bfe78cb0ff7ac7fbcfe0673eb7852f84007525c73a112946270f57d2e"
+        },
+        {
+          "Name": "llama-server-impl.dll",
+          "Bytes": 12362240,
+          "SHA256": "4c76c3f4bf19600de5af20459c3e4e30e668a082ef5abc3793b05ec74d06af77"
+        },
+        {
+          "Name": "llama-server.exe",
+          "Bytes": 10752,
+          "SHA256": "c5b3e0d5f2a77e430f7fdb5214e34210225ee85c2124a04dcc0e5d46d5f4fca7"
+        },
+        {
+          "Name": "llama.dll",
+          "Bytes": 2740224,
+          "SHA256": "0372354510958cf11618264d816d1056e993401690c63ed6a0ff02f4ec46ecf6"
+        },
+        {
+          "Name": "mtmd.dll",
+          "Bytes": 1191424,
+          "SHA256": "2ca570c9c106f7af09a369decd2587b686ecec77f22b8beced9b14f77e5d0042"
+        }
+      ]
+    },
+    "files": [
+      {
+        "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan\\ggml-base.dll",
+        "bytes": 711168,
+        "sha256": "60ff86c3a717319b107c7376674ac937adc42168003fbd9ee954190ab245b414"
+      },
+      {
+        "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan\\ggml-cpu.dll",
+        "bytes": 907264,
+        "sha256": "5f6a459e187c792dca7a43914a24a958e1e1899f548cf672c85cbb89e9cfe70d"
+      },
+      {
+        "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan\\ggml-vulkan.dll",
+        "bytes": 55205376,
+        "sha256": "268fc9b116133905e5551c517fd5b1cf732c07ff72c5d71f805eaa8ba5570c2a"
+      },
+      {
+        "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan\\ggml.dll",
+        "bytes": 68608,
+        "sha256": "d1208ba357923b716c97a4d686a8d3c4447fcc06bc02a2a562a93b535e199eca"
+      },
+      {
+        "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan\\llama-bench-impl.dll",
+        "bytes": 382464,
+        "sha256": "ce02e74701461915dbba3bd52cca869b88e673de22f7bd6f5fcf1e1ffc307e70"
+      },
+      {
+        "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan\\llama-bench.exe",
+        "bytes": 10752,
+        "sha256": "e3fa2f4510e07ba3d4365e570181d2ff134949d807ef7dc87518f20ab1971b80"
+      },
+      {
+        "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan\\llama-common.dll",
+        "bytes": 3790848,
+        "sha256": "640ee78bfe78cb0ff7ac7fbcfe0673eb7852f84007525c73a112946270f57d2e"
+      },
+      {
+        "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan\\llama-server-impl.dll",
+        "bytes": 12362240,
+        "sha256": "4c76c3f4bf19600de5af20459c3e4e30e668a082ef5abc3793b05ec74d06af77"
+      },
+      {
+        "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan\\llama-server.exe",
+        "bytes": 10752,
+        "sha256": "c5b3e0d5f2a77e430f7fdb5214e34210225ee85c2124a04dcc0e5d46d5f4fca7"
+      },
+      {
+        "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan\\llama.dll",
+        "bytes": 2740224,
+        "sha256": "0372354510958cf11618264d816d1056e993401690c63ed6a0ff02f4ec46ecf6"
+      },
+      {
+        "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan\\mtmd.dll",
+        "bytes": 1191424,
+        "sha256": "2ca570c9c106f7af09a369decd2587b686ecec77f22b8beced9b14f77e5d0042"
+      }
+    ]
+  },
+  "candidate_before": [
+    {
+      "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release\\penalties-harness.exe",
+      "bytes": 16384,
+      "sha256": "bf6d3c8932ae9b46f5d40550b3c110a047eeffee5c2f563147e2e5a6f4cc8880"
+    },
+    {
+      "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release\\ggml-base.dll",
+      "bytes": 711168,
+      "sha256": "073c2b1c6f0cff0ed5c23ef95af93ae5757c348b5dab656f085a22b1cdc5d72e"
+    },
+    {
+      "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release\\ggml-cpu.dll",
+      "bytes": 907264,
+      "sha256": "5f6a459e187c792dca7a43914a24a958e1e1899f548cf672c85cbb89e9cfe70d"
+    },
+    {
+      "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release\\ggml-vulkan.dll",
+      "bytes": 55205376,
+      "sha256": "268fc9b116133905e5551c517fd5b1cf732c07ff72c5d71f805eaa8ba5570c2a"
+    },
+    {
+      "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release\\ggml.dll",
+      "bytes": 68608,
+      "sha256": "d1208ba357923b716c97a4d686a8d3c4447fcc06bc02a2a562a93b535e199eca"
+    },
+    {
+      "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release\\llama-bench-impl.dll",
+      "bytes": 382464,
+      "sha256": "8170253d22d35eacba55207ade7bfc9de0ed1167c4423de8970e319a40038e57"
+    },
+    {
+      "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release\\llama-common.dll",
+      "bytes": 3791872,
+      "sha256": "232d3471d57ce38a7a7a96e4da8e3d209fbf9ad1db131bd8b16ba3fe80abb2a4"
+    },
+    {
+      "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release\\llama-server-impl.dll",
+      "bytes": 12362240,
+      "sha256": "74d1866b000b3d12252415472152452d7f9448c5aacc1f442eba8d8818c84bd5"
+    },
+    {
+      "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release\\llama.dll",
+      "bytes": 2740736,
+      "sha256": "0d74ec906afc3b3330ffcb7f59b0ba5fe5ade8c3b5edfe68a159e988361dea74"
+    },
+    {
+      "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release\\mtmd.dll",
+      "bytes": 1191424,
+      "sha256": "2ca570c9c106f7af09a369decd2587b686ecec77f22b8beced9b14f77e5d0042"
+    }
+  ],
+  "warmups": [
+    {
+      "side": "A",
+      "command": [
+        "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan\\penalties-harness-current.exe",
+        "--bench-penalties"
+      ],
+      "cwd": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan",
+      "started_utc": "2026-10-30T22:03:55.606514+00:00",
+      "stdout": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\warmup-A.stdout.log",
+      "stderr": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\warmup-A.stderr.log",
+      "returncode": 0,
+      "cases": [
+        {
+          "n_vocab": 32768,
+          "candidates": 40,
+          "history": 64,
+          "us_per_iter": 0.152,
+          "checksum": "-731.428589"
+        },
+        {
+          "n_vocab": 32768,
+          "candidates": 40,
+          "history": 512,
+          "us_per_iter": 0.16,
+          "checksum": "-731.428589"
+        },
+        {
+          "n_vocab": 32768,
+          "candidates": 32768,
+          "history": 64,
+          "us_per_iter": 124.867,
+          "checksum": "-731.428589"
+        },
+        {
+          "n_vocab": 32768,
+          "candidates": 32768,
+          "history": 512,
+          "us_per_iter": 529.824,
+          "checksum": "-731.428589"
+        },
+        {
+          "n_vocab": 131072,
+          "candidates": 40,
+          "history": 64,
+          "us_per_iter": 0.086,
+          "checksum": "-731.428589"
+        },
+        {
+          "n_vocab": 131072,
+          "candidates": 40,
+          "history": 512,
+          "us_per_iter": 0.09,
+          "checksum": "-731.428589"
+        },
+        {
+          "n_vocab": 131072,
+          "candidates": 131072,
+          "history": 64,
+          "us_per_iter": 497.676,
+          "checksum": "-731.428589"
+        },
+        {
+          "n_vocab": 131072,
+          "candidates": 131072,
+          "history": 512,
+          "us_per_iter": 2291.523,
+          "checksum": "-731.428589"
+        },
+        {
+          "n_vocab": 151936,
+          "candidates": 40,
+          "history": 64,
+          "us_per_iter": 0.16,
+          "checksum": "-731.428589"
+        },
+        {
+          "n_vocab": 151936,
+          "candidates": 40,
+          "history": 512,
+          "us_per_iter": 0.254,
+          "checksum": "-731.428589"
+        },
+        {
+          "n_vocab": 151936,
+          "candidates": 151936,
+          "history": 64,
+          "us_per_iter": 723.074,
+          "checksum": "-731.428589"
+        },
+        {
+          "n_vocab": 151936,
+          "candidates": 151936,
+          "history": 512,
+          "us_per_iter": 2376.238,
+          "checksum": "-731.428589"
+        }
+      ],
+      "wall_seconds": 1.8107075000007171,
+      "finished_utc": "2026-10-30T22:03:57.417067+00:00"
+    },
+    {
+      "side": "B",
+      "command": [
+        "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release\\penalties-harness.exe",
+        "--bench-penalties"
+      ],
+      "cwd": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release",
+      "started_utc": "2026-10-30T22:03:57.417750+00:00",
+      "stdout": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\warmup-B.stdout.log",
+      "stderr": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\warmup-B.stderr.log",
+      "returncode": 0,
+      "cases": [
+        {
+          "n_vocab": 32768,
+          "candidates": 40,
+          "history": 64,
+          "us_per_iter": 0.086,
+          "checksum": "-731.428589"
+        },
+        {
+          "n_vocab": 32768,
+          "candidates": 40,
+          "history": 512,
+          "us_per_iter": 0.082,
+          "checksum": "-731.428589"
+        },
+        {
+          "n_vocab": 32768,
+          "candidates": 32768,
+          "history": 64,
+          "us_per_iter": 45.934,
+          "checksum": "-731.428589"
+        },
+        {
+          "n_vocab": 32768,
+          "candidates": 32768,
+          "history": 512,
+          "us_per_iter": 58.719,
+          "checksum": "-731.428589"
+        },
+        {
+          "n_vocab": 131072,
+          "candidates": 40,
+          "history": 64,
+          "us_per_iter": 0.16,
+          "checksum": "-731.428589"
+        },
+        {
+          "n_vocab": 131072,
+          "candidates": 40,
+          "history": 512,
+          "us_per_iter": 0.156,
+          "checksum": "-731.428589"
+        },
+        {
+          "n_vocab": 131072,
+          "candidates": 131072,
+          "history": 64,
+          "us_per_iter": 238.426,
+          "checksum": "-731.428589"
+        },
+        {
+          "n_vocab": 131072,
+          "candidates": 131072,
+          "history": 512,
+          "us_per_iter": 237.535,
+          "checksum": "-731.428589"
+        },
+        {
+          "n_vocab": 151936,
+          "candidates": 40,
+          "history": 64,
+          "us_per_iter": 0.086,
+          "checksum": "-731.428589"
+        },
+        {
+          "n_vocab": 151936,
+          "candidates": 40,
+          "history": 512,
+          "us_per_iter": 0.086,
+          "checksum": "-731.428589"
+        },
+        {
+          "n_vocab": 151936,
+          "candidates": 151936,
+          "history": 64,
+          "us_per_iter": 326.191,
+          "checksum": "-731.428589"
+        },
+        {
+          "n_vocab": 151936,
+          "candidates": 151936,
+          "history": 512,
+          "us_per_iter": 321.184,
+          "checksum": "-731.428589"
+        }
+      ],
+      "wall_seconds": 0.400834499989287,
+      "finished_utc": "2026-10-30T22:03:57.819222+00:00"
+    }
+  ],
+  "pairs": [
+    {
+      "index": 1,
+      "order": "AB",
+      "runs": {
+        "A": {
+          "side": "A",
+          "command": [
+            "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan\\penalties-harness-current.exe",
+            "--bench-penalties"
+          ],
+          "cwd": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan",
+          "started_utc": "2026-10-30T22:03:57.819808+00:00",
+          "stdout": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-01-A.stdout.log",
+          "stderr": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-01-A.stderr.log",
+          "returncode": 0,
+          "cases": [
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.074,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.078,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 64,
+              "us_per_iter": 76.793,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 512,
+              "us_per_iter": 430.379,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.074,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.078,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 64,
+              "us_per_iter": 463.578,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 512,
+              "us_per_iter": 2079.41,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.082,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.086,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 64,
+              "us_per_iter": 547.328,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 512,
+              "us_per_iter": 2192.797,
+              "checksum": "-731.428589"
+            }
+          ],
+          "wall_seconds": 1.5632382999901893,
+          "finished_utc": "2026-10-30T22:03:59.383040+00:00"
+        },
+        "B": {
+          "side": "B",
+          "command": [
+            "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release\\penalties-harness.exe",
+            "--bench-penalties"
+          ],
+          "cwd": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release",
+          "started_utc": "2026-10-30T22:03:59.385040+00:00",
+          "stdout": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-01-B.stdout.log",
+          "stderr": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-01-B.stderr.log",
+          "returncode": 0,
+          "cases": [
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.078,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.078,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 64,
+              "us_per_iter": 43.645,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 512,
+              "us_per_iter": 60.781,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.086,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.086,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 64,
+              "us_per_iter": 239.102,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 512,
+              "us_per_iter": 224.906,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.082,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.078,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 64,
+              "us_per_iter": 326.914,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 512,
+              "us_per_iter": 305.895,
+              "checksum": "-731.428589"
+            }
+          ],
+          "wall_seconds": 0.3543548000016017,
+          "finished_utc": "2026-10-30T22:03:59.738966+00:00"
+        }
+      }
+    },
+    {
+      "index": 2,
+      "order": "BA",
+      "runs": {
+        "B": {
+          "side": "B",
+          "command": [
+            "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release\\penalties-harness.exe",
+            "--bench-penalties"
+          ],
+          "cwd": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release",
+          "started_utc": "2026-10-30T22:03:59.740966+00:00",
+          "stdout": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-02-B.stdout.log",
+          "stderr": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-02-B.stderr.log",
+          "returncode": 0,
+          "cases": [
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.082,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.082,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 64,
+              "us_per_iter": 52.918,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 512,
+              "us_per_iter": 55.438,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.082,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.086,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 64,
+              "us_per_iter": 234.48,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 512,
+              "us_per_iter": 233.375,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.078,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.078,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 64,
+              "us_per_iter": 296.902,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 512,
+              "us_per_iter": 298.891,
+              "checksum": "-731.428589"
+            }
+          ],
+          "wall_seconds": 0.34760979999555275,
+          "finished_utc": "2026-10-30T22:04:00.087197+00:00"
+        },
+        "A": {
+          "side": "A",
+          "command": [
+            "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan\\penalties-harness-current.exe",
+            "--bench-penalties"
+          ],
+          "cwd": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan",
+          "started_utc": "2026-10-30T22:04:00.087197+00:00",
+          "stdout": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-02-A.stdout.log",
+          "stderr": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-02-A.stderr.log",
+          "returncode": 0,
+          "cases": [
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.078,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.078,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 64,
+              "us_per_iter": 77.773,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 512,
+              "us_per_iter": 403.652,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.074,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.074,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 64,
+              "us_per_iter": 353.832,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 512,
+              "us_per_iter": 1783.875,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.09,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.098,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 64,
+              "us_per_iter": 477.008,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 512,
+              "us_per_iter": 2104.742,
+              "checksum": "-731.428589"
+            }
+          ],
+          "wall_seconds": 1.4160479000129271,
+          "finished_utc": "2026-10-30T22:04:01.507205+00:00"
+        }
+      }
+    },
+    {
+      "index": 3,
+      "order": "AB",
+      "runs": {
+        "A": {
+          "side": "A",
+          "command": [
+            "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan\\penalties-harness-current.exe",
+            "--bench-penalties"
+          ],
+          "cwd": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan",
+          "started_utc": "2026-10-30T22:04:01.508207+00:00",
+          "stdout": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-03-A.stdout.log",
+          "stderr": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-03-A.stderr.log",
+          "returncode": 0,
+          "cases": [
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.074,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.078,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 64,
+              "us_per_iter": 71.379,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 512,
+              "us_per_iter": 384.879,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.129,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.109,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 64,
+              "us_per_iter": 329.809,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 512,
+              "us_per_iter": 1803.723,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.074,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.07,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 64,
+              "us_per_iter": 566.047,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 512,
+              "us_per_iter": 2122.613,
+              "checksum": "-731.428589"
+            }
+          ],
+          "wall_seconds": 1.4350333000038518,
+          "finished_utc": "2026-10-30T22:04:02.942935+00:00"
+        },
+        "B": {
+          "side": "B",
+          "command": [
+            "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release\\penalties-harness.exe",
+            "--bench-penalties"
+          ],
+          "cwd": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release",
+          "started_utc": "2026-10-30T22:04:02.945276+00:00",
+          "stdout": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-03-B.stdout.log",
+          "stderr": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-03-B.stderr.log",
+          "returncode": 0,
+          "cases": [
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.082,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.086,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 64,
+              "us_per_iter": 49.824,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 512,
+              "us_per_iter": 60.902,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.09,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.105,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 64,
+              "us_per_iter": 221.168,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 512,
+              "us_per_iter": 247.59,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.121,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.125,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 64,
+              "us_per_iter": 313.664,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 512,
+              "us_per_iter": 320.539,
+              "checksum": "-731.428589"
+            }
+          ],
+          "wall_seconds": 0.3586053000035463,
+          "finished_utc": "2026-10-30T22:04:03.303205+00:00"
+        }
+      }
+    },
+    {
+      "index": 4,
+      "order": "BA",
+      "runs": {
+        "B": {
+          "side": "B",
+          "command": [
+            "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release\\penalties-harness.exe",
+            "--bench-penalties"
+          ],
+          "cwd": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release",
+          "started_utc": "2026-10-30T22:04:03.305465+00:00",
+          "stdout": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-04-B.stdout.log",
+          "stderr": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-04-B.stderr.log",
+          "returncode": 0,
+          "cases": [
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.082,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.086,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 64,
+              "us_per_iter": 51.715,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 512,
+              "us_per_iter": 67.48,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.156,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.16,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 64,
+              "us_per_iter": 232.637,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 512,
+              "us_per_iter": 232.957,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.238,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.234,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 64,
+              "us_per_iter": 321.711,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 512,
+              "us_per_iter": 292.957,
+              "checksum": "-731.428589"
+            }
+          ],
+          "wall_seconds": 0.3556100999994669,
+          "finished_utc": "2026-10-30T22:04:03.654072+00:00"
+        },
+        "A": {
+          "side": "A",
+          "command": [
+            "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan\\penalties-harness-current.exe",
+            "--bench-penalties"
+          ],
+          "cwd": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan",
+          "started_utc": "2026-10-30T22:04:03.654072+00:00",
+          "stdout": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-04-A.stdout.log",
+          "stderr": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-04-A.stderr.log",
+          "returncode": 0,
+          "cases": [
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.074,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.078,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 64,
+              "us_per_iter": 85.602,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 512,
+              "us_per_iter": 394.617,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.078,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.082,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 64,
+              "us_per_iter": 345.492,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 512,
+              "us_per_iter": 1960.66,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.113,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.109,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 64,
+              "us_per_iter": 520.527,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 512,
+              "us_per_iter": 2132.254,
+              "checksum": "-731.428589"
+            }
+          ],
+          "wall_seconds": 1.4717413000034867,
+          "finished_utc": "2026-10-30T22:04:05.135361+00:00"
+        }
+      }
+    },
+    {
+      "index": 5,
+      "order": "AB",
+      "runs": {
+        "A": {
+          "side": "A",
+          "command": [
+            "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan\\penalties-harness-current.exe",
+            "--bench-penalties"
+          ],
+          "cwd": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan",
+          "started_utc": "2026-10-30T22:04:05.137730+00:00",
+          "stdout": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-05-A.stdout.log",
+          "stderr": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-05-A.stderr.log",
+          "returncode": 0,
+          "cases": [
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.074,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.074,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 64,
+              "us_per_iter": 74.164,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 512,
+              "us_per_iter": 423.312,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.074,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.078,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 64,
+              "us_per_iter": 341.062,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 512,
+              "us_per_iter": 1887.469,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.078,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.082,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 64,
+              "us_per_iter": 534.75,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 512,
+              "us_per_iter": 2099.621,
+              "checksum": "-731.428589"
+            }
+          ],
+          "wall_seconds": 1.45361050000065,
+          "finished_utc": "2026-10-30T22:04:06.587479+00:00"
+        },
+        "B": {
+          "side": "B",
+          "command": [
+            "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release\\penalties-harness.exe",
+            "--bench-penalties"
+          ],
+          "cwd": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release",
+          "started_utc": "2026-10-30T22:04:06.587479+00:00",
+          "stdout": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-05-B.stdout.log",
+          "stderr": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-05-B.stderr.log",
+          "returncode": 0,
+          "cases": [
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.082,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.086,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 64,
+              "us_per_iter": 50.215,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 512,
+              "us_per_iter": 58.191,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.094,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.086,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 64,
+              "us_per_iter": 221.727,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 512,
+              "us_per_iter": 248.0,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.086,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.086,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 64,
+              "us_per_iter": 319.828,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 512,
+              "us_per_iter": 307.66,
+              "checksum": "-731.428589"
+            }
+          ],
+          "wall_seconds": 0.3544358000071952,
+          "finished_utc": "2026-10-30T22:04:06.949026+00:00"
+        }
+      }
+    },
+    {
+      "index": 6,
+      "order": "BA",
+      "runs": {
+        "B": {
+          "side": "B",
+          "command": [
+            "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release\\penalties-harness.exe",
+            "--bench-penalties"
+          ],
+          "cwd": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release",
+          "started_utc": "2026-10-30T22:04:06.951023+00:00",
+          "stdout": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-06-B.stdout.log",
+          "stderr": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-06-B.stderr.log",
+          "returncode": 0,
+          "cases": [
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.168,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.16,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 64,
+              "us_per_iter": 44.285,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 512,
+              "us_per_iter": 53.996,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.098,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.102,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 64,
+              "us_per_iter": 225.602,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 512,
+              "us_per_iter": 253.449,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.129,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.129,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 64,
+              "us_per_iter": 328.301,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 512,
+              "us_per_iter": 320.371,
+              "checksum": "-731.428589"
+            }
+          ],
+          "wall_seconds": 0.36419560000649653,
+          "finished_utc": "2026-10-30T22:04:07.315253+00:00"
+        },
+        "A": {
+          "side": "A",
+          "command": [
+            "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan\\penalties-harness-current.exe",
+            "--bench-penalties"
+          ],
+          "cwd": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan",
+          "started_utc": "2026-10-30T22:04:07.318256+00:00",
+          "stdout": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-06-A.stdout.log",
+          "stderr": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-06-A.stderr.log",
+          "returncode": 0,
+          "cases": [
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.078,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.078,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 64,
+              "us_per_iter": 76.621,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 512,
+              "us_per_iter": 417.254,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.07,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.078,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 64,
+              "us_per_iter": 315.594,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 512,
+              "us_per_iter": 1845.516,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.074,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.078,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 64,
+              "us_per_iter": 524.723,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 512,
+              "us_per_iter": 2117.969,
+              "checksum": "-731.428589"
+            }
+          ],
+          "wall_seconds": 1.4378760999970837,
+          "finished_utc": "2026-10-30T22:04:08.753689+00:00"
+        }
+      }
+    },
+    {
+      "index": 7,
+      "order": "AB",
+      "runs": {
+        "A": {
+          "side": "A",
+          "command": [
+            "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan\\penalties-harness-current.exe",
+            "--bench-penalties"
+          ],
+          "cwd": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan",
+          "started_utc": "2026-10-30T22:04:08.753689+00:00",
+          "stdout": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-07-A.stdout.log",
+          "stderr": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-07-A.stderr.log",
+          "returncode": 0,
+          "cases": [
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.074,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.094,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 64,
+              "us_per_iter": 74.453,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 512,
+              "us_per_iter": 366.875,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.078,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.082,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 64,
+              "us_per_iter": 316.957,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 512,
+              "us_per_iter": 1794.492,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.078,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.078,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 64,
+              "us_per_iter": 489.926,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 512,
+              "us_per_iter": 2073.828,
+              "checksum": "-731.428589"
+            }
+          ],
+          "wall_seconds": 1.3890480999980355,
+          "finished_utc": "2026-10-30T22:04:10.146854+00:00"
+        },
+        "B": {
+          "side": "B",
+          "command": [
+            "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release\\penalties-harness.exe",
+            "--bench-penalties"
+          ],
+          "cwd": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release",
+          "started_utc": "2026-10-30T22:04:10.149851+00:00",
+          "stdout": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-07-B.stdout.log",
+          "stderr": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-07-B.stderr.log",
+          "returncode": 0,
+          "cases": [
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.16,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.16,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 64,
+              "us_per_iter": 43.754,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 512,
+              "us_per_iter": 66.438,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.082,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.082,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 64,
+              "us_per_iter": 220.914,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 512,
+              "us_per_iter": 234.973,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.082,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.086,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 64,
+              "us_per_iter": 305.617,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 512,
+              "us_per_iter": 293.773,
+              "checksum": "-731.428589"
+            }
+          ],
+          "wall_seconds": 0.3457447999971919,
+          "finished_utc": "2026-10-30T22:04:10.487604+00:00"
+        }
+      }
+    },
+    {
+      "index": 8,
+      "order": "BA",
+      "runs": {
+        "B": {
+          "side": "B",
+          "command": [
+            "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release\\penalties-harness.exe",
+            "--bench-penalties"
+          ],
+          "cwd": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release",
+          "started_utc": "2026-10-30T22:04:10.487604+00:00",
+          "stdout": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-08-B.stdout.log",
+          "stderr": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-08-B.stderr.log",
+          "returncode": 0,
+          "cases": [
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.082,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.082,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 64,
+              "us_per_iter": 43.395,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 512,
+              "us_per_iter": 58.672,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.078,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.086,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 64,
+              "us_per_iter": 215.828,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 512,
+              "us_per_iter": 223.148,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.09,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.09,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 64,
+              "us_per_iter": 321.211,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 512,
+              "us_per_iter": 312.164,
+              "checksum": "-731.428589"
+            }
+          ],
+          "wall_seconds": 0.34624809998786077,
+          "finished_utc": "2026-10-30T22:04:10.844776+00:00"
+        },
+        "A": {
+          "side": "A",
+          "command": [
+            "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan\\penalties-harness-current.exe",
+            "--bench-penalties"
+          ],
+          "cwd": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan",
+          "started_utc": "2026-10-30T22:04:10.846776+00:00",
+          "stdout": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-08-A.stdout.log",
+          "stderr": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-08-A.stderr.log",
+          "returncode": 0,
+          "cases": [
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.074,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.078,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 64,
+              "us_per_iter": 70.809,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 512,
+              "us_per_iter": 376.172,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.074,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.074,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 64,
+              "us_per_iter": 322.902,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 512,
+              "us_per_iter": 1823.199,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.078,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.082,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 64,
+              "us_per_iter": 509.859,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 512,
+              "us_per_iter": 2180.477,
+              "checksum": "-731.428589"
+            }
+          ],
+          "wall_seconds": 1.4298886000033235,
+          "finished_utc": "2026-10-30T22:04:12.270731+00:00"
+        }
+      }
+    },
+    {
+      "index": 9,
+      "order": "AB",
+      "runs": {
+        "A": {
+          "side": "A",
+          "command": [
+            "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan\\penalties-harness-current.exe",
+            "--bench-penalties"
+          ],
+          "cwd": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan",
+          "started_utc": "2026-10-30T22:04:12.270731+00:00",
+          "stdout": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-09-A.stdout.log",
+          "stderr": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-09-A.stderr.log",
+          "returncode": 0,
+          "cases": [
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.078,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.078,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 64,
+              "us_per_iter": 76.258,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 512,
+              "us_per_iter": 397.723,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.074,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.078,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 64,
+              "us_per_iter": 327.453,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 512,
+              "us_per_iter": 1824.742,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.082,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.082,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 64,
+              "us_per_iter": 511.719,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 512,
+              "us_per_iter": 2143.598,
+              "checksum": "-731.428589"
+            }
+          ],
+          "wall_seconds": 1.4320666999992682,
+          "finished_utc": "2026-10-30T22:04:13.712339+00:00"
+        },
+        "B": {
+          "side": "B",
+          "command": [
+            "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release\\penalties-harness.exe",
+            "--bench-penalties"
+          ],
+          "cwd": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release",
+          "started_utc": "2026-10-30T22:04:13.714334+00:00",
+          "stdout": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-09-B.stdout.log",
+          "stderr": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-09-B.stderr.log",
+          "returncode": 0,
+          "cases": [
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.086,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.094,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 64,
+              "us_per_iter": 48.992,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 512,
+              "us_per_iter": 59.5,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.09,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.098,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 64,
+              "us_per_iter": 236.75,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 512,
+              "us_per_iter": 296.297,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.086,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.086,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 64,
+              "us_per_iter": 348.891,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 512,
+              "us_per_iter": 347.023,
+              "checksum": "-731.428589"
+            }
+          ],
+          "wall_seconds": 0.39035149999835994,
+          "finished_utc": "2026-10-30T22:04:14.105328+00:00"
+        }
+      }
+    },
+    {
+      "index": 10,
+      "order": "BA",
+      "runs": {
+        "B": {
+          "side": "B",
+          "command": [
+            "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release\\penalties-harness.exe",
+            "--bench-penalties"
+          ],
+          "cwd": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release",
+          "started_utc": "2026-10-30T22:04:14.107326+00:00",
+          "stdout": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-10-B.stdout.log",
+          "stderr": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-10-B.stderr.log",
+          "returncode": 0,
+          "cases": [
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.176,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.18,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 64,
+              "us_per_iter": 80.891,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 512,
+              "us_per_iter": 68.863,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.176,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.172,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 64,
+              "us_per_iter": 296.023,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 512,
+              "us_per_iter": 274.441,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.184,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.184,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 64,
+              "us_per_iter": 466.207,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 512,
+              "us_per_iter": 396.469,
+              "checksum": "-731.428589"
+            }
+          ],
+          "wall_seconds": 0.4614658999926178,
+          "finished_utc": "2026-10-30T22:04:14.568644+00:00"
+        },
+        "A": {
+          "side": "A",
+          "command": [
+            "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan\\penalties-harness-current.exe",
+            "--bench-penalties"
+          ],
+          "cwd": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan",
+          "started_utc": "2026-10-30T22:04:14.574036+00:00",
+          "stdout": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-10-A.stdout.log",
+          "stderr": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-10-A.stderr.log",
+          "returncode": 0,
+          "cases": [
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.078,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.082,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 64,
+              "us_per_iter": 79.0,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 512,
+              "us_per_iter": 442.906,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.082,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.082,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 64,
+              "us_per_iter": 448.57,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 512,
+              "us_per_iter": 2033.25,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.078,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.082,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 64,
+              "us_per_iter": 540.125,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 512,
+              "us_per_iter": 2186.625,
+              "checksum": "-731.428589"
+            }
+          ],
+          "wall_seconds": 1.5566233999998076,
+          "finished_utc": "2026-10-30T22:04:16.126519+00:00"
+        }
+      }
+    },
+    {
+      "index": 11,
+      "order": "AB",
+      "runs": {
+        "A": {
+          "side": "A",
+          "command": [
+            "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan\\penalties-harness-current.exe",
+            "--bench-penalties"
+          ],
+          "cwd": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan",
+          "started_utc": "2026-10-30T22:04:16.131452+00:00",
+          "stdout": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-11-A.stdout.log",
+          "stderr": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-11-A.stderr.log",
+          "returncode": 0,
+          "cases": [
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.148,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.152,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 64,
+              "us_per_iter": 81.145,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 512,
+              "us_per_iter": 403.102,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.074,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.078,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 64,
+              "us_per_iter": 344.324,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 512,
+              "us_per_iter": 1915.219,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.121,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.109,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 64,
+              "us_per_iter": 555.992,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 512,
+              "us_per_iter": 2231.555,
+              "checksum": "-731.428589"
+            }
+          ],
+          "wall_seconds": 1.4989305999915814,
+          "finished_utc": "2026-10-30T22:04:17.627369+00:00"
+        },
+        "B": {
+          "side": "B",
+          "command": [
+            "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release\\penalties-harness.exe",
+            "--bench-penalties"
+          ],
+          "cwd": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release",
+          "started_utc": "2026-10-30T22:04:17.627369+00:00",
+          "stdout": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-11-B.stdout.log",
+          "stderr": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-11-B.stderr.log",
+          "returncode": 0,
+          "cases": [
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.082,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.086,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 64,
+              "us_per_iter": 47.594,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 512,
+              "us_per_iter": 53.832,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.078,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.09,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 64,
+              "us_per_iter": 222.777,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 512,
+              "us_per_iter": 242.895,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.082,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.086,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 64,
+              "us_per_iter": 329.086,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 512,
+              "us_per_iter": 296.27,
+              "checksum": "-731.428589"
+            }
+          ],
+          "wall_seconds": 0.3559361999941757,
+          "finished_utc": "2026-10-30T22:04:17.989720+00:00"
+        }
+      }
+    },
+    {
+      "index": 12,
+      "order": "BA",
+      "runs": {
+        "B": {
+          "side": "B",
+          "command": [
+            "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release\\penalties-harness.exe",
+            "--bench-penalties"
+          ],
+          "cwd": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release",
+          "started_utc": "2026-10-30T22:04:17.994450+00:00",
+          "stdout": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-12-B.stdout.log",
+          "stderr": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-12-B.stderr.log",
+          "returncode": 0,
+          "cases": [
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.082,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.082,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 64,
+              "us_per_iter": 51.754,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 512,
+              "us_per_iter": 63.355,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.129,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.125,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 64,
+              "us_per_iter": 233.855,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 512,
+              "us_per_iter": 230.406,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.082,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.082,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 64,
+              "us_per_iter": 341.863,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 512,
+              "us_per_iter": 334.664,
+              "checksum": "-731.428589"
+            }
+          ],
+          "wall_seconds": 0.37068819999694824,
+          "finished_utc": "2026-10-30T22:04:18.359952+00:00"
+        },
+        "A": {
+          "side": "A",
+          "command": [
+            "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan\\penalties-harness-current.exe",
+            "--bench-penalties"
+          ],
+          "cwd": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan",
+          "started_utc": "2026-10-30T22:04:18.369649+00:00",
+          "stdout": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-12-A.stdout.log",
+          "stderr": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\pair-12-A.stderr.log",
+          "returncode": 0,
+          "cases": [
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.074,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.078,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 64,
+              "us_per_iter": 73.398,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 32768,
+              "candidates": 32768,
+              "history": 512,
+              "us_per_iter": 394.086,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.07,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.074,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 64,
+              "us_per_iter": 361.352,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 131072,
+              "candidates": 131072,
+              "history": 512,
+              "us_per_iter": 1834.246,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 64,
+              "us_per_iter": 0.082,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 40,
+              "history": 512,
+              "us_per_iter": 0.086,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 64,
+              "us_per_iter": 509.195,
+              "checksum": "-731.428589"
+            },
+            {
+              "n_vocab": 151936,
+              "candidates": 151936,
+              "history": 512,
+              "us_per_iter": 2007.324,
+              "checksum": "-731.428589"
+            }
+          ],
+          "wall_seconds": 1.404168799999752,
+          "finished_utc": "2026-10-30T22:04:19.773003+00:00"
+        }
+      }
+    }
+  ],
+  "baseline_after": {
+    "manifest": {
+      "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-manifest.json",
+      "bytes": 1854,
+      "sha256": "ae8d37d3fad747652a0bb40282eba1efbbe125b7c6fdc3cb7beabe09c20bef01"
+    },
+    "metadata": {
+      "CapturedUtc": "2026-10-29T20:57:59.8044520Z",
+      "Source": "9968e9e93",
+      "EmbeddedVersion": "e97764b89",
+      "Files": [
+        {
+          "Name": "ggml-base.dll",
+          "Bytes": 711168,
+          "SHA256": "60ff86c3a717319b107c7376674ac937adc42168003fbd9ee954190ab245b414"
+        },
+        {
+          "Name": "ggml-cpu.dll",
+          "Bytes": 907264,
+          "SHA256": "5f6a459e187c792dca7a43914a24a958e1e1899f548cf672c85cbb89e9cfe70d"
+        },
+        {
+          "Name": "ggml-vulkan.dll",
+          "Bytes": 55205376,
+          "SHA256": "268fc9b116133905e5551c517fd5b1cf732c07ff72c5d71f805eaa8ba5570c2a"
+        },
+        {
+          "Name": "ggml.dll",
+          "Bytes": 68608,
+          "SHA256": "d1208ba357923b716c97a4d686a8d3c4447fcc06bc02a2a562a93b535e199eca"
+        },
+        {
+          "Name": "llama-bench-impl.dll",
+          "Bytes": 382464,
+          "SHA256": "ce02e74701461915dbba3bd52cca869b88e673de22f7bd6f5fcf1e1ffc307e70"
+        },
+        {
+          "Name": "llama-bench.exe",
+          "Bytes": 10752,
+          "SHA256": "e3fa2f4510e07ba3d4365e570181d2ff134949d807ef7dc87518f20ab1971b80"
+        },
+        {
+          "Name": "llama-common.dll",
+          "Bytes": 3790848,
+          "SHA256": "640ee78bfe78cb0ff7ac7fbcfe0673eb7852f84007525c73a112946270f57d2e"
+        },
+        {
+          "Name": "llama-server-impl.dll",
+          "Bytes": 12362240,
+          "SHA256": "4c76c3f4bf19600de5af20459c3e4e30e668a082ef5abc3793b05ec74d06af77"
+        },
+        {
+          "Name": "llama-server.exe",
+          "Bytes": 10752,
+          "SHA256": "c5b3e0d5f2a77e430f7fdb5214e34210225ee85c2124a04dcc0e5d46d5f4fca7"
+        },
+        {
+          "Name": "llama.dll",
+          "Bytes": 2740224,
+          "SHA256": "0372354510958cf11618264d816d1056e993401690c63ed6a0ff02f4ec46ecf6"
+        },
+        {
+          "Name": "mtmd.dll",
+          "Bytes": 1191424,
+          "SHA256": "2ca570c9c106f7af09a369decd2587b686ecec77f22b8beced9b14f77e5d0042"
+        }
+      ]
+    },
+    "files": [
+      {
+        "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan\\ggml-base.dll",
+        "bytes": 711168,
+        "sha256": "60ff86c3a717319b107c7376674ac937adc42168003fbd9ee954190ab245b414"
+      },
+      {
+        "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan\\ggml-cpu.dll",
+        "bytes": 907264,
+        "sha256": "5f6a459e187c792dca7a43914a24a958e1e1899f548cf672c85cbb89e9cfe70d"
+      },
+      {
+        "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan\\ggml-vulkan.dll",
+        "bytes": 55205376,
+        "sha256": "268fc9b116133905e5551c517fd5b1cf732c07ff72c5d71f805eaa8ba5570c2a"
+      },
+      {
+        "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan\\ggml.dll",
+        "bytes": 68608,
+        "sha256": "d1208ba357923b716c97a4d686a8d3c4447fcc06bc02a2a562a93b535e199eca"
+      },
+      {
+        "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan\\llama-bench-impl.dll",
+        "bytes": 382464,
+        "sha256": "ce02e74701461915dbba3bd52cca869b88e673de22f7bd6f5fcf1e1ffc307e70"
+      },
+      {
+        "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan\\llama-bench.exe",
+        "bytes": 10752,
+        "sha256": "e3fa2f4510e07ba3d4365e570181d2ff134949d807ef7dc87518f20ab1971b80"
+      },
+      {
+        "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan\\llama-common.dll",
+        "bytes": 3790848,
+        "sha256": "640ee78bfe78cb0ff7ac7fbcfe0673eb7852f84007525c73a112946270f57d2e"
+      },
+      {
+        "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan\\llama-server-impl.dll",
+        "bytes": 12362240,
+        "sha256": "4c76c3f4bf19600de5af20459c3e4e30e668a082ef5abc3793b05ec74d06af77"
+      },
+      {
+        "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan\\llama-server.exe",
+        "bytes": 10752,
+        "sha256": "c5b3e0d5f2a77e430f7fdb5214e34210225ee85c2124a04dcc0e5d46d5f4fca7"
+      },
+      {
+        "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan\\llama.dll",
+        "bytes": 2740224,
+        "sha256": "0372354510958cf11618264d816d1056e993401690c63ed6a0ff02f4ec46ecf6"
+      },
+      {
+        "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan\\mtmd.dll",
+        "bytes": 1191424,
+        "sha256": "2ca570c9c106f7af09a369decd2587b686ecec77f22b8beced9b14f77e5d0042"
+      }
+    ]
+  },
+  "candidate_after": [
+    {
+      "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release\\penalties-harness.exe",
+      "bytes": 16384,
+      "sha256": "bf6d3c8932ae9b46f5d40550b3c110a047eeffee5c2f563147e2e5a6f4cc8880"
+    },
+    {
+      "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release\\ggml-base.dll",
+      "bytes": 711168,
+      "sha256": "073c2b1c6f0cff0ed5c23ef95af93ae5757c348b5dab656f085a22b1cdc5d72e"
+    },
+    {
+      "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release\\ggml-cpu.dll",
+      "bytes": 907264,
+      "sha256": "5f6a459e187c792dca7a43914a24a958e1e1899f548cf672c85cbb89e9cfe70d"
+    },
+    {
+      "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release\\ggml-vulkan.dll",
+      "bytes": 55205376,
+      "sha256": "268fc9b116133905e5551c517fd5b1cf732c07ff72c5d71f805eaa8ba5570c2a"
+    },
+    {
+      "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release\\ggml.dll",
+      "bytes": 68608,
+      "sha256": "d1208ba357923b716c97a4d686a8d3c4447fcc06bc02a2a562a93b535e199eca"
+    },
+    {
+      "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release\\llama-bench-impl.dll",
+      "bytes": 382464,
+      "sha256": "8170253d22d35eacba55207ade7bfc9de0ed1167c4423de8970e319a40038e57"
+    },
+    {
+      "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release\\llama-common.dll",
+      "bytes": 3791872,
+      "sha256": "232d3471d57ce38a7a7a96e4da8e3d209fbf9ad1db131bd8b16ba3fe80abb2a4"
+    },
+    {
+      "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release\\llama-server-impl.dll",
+      "bytes": 12362240,
+      "sha256": "74d1866b000b3d12252415472152452d7f9448c5aacc1f442eba8d8818c84bd5"
+    },
+    {
+      "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release\\llama.dll",
+      "bytes": 2740736,
+      "sha256": "0d74ec906afc3b3330ffcb7f59b0ba5fe5ade8c3b5edfe68a159e988361dea74"
+    },
+    {
+      "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release\\mtmd.dll",
+      "bytes": 1191424,
+      "sha256": "2ca570c9c106f7af09a369decd2587b686ecec77f22b8beced9b14f77e5d0042"
+    }
+  ],
+  "summary": [
+    {
+      "n_vocab": 32768,
+      "candidates": 40,
+      "history": 64,
+      "pairs": 12,
+      "A_median_us": 0.074,
+      "B_median_us": 0.082,
+      "paired_speed_ratios_A_over_B": [
+        0.9487179487179487,
+        0.9512195121951219,
+        0.9024390243902438,
+        0.9024390243902438,
+        0.9024390243902438,
+        0.46428571428571425,
+        0.46249999999999997,
+        0.9024390243902438,
+        0.9069767441860466,
+        0.44318181818181823,
+        1.8048780487804876,
+        0.9024390243902438
+      ],
+      "geometric_mean_speed_ratio": 0.8136154450175836,
+      "bootstrap_ci_95": [
+        0.6474791857981209,
+        1.01983026064493
+      ],
+      "bootstrap_ci_familywise_95": [
+        0.6005113498059678,
+        1.0940967488215199
+      ],
+      "order_ratios": {
+        "AB": 0.9145092456734396,
+        "BA": 0.7238528155980418
+      },
+      "wins": 1,
+      "losses": 11,
+      "ties": 0,
+      "sign_test_one_sided_p": 0.999755859375,
+      "sign_test_bonferroni_p": 1.0,
+      "checksum_exact": true,
+      "checksum": "-731.428589",
+      "improvement_supported": false
+    },
+    {
+      "n_vocab": 32768,
+      "candidates": 40,
+      "history": 512,
+      "pairs": 12,
+      "A_median_us": 0.078,
+      "B_median_us": 0.086,
+      "paired_speed_ratios_A_over_B": [
+        1.0,
+        0.9512195121951219,
+        0.9069767441860466,
+        0.9069767441860466,
+        0.8604651162790697,
+        0.4875,
+        0.5875,
+        0.9512195121951219,
+        0.8297872340425532,
+        0.4555555555555556,
+        1.7674418604651163,
+        0.9512195121951219
+      ],
+      "geometric_mean_speed_ratio": 0.8360205679950117,
+      "bootstrap_ci_95": [
+        0.6881444455533178,
+        1.017681147757008
+      ],
+      "bootstrap_ci_familywise_95": [
+        0.6288034849980827,
+        1.106390043766414
+      ],
+      "order_ratios": {
+        "AB": 0.9359978750425698,
+        "BA": 0.7467221975038288
+      },
+      "wins": 1,
+      "losses": 10,
+      "ties": 1,
+      "sign_test_one_sided_p": 0.99951171875,
+      "sign_test_bonferroni_p": 1.0,
+      "checksum_exact": true,
+      "checksum": "-731.428589",
+      "improvement_supported": false
+    },
+    {
+      "n_vocab": 32768,
+      "candidates": 32768,
+      "history": 64,
+      "pairs": 12,
+      "A_median_us": 76.4395,
+      "B_median_us": 49.408,
+      "paired_speed_ratios_A_over_B": [
+        1.75949135067018,
+        1.4696889527193016,
+        1.4326228323699424,
+        1.6552644300493087,
+        1.4769292044209896,
+        1.7301795190245004,
+        1.7016272797915621,
+        1.6317317663325266,
+        1.5565398432397126,
+        0.9766228628648428,
+        1.704941799386477,
+        1.4182092205433396
+      ],
+      "geometric_mean_speed_ratio": 1.5263685362373784,
+      "bootstrap_ci_95": [
+        1.384232005628765,
+        1.6417660534925917
+      ],
+      "bootstrap_ci_familywise_95": [
+        1.3075501732549664,
+        1.6780342144558646
+      ],
+      "order_ratios": {
+        "AB": 1.600548432569242,
+        "BA": 1.455626622104512
+      },
+      "wins": 11,
+      "losses": 1,
+      "ties": 0,
+      "sign_test_one_sided_p": 0.003173828125,
+      "sign_test_bonferroni_p": 0.0380859375,
+      "checksum_exact": true,
+      "checksum": "-731.428589",
+      "improvement_supported": true
+    },
+    {
+      "n_vocab": 32768,
+      "candidates": 32768,
+      "history": 512,
+      "pairs": 12,
+      "A_median_us": 400.4125,
+      "B_median_us": 60.1405,
+      "paired_speed_ratios_A_over_B": [
+        7.080814728286801,
+        7.281142898372957,
+        6.319644675051723,
+        5.84791049199763,
+        7.274526988709594,
+        7.7274983332098675,
+        5.522065685300581,
+        6.41143986910281,
+        6.684420168067227,
+        6.4316977186587865,
+        7.488148313270916,
+        6.220282534922264
+      ],
+      "geometric_mean_speed_ratio": 6.658415739905231,
+      "bootstrap_ci_95": [
+        6.294525507868983,
+        7.0378509623069
+      ],
+      "bootstrap_ci_familywise_95": [
+        6.137037653977076,
+        7.198037423609997
+      ],
+      "order_ratios": {
+        "AB": 6.694015798294899,
+        "BA": 6.623005009445989
+      },
+      "wins": 12,
+      "losses": 0,
+      "ties": 0,
+      "sign_test_one_sided_p": 0.000244140625,
+      "sign_test_bonferroni_p": 0.0029296875,
+      "checksum_exact": true,
+      "checksum": "-731.428589",
+      "improvement_supported": true
+    },
+    {
+      "n_vocab": 131072,
+      "candidates": 40,
+      "history": 64,
+      "pairs": 12,
+      "A_median_us": 0.074,
+      "B_median_us": 0.09,
+      "paired_speed_ratios_A_over_B": [
+        0.8604651162790697,
+        0.9024390243902438,
+        1.4333333333333333,
+        0.5,
+        0.7872340425531914,
+        0.7142857142857143,
+        0.9512195121951219,
+        0.9487179487179487,
+        0.8222222222222222,
+        0.46590909090909094,
+        0.9487179487179487,
+        0.5426356589147288
+      ],
+      "geometric_mean_speed_ratio": 0.7861097027681263,
+      "bootstrap_ci_95": [
+        0.6600744497381891,
+        0.9322690908294956
+      ],
+      "bootstrap_ci_familywise_95": [
+        0.6096615171948155,
+        1.0064410888734112
+      ],
+      "order_ratios": {
+        "AB": 0.9468152307866047,
+        "BA": 0.6526811617434479
+      },
+      "wins": 1,
+      "losses": 11,
+      "ties": 0,
+      "sign_test_one_sided_p": 0.999755859375,
+      "sign_test_bonferroni_p": 1.0,
+      "checksum_exact": true,
+      "checksum": "-731.428589",
+      "improvement_supported": false
+    },
+    {
+      "n_vocab": 131072,
+      "candidates": 40,
+      "history": 512,
+      "pairs": 12,
+      "A_median_us": 0.078,
+      "B_median_us": 0.094,
+      "paired_speed_ratios_A_over_B": [
+        0.9069767441860466,
+        0.8604651162790697,
+        1.0380952380952382,
+        0.5125,
+        0.9069767441860466,
+        0.7647058823529412,
+        1.0,
+        0.8604651162790697,
+        0.7959183673469388,
+        0.4767441860465117,
+        0.8666666666666667,
+        0.592
+      ],
+      "geometric_mean_speed_ratio": 0.7767555040389073,
+      "bootstrap_ci_95": [
+        0.671811321958632,
+        0.8833663720293969
+      ],
+      "bootstrap_ci_familywise_95": [
+        0.6246599091093081,
+        0.921716497396446
+      ],
+      "order_ratios": {
+        "AB": 0.9155702805251517,
+        "BA": 0.6589872191009396
+      },
+      "wins": 1,
+      "losses": 10,
+      "ties": 1,
+      "sign_test_one_sided_p": 0.99951171875,
+      "sign_test_bonferroni_p": 1.0,
+      "checksum_exact": true,
+      "checksum": "-731.428589",
+      "improvement_supported": false
+    },
+    {
+      "n_vocab": 131072,
+      "candidates": 131072,
+      "history": 64,
+      "pairs": 12,
+      "A_median_us": 342.693,
+      "B_median_us": 229.11950000000002,
+      "paired_speed_ratios_A_over_B": [
+        1.938829453538657,
+        1.509007164790174,
+        1.4912148231208855,
+        1.4851119985213015,
+        1.5382068940634204,
+        1.3988971728974033,
+        1.43475289026499,
+        1.49610801193543,
+        1.383117212249208,
+        1.515321444617479,
+        1.5455994110702633,
+        1.5451968099890958
+      ],
+      "geometric_mean_speed_ratio": 1.5180740372447565,
+      "bootstrap_ci_95": [
+        1.460718924842868,
+        1.5993581194826068
+      ],
+      "bootstrap_ci_familywise_95": [
+        1.4438690698566128,
+        1.6442828911248988
+      ],
+      "order_ratios": {
+        "AB": 1.545745302415169,
+        "BA": 1.4908981311188998
+      },
+      "wins": 12,
+      "losses": 0,
+      "ties": 0,
+      "sign_test_one_sided_p": 0.000244140625,
+      "sign_test_bonferroni_p": 0.0029296875,
+      "checksum_exact": true,
+      "checksum": "-731.428589",
+      "improvement_supported": true
+    },
+    {
+      "n_vocab": 131072,
+      "candidates": 131072,
+      "history": 512,
+      "pairs": 12,
+      "A_median_us": 1839.881,
+      "B_median_us": 238.93400000000003,
+      "paired_speed_ratios_A_over_B": [
+        9.245684863898694,
+        7.643813604713446,
+        7.285120562219799,
+        8.416403027168107,
+        7.610762096774194,
+        7.281606950510754,
+        7.637013614330157,
+        8.170357789449154,
+        6.158489623587143,
+        7.408696222503197,
+        7.884966755182281,
+        7.960929836896611
+      ],
+      "geometric_mean_speed_ratio": 7.692207846094592,
+      "bootstrap_ci_95": [
+        7.286588460027809,
+        8.099603643051799
+      ],
+      "bootstrap_ci_familywise_95": [
+        7.089684014640154,
+        8.281196410778016
+      ],
+      "order_ratios": {
+        "AB": 7.582869879771694,
+        "BA": 7.803122364708266
+      },
+      "wins": 12,
+      "losses": 0,
+      "ties": 0,
+      "sign_test_one_sided_p": 0.000244140625,
+      "sign_test_bonferroni_p": 0.0029296875,
+      "checksum_exact": true,
+      "checksum": "-731.428589",
+      "improvement_supported": true
+    },
+    {
+      "n_vocab": 151936,
+      "candidates": 40,
+      "history": 64,
+      "pairs": 12,
+      "A_median_us": 0.08,
+      "B_median_us": 0.086,
+      "paired_speed_ratios_A_over_B": [
+        1.0,
+        1.1538461538461537,
+        0.6115702479338843,
+        0.4747899159663866,
+        0.9069767441860466,
+        0.5736434108527131,
+        0.9512195121951219,
+        0.8666666666666667,
+        0.9534883720930234,
+        0.42391304347826086,
+        1.475609756097561,
+        1.0
+      ],
+      "geometric_mean_speed_ratio": 0.8148653866113532,
+      "bootstrap_ci_95": [
+        0.6624248114364255,
+        0.9911241661990842
+      ],
+      "bootstrap_ci_familywise_95": [
+        0.6008706593678946,
+        1.0730093519844086
+      ],
+      "order_ratios": {
+        "AB": 0.9515574818968462,
+        "BA": 0.6978092347859358
+      },
+      "wins": 2,
+      "losses": 8,
+      "ties": 2,
+      "sign_test_one_sided_p": 0.9892578125,
+      "sign_test_bonferroni_p": 1.0,
+      "checksum_exact": true,
+      "checksum": "-731.428589",
+      "improvement_supported": false
+    },
+    {
+      "n_vocab": 151936,
+      "candidates": 40,
+      "history": 512,
+      "pairs": 12,
+      "A_median_us": 0.082,
+      "B_median_us": 0.086,
+      "paired_speed_ratios_A_over_B": [
+        1.1025641025641024,
+        1.2564102564102564,
+        0.56,
+        0.46581196581196577,
+        0.9534883720930234,
+        0.6046511627906976,
+        0.9069767441860466,
+        0.9111111111111112,
+        0.9534883720930234,
+        0.4456521739130435,
+        1.2674418604651163,
+        1.0487804878048779
+      ],
+      "geometric_mean_speed_ratio": 0.8234814510001713,
+      "bootstrap_ci_95": [
+        0.6698380069941232,
+        0.9965414767800397
+      ],
+      "bootstrap_ci_familywise_95": [
+        0.6088869940172618,
+        1.076123025947755
+      ],
+      "order_ratios": {
+        "AB": 0.9295893638954353,
+        "BA": 0.7294852183975999
+      },
+      "wins": 4,
+      "losses": 8,
+      "ties": 0,
+      "sign_test_one_sided_p": 0.927001953125,
+      "sign_test_bonferroni_p": 1.0,
+      "checksum_exact": true,
+      "checksum": "-731.428589",
+      "improvement_supported": false
+    },
+    {
+      "n_vocab": 151936,
+      "candidates": 151936,
+      "history": 64,
+      "pairs": 12,
+      "A_median_us": 522.625,
+      "B_median_us": 324.3125,
+      "paired_speed_ratios_A_over_B": [
+        1.6742262491052693,
+        1.606617671824373,
+        1.8046285196898593,
+        1.6179956544849259,
+        1.6719924459396927,
+        1.5982985126454077,
+        1.6030718186488315,
+        1.5873024273763974,
+        1.4667016346079433,
+        1.1585518878952912,
+        1.6895036555793925,
+        1.4894709284128438
+      ],
+      "geometric_mean_speed_ratio": 1.5723664285245749,
+      "bootstrap_ci_95": [
+        1.4705817226772078,
+        1.6544046186952388
+      ],
+      "bootstrap_ci_familywise_95": [
+        1.415529789530112,
+        1.6823639710618894
+      ],
+      "order_ratios": {
+        "AB": 1.6484724530944224,
+        "BA": 1.499774036812197
+      },
+      "wins": 12,
+      "losses": 0,
+      "ties": 0,
+      "sign_test_one_sided_p": 0.000244140625,
+      "sign_test_bonferroni_p": 0.0029296875,
+      "checksum_exact": true,
+      "checksum": "-731.428589",
+      "improvement_supported": true
+    },
+    {
+      "n_vocab": 151936,
+      "candidates": 151936,
+      "history": 512,
+      "pairs": 12,
+      "A_median_us": 2127.4335,
+      "B_median_us": 309.91200000000003,
+      "paired_speed_ratios_A_over_B": [
+        7.16846303470145,
+        7.041837994452828,
+        6.62201167408646,
+        7.278385565117064,
+        6.824484820906195,
+        6.610988510195992,
+        7.059287272826297,
+        6.9850367114721745,
+        6.177106416577574,
+        5.51524835485246,
+        7.532166604786173,
+        5.998027872732054
+      ],
+      "geometric_mean_speed_ratio": 6.71001443961476,
+      "bootstrap_ci_95": [
+        6.372809614803186,
+        7.023624783276392
+      ],
+      "bootstrap_ci_familywise_95": [
+        6.207649182181464,
+        7.1419733547402515
+      ],
+      "order_ratios": {
+        "AB": 6.883753127269461,
+        "BA": 6.540660733674237
+      },
+      "wins": 12,
+      "losses": 0,
+      "ties": 0,
+      "sign_test_one_sided_p": 0.000244140625,
+      "sign_test_bonferroni_p": 0.0029296875,
+      "checksum_exact": true,
+      "checksum": "-731.428589",
+      "improvement_supported": true
+    }
+  ],
+  "finished_utc": "2026-10-30T22:04:20.971083+00:00",
+  "plots": [
+    "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\penalties-comparison.png",
+    "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\penalties-confirmation\\penalties-comparison.svg"
+  ]
+}

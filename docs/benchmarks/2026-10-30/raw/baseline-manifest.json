@@ -1,0 +1,62 @@
+{
+  "CapturedUtc": "2026-10-29T20:57:59.8044520Z",
+  "Source": "9968e9e93",
+  "EmbeddedVersion": "e97764b89",
+  "Files": [
+    {
+      "Name": "ggml-base.dll",
+      "Bytes": 711168,
+      "SHA256": "60ff86c3a717319b107c7376674ac937adc42168003fbd9ee954190ab245b414"
+    },
+    {
+      "Name": "ggml-cpu.dll",
+      "Bytes": 907264,
+      "SHA256": "5f6a459e187c792dca7a43914a24a958e1e1899f548cf672c85cbb89e9cfe70d"
+    },
+    {
+      "Name": "ggml-vulkan.dll",
+      "Bytes": 55205376,
+      "SHA256": "268fc9b116133905e5551c517fd5b1cf732c07ff72c5d71f805eaa8ba5570c2a"
+    },
+    {
+      "Name": "ggml.dll",
+      "Bytes": 68608,
+      "SHA256": "d1208ba357923b716c97a4d686a8d3c4447fcc06bc02a2a562a93b535e199eca"
+    },
+    {
+      "Name": "llama-bench-impl.dll",
+      "Bytes": 382464,
+      "SHA256": "ce02e74701461915dbba3bd52cca869b88e673de22f7bd6f5fcf1e1ffc307e70"
+    },
+    {
+      "Name": "llama-bench.exe",
+      "Bytes": 10752,
+      "SHA256": "e3fa2f4510e07ba3d4365e570181d2ff134949d807ef7dc87518f20ab1971b80"
+    },
+    {
+      "Name": "llama-common.dll",
+      "Bytes": 3790848,
+      "SHA256": "640ee78bfe78cb0ff7ac7fbcfe0673eb7852f84007525c73a112946270f57d2e"
+    },
+    {
+      "Name": "llama-server-impl.dll",
+      "Bytes": 12362240,
+      "SHA256": "4c76c3f4bf19600de5af20459c3e4e30e668a082ef5abc3793b05ec74d06af77"
+    },
+    {
+      "Name": "llama-server.exe",
+      "Bytes": 10752,
+      "SHA256": "c5b3e0d5f2a77e430f7fdb5214e34210225ee85c2124a04dcc0e5d46d5f4fca7"
+    },
+    {
+      "Name": "llama.dll",
+      "Bytes": 2740224,
+      "SHA256": "0372354510958cf11618264d816d1056e993401690c63ed6a0ff02f4ec46ecf6"
+    },
+    {
+      "Name": "mtmd.dll",
+      "Bytes": 1191424,
+      "SHA256": "2ca570c9c106f7af09a369decd2587b686ecec77f22b8beced9b14f77e5d0042"
+    }
+  ]
+}

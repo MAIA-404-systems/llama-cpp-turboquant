@@ -1,0 +1,95 @@
+Version MSBuild 17.13.19+0d9f5a35a pour .NET Framework
+
+  Checking File Globs
+  cpp-httplib.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-normal\vendor\cpp-httplib\Release\cpp-httplib.lib
+  build-info.cpp
+  ggml-quants.c
+  gguf.cpp
+  ggml-backend.cpp
+  ggml.c
+  ggml-backend-meta.cpp
+  ggml-turbo-quant.c
+  ggml-threading.cpp
+  ggml-opt.cpp
+  llama-ui-embed.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-normal\tools\ui\Release\llama-ui-embed.exe
+  ggml.cpp
+  ggml-alloc.c
+  1>Performing build step for 'vulkan-shaders-gen'
+  1>Provisioning UI assets
+  -- UI: downloading from b10756: https://huggingface.co/buckets/ggml-org/llama-ui/resolve/b10756/dist.tar.gz
+  Version MSBuild 17.13.19+0d9f5a35a pour .NET Framework
+  
+  -- UI: archive verified and extracted
+  -- UI: HF download succeeded, stamp updated (b10756)
+    vulkan-shaders-gen.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-normal\ggml\src\ggml-vulkan\vulkan-shaders-gen-prefix\src\vulkan-shaders-gen-build\Release\vulkan-shaders-gen.exe
+  CMake Warning at C:/Users/max14/Documents/GitHub/llama-cpp-turboquant/scripts/ui-assets.cmake:260 (message):
+    UI: LLAMA_UI_GZIP requested but gzip not found, embedding uncompressed
+  Call Stack (most recent call first):
+    C:/Users/max14/Documents/GitHub/llama-cpp-turboquant/scripts/ui-assets.cmake:367 (emit_files)
+  
+  
+  Performing install step for 'vulkan-shaders-gen'
+  -- Up-to-date: C:/Users/max14/Documents/GitHub/llama-cpp-turboquant/build-normal/Release/./vulkan-shaders-gen.exe
+  Completed 'vulkan-shaders-gen'
+     Création de la bibliothèque C:/Users/max14/Documents/GitHub/llama-cpp-turboquant/build-normal/ggml/src/Release/ggml-base.lib et de l'objet C:/Users/max14/Documents/GitHub/llama-cpp-turboquant/build-normal/ggml/src/Release/ggml-base.exp
+  ggml-base.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-normal\bin\Release\ggml-base.dll
+  embed: write output file C:/Users/max14/Documents/GitHub/llama-cpp-turboquant/build-normal/tools/ui/ui.cpp
+  llama-common-base.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-normal\common\Release\llama-common-base.lib
+  ggml-cpu.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-normal\bin\Release\ggml-cpu.dll
+  ui.cpp
+  ggml-vulkan.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-normal\bin\Release\ggml-vulkan.dll
+  ggml.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-normal\bin\Release\ggml.dll
+  llama.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-normal\bin\Release\llama.dll
+  Auto build dll exports
+  mtmd.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-normal\bin\Release\mtmd.dll
+     Création de la bibliothèque C:/Users/max14/Documents/GitHub/llama-cpp-turboquant/build-normal/common/Release/llama-common.lib et de l'objet C:/Users/max14/Documents/GitHub/llama-cpp-turboquant/build-normal/common/Release/llama-common.exp
+  llama-common.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-normal\bin\Release\llama-common.dll
+  server-context.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-normal\tools\server\Release\server-context.lib
+  llama-ui.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-normal\tools\ui\Release\llama-ui.lib
+  Auto build dll exports
+     Création de la bibliothèque C:/Users/max14/Documents/GitHub/llama-cpp-turboquant/build-normal/tools/server/Release/llama-server-impl.lib et de l'objet C:/Users/max14/Documents/GitHub/llama-cpp-turboquant/build-normal/tools/server/Release/llama-server-impl.exp
+  llama-server-impl.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-normal\bin\Release\llama-server-impl.dll
+  llama-server.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-normal\bin\Release\llama-server.exe
+Version MSBuild 17.13.19+0d9f5a35a pour .NET Framework
+
+  Checking File Globs
+  1>Performing build step for 'vulkan-shaders-gen'
+  Version MSBuild 17.13.19+0d9f5a35a pour .NET Framework
+  
+    vulkan-shaders-gen.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-normal\ggml\src\ggml-vulkan\vulkan-shaders-gen-prefix\src\vulkan-shaders-gen-build\Release\vulkan-shaders-gen.exe
+  Performing install step for 'vulkan-shaders-gen'
+  -- Up-to-date: C:/Users/max14/Documents/GitHub/llama-cpp-turboquant/build-normal/Release/./vulkan-shaders-gen.exe
+  Completed 'vulkan-shaders-gen'
+  llama-common-base.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-normal\common\Release\llama-common-base.lib
+  cpp-httplib.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-normal\vendor\cpp-httplib\Release\cpp-httplib.lib
+  ggml-base.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-normal\bin\Release\ggml-base.dll
+  ggml-cpu.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-normal\bin\Release\ggml-cpu.dll
+  ggml-vulkan.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-normal\bin\Release\ggml-vulkan.dll
+  ggml.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-normal\bin\Release\ggml.dll
+  llama.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-normal\bin\Release\llama.dll
+  Auto build dll exports
+  llama-common.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-normal\bin\Release\llama-common.dll
+  Auto build dll exports
+     Création de la bibliothèque C:/Users/max14/Documents/GitHub/llama-cpp-turboquant/build-normal/tools/llama-bench/Release/llama-bench-impl.lib et de l'objet C:/Users/max14/Documents/GitHub/llama-cpp-turboquant/build-normal/tools/llama-bench/Release/llama-bench-impl.exp
+  llama-bench-impl.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-normal\bin\Release\llama-bench-impl.dll
+  llama-bench.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-normal\bin\Release\llama-bench.exe
+Version MSBuild 17.13.19+0d9f5a35a pour .NET Framework
+
+  Checking File Globs
+  1>Performing build step for 'vulkan-shaders-gen'
+  Version MSBuild 17.13.19+0d9f5a35a pour .NET Framework
+  
+    vulkan-shaders-gen.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-normal\ggml\src\ggml-vulkan\vulkan-shaders-gen-prefix\src\vulkan-shaders-gen-build\Release\vulkan-shaders-gen.exe
+  Performing install step for 'vulkan-shaders-gen'
+  -- Up-to-date: C:/Users/max14/Documents/GitHub/llama-cpp-turboquant/build-normal/Release/./vulkan-shaders-gen.exe
+  Completed 'vulkan-shaders-gen'
+  llama-common-base.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-normal\common\Release\llama-common-base.lib
+  cpp-httplib.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-normal\vendor\cpp-httplib\Release\cpp-httplib.lib
+  ggml-base.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-normal\bin\Release\ggml-base.dll
+  ggml-cpu.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-normal\bin\Release\ggml-cpu.dll
+  ggml-vulkan.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-normal\bin\Release\ggml-vulkan.dll
+  ggml.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-normal\bin\Release\ggml.dll
+  llama.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-normal\bin\Release\llama.dll
+  Auto build dll exports
+  llama-common.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-normal\bin\Release\llama-common.dll
+  test-backend-sampler.vcxproj -> C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-normal\bin\Release\test-backend-sampler.exe

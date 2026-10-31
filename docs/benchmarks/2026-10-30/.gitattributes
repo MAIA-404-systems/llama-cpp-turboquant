@@ -1,0 +1,6 @@
+*.json -text whitespace=cr-at-eol
+*.py -text whitespace=cr-at-eol,-blank-at-eof
+*.cpp -text whitespace=cr-at-eol,-blank-at-eof
+*.cmd -text whitespace=cr-at-eol
+*.svg -whitespace
+*.log -text -whitespace

@@ -1,0 +1,27 @@
+order
+order (5 assertion(s))                                                          [PASS]
+cleanup
+cleanup (5 assertion(s))                                                        [PASS]
+blocking
+blocking (3 assertion(s))                                                       [PASS]
+broadcast
+broadcast (6 assertion(s))                                                      [PASS]
+timeout
+timeout (4 assertion(s))                                                        [PASS]
+waiters
+waiters (32 assertion(s))                                                       [PASS]
+shared_waiters
+shared_waiters (5 assertion(s))                                                 [PASS]
+unregister_waiter
+unregister_waiter (3 assertion(s))                                              [PASS]
+deferred_ready
+deferred_ready (5 assertion(s))                                                 [PASS]
+deferred_affinity
+deferred_affinity (4 assertion(s))                                              [PASS]
+deferred_capacity
+deferred_capacity (6 assertion(s))                                              [PASS]
+
+tests      : 11
+assertions : 78
+failures   : 0
+exceptions : 0

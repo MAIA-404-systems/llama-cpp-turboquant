@@ -1,0 +1,57 @@
+{
+  "checks": [
+    "hash 6f540c26abde-cpu-default.json",
+    "hash b4703da78a9e-cpu-penalties.json",
+    "hash c645a9f1ef51-vulkan-default.json",
+    "hash ceeee63ccd54-penalties.json",
+    "hash e8ce90e4c9db-cpu-draft.json",
+    "complete, continuous, identical outputs cpu-default",
+    "complete, continuous, identical outputs cpu-penalties",
+    "complete, continuous, identical outputs vulkan-default",
+    "complete, continuous, identical outputs cpu-draft",
+    "HTTP bytes paired-gain.png",
+    "HTTP bytes paired-gain.svg",
+    "HTTP bytes paired-latency-memory.png",
+    "HTTP bytes paired-latency-memory.svg",
+    "HTTP bytes paired-throughput.png",
+    "HTTP bytes paired-throughput.svg",
+    "HTTP bytes penalties-comparison.png",
+    "HTTP bytes penalties-comparison.svg",
+    "HTTP bytes raw/6f540c26abde-cpu-default.json",
+    "HTTP bytes raw/b4703da78a9e-cpu-penalties.json",
+    "HTTP bytes raw/c645a9f1ef51-vulkan-default.json",
+    "HTTP bytes raw/ceeee63ccd54-penalties.json",
+    "HTTP bytes raw/e8ce90e4c9db-cpu-draft.json"
+  ],
+  "interface": [
+    {
+      "id": "base",
+      "label": "Serveur de base",
+      "revision": "version: 10754 (e97764b89)",
+      "executable": {
+        "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-speed-oct29\\baseline-vulkan\\llama-server.exe",
+        "bytes": 10752,
+        "modifiedAt": "2026-10-20T17:07:52.478Z",
+        "version": "version: 10754 (e97764b89)\r\nbuilt with MSVC 19.43.34810.0 for x64",
+        "sha256": "c5b3e0d5f2a77e430f7fdb5214e34210225ee85c2124a04dcc0e5d46d5f4fca7"
+      },
+      "available": true,
+      "version": "MAIA Beacon \u00b7 idle"
+    },
+    {
+      "id": "modified",
+      "label": "Serveur modifi\u00e9",
+      "revision": "version: 10756 (480b3400d)",
+      "executable": {
+        "path": "C:\\Users\\max14\\Documents\\GitHub\\llama-cpp-turboquant\\build-normal\\bin\\Release\\llama-server.exe",
+        "bytes": 10752,
+        "modifiedAt": "2026-10-30T22:03:24.538Z",
+        "version": "version: 10756 (480b3400d)\r\nbuilt with MSVC 19.43.34810.0 for x64",
+        "sha256": "75fbf35572977cd0aaa94c806d5081ab1ce43d2c6ab943c0b087d6b896d1e473"
+      },
+      "available": true,
+      "version": "MAIA Beacon \u00b7 idle"
+    }
+  ],
+  "all_passed": true
+}

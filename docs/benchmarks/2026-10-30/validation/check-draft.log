@@ -1,0 +1,40 @@
+depth=1 baseline greedy: coverage=True
+depth=1 baseline multibatch: coverage=True
+depth=1 baseline parallel: coverage=True
+depth=1 baseline cache_warm: coverage=True
+depth=1 baseline cache_reuse: coverage=True
+depth=1 baseline stochastic: coverage=True
+depth=1 candidate greedy: coverage=True
+depth=1 candidate multibatch: coverage=True
+depth=1 candidate parallel: coverage=True
+depth=1 candidate cache_warm: coverage=True
+depth=1 candidate cache_reuse: coverage=True
+depth=1 candidate stochastic: coverage=True
+depth=1: exact comparison=True
+depth=3 baseline greedy: coverage=True
+depth=3 baseline multibatch: coverage=True
+depth=3 baseline parallel: coverage=True
+depth=3 baseline cache_warm: coverage=True
+depth=3 baseline cache_reuse: coverage=True
+depth=3 baseline stochastic: coverage=True
+depth=3 candidate greedy: coverage=True
+depth=3 candidate multibatch: coverage=True
+depth=3 candidate parallel: coverage=True
+depth=3 candidate cache_warm: coverage=True
+depth=3 candidate cache_reuse: coverage=True
+depth=3 candidate stochastic: coverage=True
+depth=3: exact comparison=True
+depth=8 baseline greedy: coverage=True
+depth=8 baseline multibatch: coverage=True
+depth=8 baseline parallel: coverage=True
+depth=8 baseline cache_warm: coverage=True
+depth=8 baseline cache_reuse: coverage=True
+depth=8 baseline stochastic: coverage=True
+depth=8 candidate greedy: coverage=True
+depth=8 candidate multibatch: coverage=True
+depth=8 candidate parallel: coverage=True
+depth=8 candidate cache_warm: coverage=True
+depth=8 candidate cache_reuse: coverage=True
+depth=8 candidate stochastic: coverage=True
+depth=8: exact comparison=True
+PASS=True; results: C:\Users\max14\Documents\GitHub\llama-cpp-turboquant\build-speed-oct29\check-draft-results.json

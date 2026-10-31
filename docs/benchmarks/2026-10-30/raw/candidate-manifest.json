@@ -1,0 +1,67 @@
+{
+  "CapturedUtc": "2026-10-30T22:03:53.8035993Z",
+  "Source": "480b3400dc20aee56ba03c3890530fd6a4f3b3f9",
+  "Branch": "codex/speed",
+  "Files": [
+    {
+      "Name": "ggml-base.dll",
+      "Bytes": 711168,
+      "SHA256": "073c2b1c6f0cff0ed5c23ef95af93ae5757c348b5dab656f085a22b1cdc5d72e"
+    },
+    {
+      "Name": "ggml-cpu.dll",
+      "Bytes": 907264,
+      "SHA256": "5f6a459e187c792dca7a43914a24a958e1e1899f548cf672c85cbb89e9cfe70d"
+    },
+    {
+      "Name": "ggml-vulkan.dll",
+      "Bytes": 55205376,
+      "SHA256": "268fc9b116133905e5551c517fd5b1cf732c07ff72c5d71f805eaa8ba5570c2a"
+    },
+    {
+      "Name": "ggml.dll",
+      "Bytes": 68608,
+      "SHA256": "d1208ba357923b716c97a4d686a8d3c4447fcc06bc02a2a562a93b535e199eca"
+    },
+    {
+      "Name": "llama-bench-impl.dll",
+      "Bytes": 382464,
+      "SHA256": "8170253d22d35eacba55207ade7bfc9de0ed1167c4423de8970e319a40038e57"
+    },
+    {
+      "Name": "llama-bench.exe",
+      "Bytes": 10752,
+      "SHA256": "95312ea4ac816608001b819aa6b6755da0db566386251ec49cc0a169dcfbe52f"
+    },
+    {
+      "Name": "llama-common.dll",
+      "Bytes": 3791872,
+      "SHA256": "232d3471d57ce38a7a7a96e4da8e3d209fbf9ad1db131bd8b16ba3fe80abb2a4"
+    },
+    {
+      "Name": "llama-server-impl.dll",
+      "Bytes": 12362240,
+      "SHA256": "74d1866b000b3d12252415472152452d7f9448c5aacc1f442eba8d8818c84bd5"
+    },
+    {
+      "Name": "llama-server.exe",
+      "Bytes": 10752,
+      "SHA256": "75fbf35572977cd0aaa94c806d5081ab1ce43d2c6ab943c0b087d6b896d1e473"
+    },
+    {
+      "Name": "llama.dll",
+      "Bytes": 2740736,
+      "SHA256": "0d74ec906afc3b3330ffcb7f59b0ba5fe5ade8c3b5edfe68a159e988361dea74"
+    },
+    {
+      "Name": "mtmd.dll",
+      "Bytes": 1191424,
+      "SHA256": "2ca570c9c106f7af09a369decd2587b686ecec77f22b8beced9b14f77e5d0042"
+    },
+    {
+      "Name": "penalties-harness.exe",
+      "Bytes": 16384,
+      "SHA256": "bf6d3c8932ae9b46f5d40550b3c110a047eeffee5c2f563147e2e5a6f4cc8880"
+    }
+  ]
+}

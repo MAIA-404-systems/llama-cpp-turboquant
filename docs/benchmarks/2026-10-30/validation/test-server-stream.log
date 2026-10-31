@@ -1,0 +1,17 @@
+srv  evict_and_ca: stop on unknown stream session, conv_id=test-stream-replace matched nothing, 0 live: []
+srv  evict_and_ca: stop on unknown stream session, conv_id=test-stream-replace matched nothing, 0 live: []
+replay
+replay (3 assertion(s))                                                         [PASS]
+wrapped_replay
+wrapped_replay (4 assertion(s))                                                 [PASS]
+oversize_chunk
+oversize_chunk (2 assertion(s))                                                 [PASS]
+replace_and_cancel
+replace_and_cancel (4 assertion(s))                                             [PASS]
+concurrent_read
+concurrent_read (2 assertion(s))                                                [PASS]
+
+tests      : 5
+assertions : 15
+failures   : 0
+exceptions : 0

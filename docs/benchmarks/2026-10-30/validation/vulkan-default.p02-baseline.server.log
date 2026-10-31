@@ -1,0 +1,31 @@
+0.00.093.905 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.095.181 I srv          init: The UI is disabled
+0.00.095.186 I srv          init: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.095.304 W srv  llama_server: -----------------
+0.00.095.304 W srv  llama_server: CORS is set to allow all origins ('*') and no API key is set
+0.00.095.306 W srv  llama_server: this can be a security risk (cross-origin attacks)
+0.00.095.306 W srv  llama_server: more info: https://github.com/ggml-org/llama.cpp/pull/25655
+0.00.095.306 W srv  llama_server: -----------------
+0.00.099.491 I srv    load_model: loading model 'D:\Github Site ETU\ETU-AI\ai-server\models\qwen2.5-1.5b-instruct-q4_k_m.gguf'
+0.00.948.353 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.809.516 I srv          init: CPU threadpools: generation = 8, batch = 8, shared = 1
+0.01.882.993 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 1024, kv_unified = 'false'
+0.01.883.139 I srv    load_model: prompt cache is enabled, size limit: 8192 MiB
+0.01.898.773 I srv  llama_server: model loaded
+0.01.898.789 I srv  llama_server: listening on http://127.0.0.1:64785
+0.01.982.975 I slot get_availabl: id  3 | task -1 | selected slot by LRU, t_last = -1
+0.01.983.013 I srv        update: prompt cache: 0 prompts, 0.0 MiB (limit 8192.0 MiB, 4096 tokens)
+0.01.983.052 I slot launch_slot_: id  3 | task 0 | processing task, is_child = 0
+0.05.892.687 I slot print_timing: id  3 | task 0 | prompt eval time =     209.81 ms /    23 tokens (    9.12 ms per token,   109.62 tokens per second)
+0.05.892.696 I slot print_timing: id  3 | task 0 |        eval time =    3699.75 ms /    64 tokens (   57.81 ms per token,    17.30 tokens per second)
+0.05.892.697 I slot print_timing: id  3 | task 0 |       total time =    3909.55 ms /    87 tokens
+0.05.892.698 I slot print_timing: id  3 | task 0 |    graphs reused =         63
+0.05.892.723 I slot      release: id  3 | task 0 | stop processing: n_tokens = 86, truncated = 0
+0.05.908.046 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 0.267
+0.05.935.249 I srv        update: prompt cache: 1 prompts, 2.4 MiB (limit 8192.0 MiB, 4096 tokens)
+0.05.935.451 I slot launch_slot_: id  3 | task 65 | processing task, is_child = 0
+0.09.822.484 I slot print_timing: id  3 | task 65 | prompt eval time =     206.29 ms /    23 tokens (    8.97 ms per token,   111.50 tokens per second)
+0.09.822.493 I slot print_timing: id  3 | task 65 |        eval time =    3680.68 ms /    64 tokens (   57.51 ms per token,    17.39 tokens per second)
+0.09.822.494 I slot print_timing: id  3 | task 65 |       total time =    3886.97 ms /    87 tokens
+0.09.822.495 I slot print_timing: id  3 | task 65 |    graphs reused =        125
+0.09.822.517 I slot      release: id  3 | task 65 | stop processing: n_tokens = 86, truncated = 0

@@ -1,0 +1,15 @@
+0.00.108.225 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.110.216 I srv          init: The UI is disabled
+0.00.110.228 I srv          init: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.110.494 W srv  llama_server: -----------------
+0.00.110.505 W srv  llama_server: CORS is set to allow all origins ('*') and no API key is set
+0.00.110.510 W srv  llama_server: this can be a security risk (cross-origin attacks)
+0.00.110.511 W srv  llama_server: more info: https://github.com/ggml-org/llama.cpp/pull/25655
+0.00.110.513 W srv  llama_server: -----------------
+0.00.125.791 I srv    load_model: loading model 'D:\Github Site ETU\ETU-AI\ai-server\models\qwen2.5-1.5b-instruct-q4_k_m.gguf'
+0.01.047.194 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.711.498 I srv          init: CPU threadpools: generation = 8, batch = 8, shared = 1
+0.01.776.682 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 1024, kv_unified = 'false'
+0.01.776.873 I srv    load_model: prompt cache is enabled, size limit: 8192 MiB
+0.01.787.479 I srv  llama_server: model loaded
+0.01.787.491 I srv  llama_server: listening on http://127.0.0.1:60624
