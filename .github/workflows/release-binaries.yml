@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: Existing release tag to rebuild (CUDA asset only)
+        description: Existing release tag to repair (CUDA and macOS assets)
         required: false
         type: string
 
@@ -777,12 +777,14 @@ jobs:
 #
   macos-metal:
     name: Build macOS Metal
-    if: github.event_name == 'push' && github.ref_type == 'tag'
-    runs-on: macos-14
+    if: (github.event_name == 'push' && github.ref_type == 'tag') || (github.event_name == 'workflow_dispatch' && inputs.release_tag != '')
+    runs-on: macos-15
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ env.RELEASE_TAG }}
 
       - name: Build with CMake
         run: |
@@ -812,12 +814,14 @@ jobs:
 
   macos-vulkan:
     name: Build macOS Vulkan
-    if: github.event_name == 'push' && github.ref_type == 'tag'
-    runs-on: macos-14
+    if: (github.event_name == 'push' && github.ref_type == 'tag') || (github.event_name == 'workflow_dispatch' && inputs.release_tag != '')
+    runs-on: macos-15
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ env.RELEASE_TAG }}
 
       - name: Install Vulkan dependencies
         run: |
@@ -943,6 +947,68 @@ jobs:
         with:
           tag_name: ${{ env.RELEASE_TAG }}
           files: ./dist-release/*-linux-x64-cuda12.4.tar.gz
+          fail_on_unmatched_files: true
+          overwrite_files: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  repair-macos-metal:
+    name: Replace macOS Metal Release Asset
+    if: github.event_name == 'workflow_dispatch' && inputs.release_tag != ''
+    needs: macos-metal
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download macOS Metal artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: macos-arm64-metal
+          path: ./dist-release
+
+      - name: Verify existing release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          test "$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json tagName --jq '.tagName')" = "$RELEASE_TAG"
+
+      - name: Replace macOS Metal Release Asset
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.RELEASE_TAG }}
+          files: ./dist-release/*-macos-arm64-metal.tar.gz
+          fail_on_unmatched_files: true
+          overwrite_files: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  repair-macos-vulkan:
+    name: Replace macOS Vulkan Release Asset
+    if: github.event_name == 'workflow_dispatch' && inputs.release_tag != ''
+    needs: macos-vulkan
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download macOS Vulkan artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: macos-arm64-vulkan
+          path: ./dist-release
+
+      - name: Verify existing release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          test "$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json tagName --jq '.tagName')" = "$RELEASE_TAG"
+
+      - name: Replace macOS Vulkan Release Asset
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.RELEASE_TAG }}
+          files: ./dist-release/*-macos-arm64-vulkan.tar.gz
           fail_on_unmatched_files: true
           overwrite_files: true
         env:
